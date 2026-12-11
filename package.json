@@ -14,7 +14,7 @@
   ],
   "scripts": {
     "preinstall": "node -e \"if(process.env.npm_execpath.indexOf('bun')===-1){console.error('\\x1b[31m❌ This project requires bun. Please use bun install instead.\\x1b[0m');process.exit(1)}\"",
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "prepare": "husky",
