@@ -2,7 +2,7 @@ import Link from "next/link";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 
-export const CAMPUS_APPLY_URL = "https://airtable.com/appFdefxOwIVlTv1b/shrmtngt3zopg8eVh";
+export const CAMPUS_APPLY_URL = "https://mulearn.org/r/campus-call-27";
 
 export function CampusHero() {
   return (
