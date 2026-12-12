@@ -1003,7 +1003,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/anfal-mohammed-ds",
             x: "",
             github: "",
-            team: "",
+            team: "Social Media",
             lead: "",
           },
           {
@@ -1013,7 +1013,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/bhavya-sunil-b974a0424",
             x: "",
             github: "",
-            team: "",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -1033,7 +1033,7 @@ export const team = [
             linkedin: "",
             x: "",
             github: "https://github.com/Krish-J-2110",
-            team: "",
+            team: "Interest Group Management - Comics IG Lead",
             lead: "",
           },
           {
@@ -1043,7 +1043,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/thawfeeq-aslam-s-95200a294",
             x: "",
             github: "",
-            team: "",
+            team: "Interest Group Management - IoT & Robotics IG Lead",
             lead: "",
           },
           {
