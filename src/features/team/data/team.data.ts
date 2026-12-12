@@ -69,7 +69,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/anand-sg-298b5226a",
             x: "",
             github: "https://github.com/Anand-S-G",
-            team: "Fellow - Project Management",
+            team: "Fellow - Project Coordinator",
             lead: "",
           },
           {
@@ -216,7 +216,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/arafa-n-571490385/",
             x: "",
             github: "",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -356,7 +356,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/ajisha-tp-931018333",
             x: "",
             github: "",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -526,7 +526,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/aaditajay",
             x: "",
             github: "https://github.com/aaditajay",
-            team: "District Lead - Alappuzha, Project Management",
+            team: "District Lead - Alappuzha, Project Coordinator",
             lead: "",
           },
           {
@@ -616,7 +616,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/kavya-%E2%80%8E-ab61922a4/",
             x: "",
             github: "",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -686,7 +686,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/shilpa-mary-varghese/",
             x: "",
             github: "https://github.com/shilpamaryvarghese",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -726,7 +726,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/blessy-sabu/",
             x: "",
             github: "",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -766,7 +766,7 @@ export const team = [
             linkedin: "https://linkedin.com/in/ganga-v-",
             x: "",
             github: "https://github.com/ganga8089",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -776,7 +776,7 @@ export const team = [
             linkedin: "",
             x: "",
             github: "",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -806,7 +806,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/afiya-fathima",
             x: "",
             github: "",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
@@ -869,16 +869,6 @@ export const team = [
             team: "Frontend Developer",
             lead: "",
           },
-          {
-            name: "Pranav G Nath",
-            image: "public/assets/team/pranav-g-nath.webp",
-            muid: "",
-            linkedin: "https://www.linkedin.com/in/pranavgn",
-            x: "",
-            github: "",
-            team: "Public Relations",
-            lead: "",
-          },
         ],
       },
       {
@@ -893,7 +883,7 @@ export const team = [
             linkedin: "https://www.linkedin.com/in/ahla-asharaf",
             x: "",
             github: "",
-            team: "Project Management",
+            team: "Project Coordinator",
             lead: "",
           },
           {
