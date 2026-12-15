@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { cn } from "@/lib/utils";
+import { JoinCommunity } from "./member-count";
 
 interface Audience {
   icon: LucideIcon;
@@ -33,7 +34,7 @@ const audiences: Audience[] = [
           </>
         ),
       },
-      { id: "community", content: "Join a 64,000+ community with 400+ partner companies" },
+      { id: "community", content: <JoinCommunity /> },
     ],
   },
   {
