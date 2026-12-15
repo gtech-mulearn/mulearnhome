@@ -7,15 +7,23 @@ interface AnimatedCounterProps {
   end: number;
   duration?: number;
   separator?: string;
+  /** Start trigger from the parent (e.g. its section entering view); defaults to this counter's own visibility. */
+  start?: boolean;
 }
 
-export const AnimatedCounter = ({ end, duration = 2.5, separator = "," }: AnimatedCounterProps) => {
+export const AnimatedCounter = ({
+  end,
+  duration = 2.5,
+  separator = ",",
+  start,
+}: AnimatedCounterProps) => {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
+  const play = start ?? isInView;
   const [value, setValue] = useState(0);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!play) return;
 
     const controls = animate(0, end, {
       duration,
@@ -24,7 +32,7 @@ export const AnimatedCounter = ({ end, duration = 2.5, separator = "," }: Animat
     });
 
     return () => controls.stop();
-  }, [isInView, end, duration]);
+  }, [play, end, duration]);
 
   return <span ref={ref}>{value.toLocaleString("en-US").replaceAll(",", separator)}</span>;
 };

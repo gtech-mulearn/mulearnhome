@@ -10,7 +10,11 @@ import { z } from "zod";
 
 export const clientEnv = createEnv({
   client: {
-    NEXT_PUBLIC_APP_URL: z.string().url("NEXT_PUBLIC_APP_URL must be a valid URL"),
+    // Always exactly one trailing slash: callers append paths like `dashboard/...` directly.
+    NEXT_PUBLIC_APP_URL: z
+      .string()
+      .url("NEXT_PUBLIC_APP_URL must be a valid URL")
+      .transform((url) => url.replace(/\/+$/, "") + "/"),
     NEXT_PUBLIC_API_BASE_URL: z.string().url("NEXT_PUBLIC_API_BASE_URL must be a valid URL"),
     NEXT_PUBLIC_CDN_URL: z
       .string()
