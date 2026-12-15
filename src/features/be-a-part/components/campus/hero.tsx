@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
+import { MemberCount } from "./member-count";
 
 export const CAMPUS_APPLY_URL = "https://mulearn.org/r/campus-call-27";
 
@@ -12,7 +13,13 @@ export function CampusHero() {
           Start a <span className="text-mulearn">µLearn</span> Campus Chapter
         </>
       }
-      description="Ignite your community. Build the future through peer-to-peer learning, proof-of-work and a 64,000+ strong network of learners."
+      description={
+        <>
+          Ignite your community. Build the future through peer-to-peer learning, proof-of-work and a{" "}
+          <MemberCount />
+          strong network of learners.
+        </>
+      }
       actions={
         <>
           <Button asChild className="font-semibold">
