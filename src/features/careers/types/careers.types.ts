@@ -32,12 +32,13 @@ export interface PreviousHiring {
   extracontent?: string;
 }
 
-/** `GET /public/career-lab/ongoing/` response shape — no `pagination` key at all, not even empty. */
+/** `GET /public/career-lab/ongoing/` response shape. */
 export interface OngoingHiringApiResponse {
   data: OngoingHiring[];
+  pagination?: Pagination;
 }
 
-/** `GET /public/career-lab/previous/` response shape — has `pagination`, unlike `ongoing`. */
+/** `GET /public/career-lab/previous/` response shape. */
 export interface PreviousHiringApiResponse {
   data: PreviousHiring[];
   pagination: Pagination;
