@@ -184,6 +184,20 @@ export const socials = [
   },
 ];
 
+/** Official store listings for the μLearn mobile app, shown as store badges. */
+export const appStores = [
+  {
+    name: "Google Play",
+    url: "https://play.google.com/store/apps/details?id=org.mulearn.app&hl=en_IN",
+    badge: "/assets/stores/google-play-badge.svg",
+  },
+  {
+    name: "the App Store",
+    url: "https://apps.apple.com/us/app/mulearn/id6835360867",
+    badge: "/assets/stores/app-store-badge.svg",
+  },
+];
+
 export const contactInfo = {
   copyright: `μLearn Foundation | Copyright © ${new Date().getFullYear()} All rights reserved.`,
   address: "Technopark Phase 1, Thiruvananthapuram, Kerala - 695581",

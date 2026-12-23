@@ -7,6 +7,7 @@ import { MotionDiv, MotionH1, MotionHeader, MotionP, MuImage } from "@/component
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
 import { useRedirectToApp } from "@/lib/utils";
+import { appStores } from "@/shared";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
@@ -124,6 +125,44 @@ export function Hero() {
               </Button>
             </MotionDiv>
           </div>
+
+          <MotionDiv
+            custom={5}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={textVariant}
+            className="mt-5 sm:mt-6 flex w-full max-w-md flex-col items-center gap-3"
+          >
+            <div className="flex w-full items-center gap-3">
+              <span className="h-px flex-1 bg-linear-to-r from-transparent to-mulearn-gray-600/40" />
+              <span className="text-sm sm:text-base font-semibold text-mulearn-gray-600">
+                Download the App
+              </span>
+              <span className="h-px flex-1 bg-linear-to-l from-transparent to-mulearn-gray-600/40" />
+            </div>
+            <div className="flex items-center gap-4 sm:gap-7">
+              {appStores.map((store) => (
+                <Link
+                  key={store.url}
+                  href={store.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Get the µLearn app on ${store.name}`}
+                  className="rounded-lg transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mulearn"
+                >
+                  <MuImage
+                    src={store.badge}
+                    alt=""
+                    width={135}
+                    height={40}
+                    unoptimized
+                    className="h-10 sm:h-11"
+                  />
+                </Link>
+              ))}
+            </div>
+          </MotionDiv>
         </div>
       </div>
 

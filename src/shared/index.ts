@@ -23,7 +23,7 @@ export {
   StatsLoader,
   useAnalyticsContext,
 } from "./components";
-export { contactInfo, footer, interestGroups, navItems, socials } from "./data";
+export { appStores, contactInfo, footer, interestGroups, navItems, socials } from "./data";
 export { getApiResponseError } from "./hooks";
 export { useLandingStats } from "./hooks/stats.hooks";
 export type { Address, Email, Name, PAN, Phone } from "./schemas";
