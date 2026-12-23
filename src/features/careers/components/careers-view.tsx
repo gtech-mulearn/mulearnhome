@@ -52,6 +52,16 @@ export function CareersView() {
     goToPage: goToPreviousPage,
   } = usePreviousHiring(ITEMS_PER_PAGE);
 
+  // Totals come from the first page's pagination.count; later page loads keep the count.
+  // `error` is only set when a list has no data at all, so a partial total is never shown.
+  const hiringCalls =
+    ongoingError || previousError
+      ? "error"
+      : (ongoingLoading && ongoingData.length === 0) ||
+          (previousLoading && previousData.length === 0)
+        ? null
+        : ongoingCount + previousCount;
+
   return (
     <div className="min-h-screen">
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-20">
@@ -66,7 +76,7 @@ export function CareersView() {
               opportunities from the industry.
             </p>
 
-            <CareersStats />
+            <CareersStats hiringCalls={hiringCalls} />
             <div className="mt-8 flex justify-center lg:justify-start">
               <Link href="/contact?intent=hiring#get-in-touch">
                 <Button size="lg" className="text-base font-semibold">

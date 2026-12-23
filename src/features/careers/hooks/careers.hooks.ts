@@ -38,8 +38,7 @@ function useHiringPage<T>(
         .then(({ data: items, pagination }) => {
           if (id !== requestId.current) return;
           setData(items);
-          // `pagination` is null for the ongoing-hiring endpoint (backend never sends one) —
-          // fall back to the returned page's item count instead of assuming a total exists.
+          // Fall back to the returned page's item count if the backend omits `pagination`.
           setCount(pagination?.count ?? items.length);
           setPage(nextPage);
           setError(false);
