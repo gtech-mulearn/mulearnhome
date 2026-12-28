@@ -22,10 +22,8 @@ export const emailSchema = z
  */
 export const phoneSchema = z
   .string()
-  .transform((val) => val.replace(/[\s-]/g, ""))
-  .pipe(
-    z.string().regex(/^(\+91)?[0-9]{10}$/, "Please enter a valid 10-digit Indian phone number"),
-  );
+  .regex(/^(\+91[\s]?)?[0-9]{10}$/, "Please enter a valid 10-digit phone number")
+  .min(10, "Phone number must be 10 digits");
 
 /**
  * International phone number validation.

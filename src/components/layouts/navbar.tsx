@@ -40,9 +40,9 @@ export function Navbar() {
     // z-40 keeps the bar above page content but below dialogs and popovers (z-50).
     <div className="sticky top-0 z-40 w-full bg-background p-2 shadow-sm">
       {/* Desktop */}
-      <nav className="hidden h-20 w-full items-center justify-between px-12 xl:flex">
+      <nav className="hidden h-16 w-full items-center justify-between px-12 xl:flex">
         <MuLink href="/" className="flex shrink-0 items-center">
-          <Logo width={256} height={69} />
+          <Logo width={180} height={49} />
         </MuLink>
 
         <NavigationMenu>

@@ -3,38 +3,43 @@
 import { Mail, MapPin } from "lucide-react";
 import { Suspense } from "react";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
-import { IconList, PageHero, Section, SectionHeading } from "@/components/sections";
+import { MuImage } from "@/components/layouts";
+import { IconList, Section, SectionHeading } from "@/components/sections";
 import { clientEnv } from "@/config/env.client";
 import { contactInfo } from "@/shared";
 import { contactPage } from "../data/contact.data";
 import { ContactForm } from "./contact-form";
-import { ContactStats } from "./contact-stats";
 
 export function ContactView() {
   const recaptchaKey: string | undefined = clientEnv.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
   return (
     <div className="min-h-screen">
-      <PageHero
-        title={
-          <>
-            {contactPage.hero.title.line1}{" "}
-            <span className="text-brand-blue">{contactPage.hero.title.line2}</span>
-          </>
-        }
-        description={contactPage.hero.description}
-        image={{
-          src: "/assets/contact/contact-us.svg",
-          alt: "Contact Us",
-          width: 500,
-          height: 500,
-        }}
-        imageClassName="max-w-sm lg:max-w-lg"
-      />
+      <Section className="pb-0 md:pb-0">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <SectionHeading
+            as="h1"
+            align="left"
+            title={
+              <>
+                {contactPage.hero.title.line1}{" "}
+                <span className="text-brand-blue">{contactPage.hero.title.line2}</span>
+              </>
+            }
+            description={contactPage.hero.description}
+          />
+          <MuImage
+            src="/assets/contact/contact-us.svg"
+            alt="Contact Us"
+            width={500}
+            height={500}
+            preload
+            className="mx-auto h-auto w-full max-w-md lg:mr-0"
+          />
+        </div>
+      </Section>
 
-      <ContactStats />
-
-      <Section id="get-in-touch" className="scroll-mt-20">
-        <div className="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_1fr] gap-12 items-start">
+      <Section id="get-in-touch">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <SectionHeading
             align="left"
             title={contactPage.getInTouch.title}

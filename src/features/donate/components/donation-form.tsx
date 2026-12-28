@@ -151,9 +151,10 @@ export function DonationForm() {
           ? ""
           : "Fill in every field marked * and accept the terms to continue.";
 
-  const resetTier = () => {
-    if (!selectedTierId) return;
+  const resetAmount = () => {
+    if (!selectedTierId && !customAmount) return;
     setSelectedTierId(null);
+    setCustomAmount("");
     setValue("donationAmount", 0, { shouldValidate: true });
     setAmountReset(true);
   };
@@ -165,7 +166,7 @@ export function DonationForm() {
     if (next !== "org") {
       setValue("address", "", { shouldValidate: true });
     }
-    resetTier();
+    resetAmount();
     setValue(
       "donationType",
       mode === "one-time" ? "one-time" : next === "org" ? "yearly" : "monthly",
@@ -178,7 +179,7 @@ export function DonationForm() {
   const handleModeChange = (value: string) => {
     const next = value as DonationMode;
     setMode(next);
-    resetTier();
+    resetAmount();
     setValue(
       "donationType",
       next === "one-time" ? "one-time" : isOrganisation ? "yearly" : "monthly",

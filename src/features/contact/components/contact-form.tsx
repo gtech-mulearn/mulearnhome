@@ -582,9 +582,9 @@ export function ContactForm() {
                 <Input
                   id="eventDate"
                   name="eventDate"
-                  type="date"
                   value={formData.eventDate}
                   onChange={handleChange}
+                  placeholder="Expected date"
                 />
               </div>
             </div>
@@ -614,9 +614,9 @@ export function ContactForm() {
                 <Input
                   id="deadline"
                   name="deadline"
-                  type="date"
                   value={formData.deadline}
                   onChange={handleChange}
+                  placeholder="Submission deadline"
                 />
               </div>
             </div>

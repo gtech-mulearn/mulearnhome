@@ -5,5 +5,5 @@ export const manualStats = {
   products: { value: 120, updatedOn: "2025-12-23" },
   gigWorkValue: { value: "1.3Cr", updatedOn: "2025-12-23" },
   verifiedProjects: { value: 2500, updatedOn: "2026-02-17" },
-  hiredCandidates: { value: 1222, updatedOn: "2026-06-05" },
+  hiredCandidates: { value: 1285, updatedOn: "2026-12-28" },
 } as const;

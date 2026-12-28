@@ -66,9 +66,9 @@ h5 {
     display: none;
 }
 
-/* Keep anchor targets clear of the sticky navbar (6rem tall). */
+/* Keep anchor targets clear of the sticky navbar (5rem tall). */
 html {
-    scroll-padding-top: 6.5rem;
+    scroll-padding-top: 5.5rem;
 }
 
 /* In the base layer so components with their own focus style can opt out with outline-none. */
