@@ -6,7 +6,7 @@ export const galleryEvents: GalleryEvent[] = (
       slug: "dod",
       name: "The Dawn of DPI",
       date: "March 14, 2024",
-      location: "Concert Hall, Kerala Arts and Crafts Village, Trivandrum",
+      location: "Concert Hall, Kerala Arts and Crafts Village, Thiruvananthapuram",
       coverImage: "/assets/gallery/dod/4.webp",
       description:
         "A high-impact event within the µLearn ecosystem that explores how India’s digital infrastructure is creating new frontiers for developers and entrepreneurs.",
@@ -45,7 +45,7 @@ export const galleryEvents: GalleryEvent[] = (
       location: "Thiruvananthapuram, Kerala",
       coverImage: "/assets/gallery/huddleglobal/1.webp",
       description:
-        "Huddle Global 2025 brought together startups, investors, and innovators for a dynamic and impactful experience.With inspiring sessions, meaningful collaborations, and successful matchmaking, it marked a major milestone in India’s startup ecosystem.",
+        "Huddle Global 2023 brought together startups, investors, and innovators for a dynamic and impactful experience. With inspiring sessions, meaningful collaborations, and successful matchmaking, it marked a major milestone in India’s startup ecosystem.",
       media: [
         {
           type: "image",
@@ -70,12 +70,7 @@ export const galleryEvents: GalleryEvent[] = (
         {
           type: "image",
           src: "/assets/gallery/huddleglobal/5.webp",
-          alt: "Group photo of speakers and organizers on stage",
-        },
-        {
-          type: "image",
-          src: "/assets/gallery/huddleglobal/6.webp",
-          alt: "Interactive workshop session with hands-on learning",
+          alt: "Speaker at a podium addressing participants at Huddle Global",
         },
         {
           type: "image",
@@ -91,7 +86,7 @@ export const galleryEvents: GalleryEvent[] = (
     },
     {
       slug: "in50hr",
-      name: "In50HRS",
+      name: "In50Hours",
       date: "July 5-7, 2024",
       location: "Integrated Start-up Complex, KSUM, Kochi",
       coverImage: "/assets/gallery/in50hr/1.webp",
@@ -101,7 +96,7 @@ export const galleryEvents: GalleryEvent[] = (
         {
           type: "image",
           src: "/assets/gallery/in50hr/1.webp",
-          alt: "Opening ceremony and team formation at In50Hrs hackathon",
+          alt: "Opening ceremony and team formation at In50Hours hackathon",
         },
         {
           type: "image",
@@ -148,7 +143,7 @@ export const galleryEvents: GalleryEvent[] = (
     {
       slug: "launchpad2024",
       name: "Launchpad Kerala 2024",
-      month: "July 15, 2024",
+      date: "July 15, 2024",
       location: "Clubhouse, Technopark, Thiruvananthapuram",
       coverImage: "/assets/gallery/launchpad2024/1.webp",
       description:
@@ -162,12 +157,7 @@ export const galleryEvents: GalleryEvent[] = (
         {
           type: "image",
           src: "/assets/gallery/launchpad2024/2.webp",
-          alt: "Company representatives at recruitment booths interacting with candidates",
-        },
-        {
-          type: "image",
-          src: "/assets/gallery/launchpad2024/3.webp",
-          alt: "Technical interview session between recruiters and job seekers",
+          alt: "Guests lighting the inaugural lamp at Launchpad Kerala",
         },
         {
           type: "image",
@@ -303,13 +293,8 @@ export const galleryEvents: GalleryEvent[] = (
         },
         {
           type: "image",
-          alt: "Delegates networking in the conference hall",
+          alt: "Award being presented on stage at Permute 2025",
           src: "/assets/gallery/permute2025/20.webp",
-        },
-        {
-          type: "image",
-          alt: "Chief guest lighting the inaugural lamp",
-          src: "/assets/gallery/permute2025/21.webp",
         },
         {
           type: "image",
@@ -368,7 +353,7 @@ export const galleryEvents: GalleryEvent[] = (
         {
           type: "image",
           src: "/assets/gallery/codestorm/2.webp",
-          alt: "Team presenting their prototype at CodeStorm",
+          alt: "Speaker addressing participants at CodeStorm",
         },
       ],
     },
@@ -398,12 +383,6 @@ export const galleryEvents: GalleryEvent[] = (
           type: "image",
           src: "/assets/gallery/hrolympus/3.webp",
           alt: "Attendees networking at OLYMPUS: The HR Icon",
-        },
-
-        {
-          type: "image",
-          src: "/assets/gallery/hrolympus/4.webp",
-          alt: "Group photo from OLYMPUS: The HR Icon",
         },
       ],
     },

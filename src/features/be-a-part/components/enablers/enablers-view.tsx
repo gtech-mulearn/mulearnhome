@@ -9,7 +9,7 @@ import { WhoIsEnabler } from "./who-is-enabler";
 
 export function EnablersView() {
   return (
-    <main className="min-h-screen bg-mulearn-whitish">
+    <div className="min-h-screen bg-background">
       <EnablersHero />
       <WhoIsEnabler />
       <EnablersBenefits />
@@ -18,6 +18,6 @@ export function EnablersView() {
       <MissionAndGrowth />
       <Onboarding />
       <GetInTouch />
-    </main>
+    </div>
   );
 }

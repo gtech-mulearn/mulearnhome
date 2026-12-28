@@ -187,13 +187,13 @@ export function useConsentManager(): UseConsentManagerReturn {
 
   // Derived state
   const hasInteracted = consent?.hasInteracted ?? false;
-  const hasAnalyticsConsent = consent?.categories?.analytics ?? false;
-  const hasPerformanceConsent = consent?.categories?.performance ?? false;
-  const hasMarketingConsent = consent?.categories?.marketing ?? false;
+  const hasAnalyticsConsent = !isDNT && (consent?.categories?.analytics ?? false);
+  const hasPerformanceConsent = !isDNT && (consent?.categories?.performance ?? false);
+  const hasMarketingConsent = !isDNT && (consent?.categories?.marketing ?? false);
 
   return {
     consent,
-    showBanner: isHydrated && showBanner,
+    showBanner: isHydrated && showBanner && !isDNT,
     hasInteracted,
     hasAnalyticsConsent,
     hasPerformanceConsent,

@@ -1,2 +1,1 @@
-export type { SocialLinksGroup } from "./socials.data";
-export { socialLinks } from "./socials.data";
+export { GITHUB_URL, interestChannels, mainChannels } from "./socials.data";

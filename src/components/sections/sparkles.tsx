@@ -24,7 +24,7 @@ const Star = ({ className }: { className?: string }) => (
 export const Sparkles = ({ className }: { className?: string }) => (
   <div
     aria-hidden="true"
-    className={cn("pointer-events-none absolute hidden lg:block text-mulearn-blackish", className)}
+    className={cn("pointer-events-none absolute hidden lg:block text-foreground", className)}
   >
     <Star className="size-15" />
     <Star className="absolute -right-3 -bottom-2.5 size-5" />

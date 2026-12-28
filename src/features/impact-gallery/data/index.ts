@@ -1,1 +1,1 @@
-export { galleryCategories, galleryData, impactStatsFromCounts } from "./impact-gallery.data";
+export { galleryCategories, galleryData } from "./impact-gallery.data";

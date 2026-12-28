@@ -1,48 +1,89 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useSyncExternalStore } from "react";
 import type { Counts } from "../types/stats.types";
 
-export function useLandingStats() {
-  const [counts, setCounts] = useState<Counts | null>(null);
-  const [hasError, setHasError] = useState(false);
-  const socketRef = useRef<WebSocket | null>(null);
+/** Public endpoint, no auth. */
+const LANDING_STATS_URL = "wss://mulearn.org/ws/v1/public/landing-stats/";
 
-  useEffect(() => {
-    if (!socketRef.current) {
+interface LandingStats {
+  counts: Counts | null;
+  /** True only when there is nothing to show; a failure after data arrived keeps the last counts. */
+  hasError: boolean;
+}
+
+const FIRST_MESSAGE_TIMEOUT_MS = 8000;
+const INITIAL_STATE: LandingStats = { counts: null, hasError: false };
+
+// One connection shared by every component on the page: opened by the first subscriber, closed by the last.
+let state = INITIAL_STATE;
+let disconnect: (() => void) | null = null;
+const listeners = new Set<() => void>();
+
+function setState(next: LandingStats) {
+  state = next;
+  for (const listener of listeners) listener();
+}
+
+function fail() {
+  if (!state.counts && !state.hasError) setState({ counts: null, hasError: true });
+}
+
+function connect() {
+  if (state.hasError) setState(INITIAL_STATE);
+
+  let socket: WebSocket;
+  try {
+    socket = new WebSocket(LANDING_STATS_URL);
+  } catch (error) {
+    console.error("Failed to initialize WebSocket:", error);
+    fail();
+    return;
+  }
+
+  const controller = new AbortController();
+  const { signal } = controller;
+  const timeout = setTimeout(fail, FIRST_MESSAGE_TIMEOUT_MS);
+
+  socket.addEventListener(
+    "message",
+    (event: MessageEvent) => {
       try {
-        const socket = new WebSocket("wss://mulearn.org/ws/v1/public/landing-stats/");
-        socketRef.current = socket;
-
-        const handleMessage = (event: MessageEvent) => {
-          try {
-            setCounts(JSON.parse(event.data) as Counts);
-          } catch (e) {
-            console.error("Failed to parse WebSocket message:", e);
-            setHasError(true);
-          }
-        };
-
-        const handleError = (event: Event) => {
-          console.error("WebSocket error:", event);
-          setHasError(true);
-        };
-
-        socket.addEventListener("message", handleMessage);
-        socket.addEventListener("error", handleError);
-
-        return () => {
-          socket.removeEventListener("message", handleMessage);
-          socket.removeEventListener("error", handleError);
-          socket.close();
-          socketRef.current = null;
-        };
+        setState({ counts: JSON.parse(event.data) as Counts, hasError: false });
+        clearTimeout(timeout);
       } catch (error) {
-        console.error("Failed to initialize WebSocket:", error);
-        setHasError(true);
+        console.error("Failed to parse WebSocket message:", error);
+        fail();
       }
-    }
-  }, []);
+    },
+    { signal },
+  );
+  socket.addEventListener("error", fail, { signal });
+  socket.addEventListener("close", fail, { signal });
 
-  return { counts, hasError };
+  disconnect = () => {
+    clearTimeout(timeout);
+    controller.abort();
+    socket.close();
+  };
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  if (listeners.size === 1) connect();
+
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0) {
+      disconnect?.();
+      disconnect = null;
+    }
+  };
+}
+
+const getSnapshot = () => state;
+const getServerSnapshot = () => INITIAL_STATE;
+
+export function useLandingStats() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

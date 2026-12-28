@@ -73,6 +73,8 @@ function buildWeeklyTwitchParams(params: WeeklyTwitchParams): URLSearchParams {
     }
   }
   if (params.search) out.append("search", params.search);
+  if (params.zone) out.append("zone", params.zone);
+  if (params.sortBy) out.append("sortBy", params.sortBy);
   if (params.pageIndex !== undefined) out.append("pageIndex", String(params.pageIndex));
   if (params.perPage) out.append("perPage", String(params.perPage));
   return out;

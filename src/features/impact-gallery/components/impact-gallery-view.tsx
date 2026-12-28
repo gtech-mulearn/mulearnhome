@@ -11,9 +11,7 @@ export function ImpactGalleryView() {
     <>
       <FilterButtons activeFilter={activeFilter} onFilterChange={setActiveFilter} />
 
-      <div className="max-w-6xl mx-auto">
-        <GalleryGrid activeFilter={activeFilter} />
-      </div>
+      <GalleryGrid activeFilter={activeFilter} />
     </>
   );
 }

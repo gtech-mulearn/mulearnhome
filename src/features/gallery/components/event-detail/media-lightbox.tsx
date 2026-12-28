@@ -4,10 +4,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect } from "react";
 import { MuImage } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import type { GalleryMediaItem } from "../../types/gallery.types";
 
 interface MediaLightboxProps {
+  title: string;
   images: GalleryMediaItem[];
   open: boolean;
   index: number;
@@ -15,7 +16,14 @@ interface MediaLightboxProps {
   onNavigate: (i: number) => void;
 }
 
-export function MediaLightbox({ images, open, index, onClose, onNavigate }: MediaLightboxProps) {
+export function MediaLightbox({
+  title,
+  images,
+  open,
+  index,
+  onClose,
+  onNavigate,
+}: MediaLightboxProps) {
   const selected = images[index];
 
   const goPrevious = () => {
@@ -58,33 +66,39 @@ export function MediaLightbox({ images, open, index, onClose, onNavigate }: Medi
 
   return (
     <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && onClose()}>
-      <DialogContent className="max-w-5xl w-[calc(100%-2rem)] p-4 md:p-6" showCloseButton>
+      <DialogContent
+        className="w-[calc(100%-2rem)] p-4 sm:max-w-5xl md:p-6"
+        showCloseButton
+        aria-describedby={undefined}
+      >
+        <DialogTitle className="sr-only">{title} photos</DialogTitle>
         <div className="relative">
           <MuImage
             src={selected.src}
             alt={selected.alt || "Gallery image"}
             width={1600}
             height={1000}
-            className="w-full h-auto max-h-[70vh] object-contain rounded-xl"
+            sizes="(min-width: 1024px) 976px, 100vw"
+            className="mx-auto h-auto max-h-[70vh] w-auto object-contain rounded-xl"
           />
 
           {images.length > 1 && (
             <>
               <Button
-                variant="ghost"
+                variant="plain"
                 size="icon"
                 onClick={goPrevious}
-                className="absolute left-2 top-1/2 -translate-y-1/2 bg-mulearn-whitish/80 hover:bg-mulearn-whitish"
+                className="absolute left-2 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="w-5 h-5" />
               </Button>
 
               <Button
-                variant="ghost"
+                variant="plain"
                 size="icon"
                 onClick={goNext}
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-mulearn-whitish/80 hover:bg-mulearn-whitish"
+                className="absolute right-2 top-1/2 -translate-y-1/2 bg-background/80 hover:bg-background"
                 aria-label="Next image"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -94,13 +108,14 @@ export function MediaLightbox({ images, open, index, onClose, onNavigate }: Medi
         </div>
 
         <div className="flex items-center justify-between mt-3">
-          <p className="text-mulearn-gray-600 text-sm">
+          <p className="text-muted-foreground text-sm" aria-live="polite" aria-atomic="true">
             {index + 1} / {images.length}
+            <span className="sr-only">: {selected.alt}</span>
           </p>
         </div>
 
         {selected.caption && (
-          <p className="text-sm text-mulearn-gray-600 mt-2">{selected.caption}</p>
+          <p className="text-sm text-muted-foreground mt-2">{selected.caption}</p>
         )}
       </DialogContent>
     </Dialog>

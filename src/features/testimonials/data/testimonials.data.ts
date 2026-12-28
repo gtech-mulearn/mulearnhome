@@ -5,7 +5,7 @@ export const videoTestimonials: VideoTestimonial[] = [
     id: "1",
     name: "Dr Saji Gopinath",
     role: "Vice Chancellor",
-    company: "Digital University of Kerala",
+    company: "Digital University Kerala",
     videoUrl: "LgDKzzz8xp4",
   },
   {
@@ -45,8 +45,8 @@ export const videoTestimonials: VideoTestimonial[] = [
   },
   {
     id: "7",
-    name: "Google",
-    role: "Program Manager",
+    name: "Garima Mehra & Farish C V",
+    role: "Program Managers",
     company: "Google",
     videoUrl: "b7u86JWH6ww",
   },
@@ -59,9 +59,9 @@ export const videoTestimonials: VideoTestimonial[] = [
   },
   {
     id: "9",
-    name: "Sangeetha",
-    role: "",
-    company: "",
+    name: "Sangeetha Sreekumar",
+    role: "Assistant General Manager – Human Resources",
+    company: "ThinkPalm Technologies Pvt. Ltd",
     videoUrl: "SyxOSPx4b5o",
   },
   {
@@ -105,7 +105,7 @@ export const textTestimonials: TextTestimonial[] = [
   {
     id: "t3",
     name: "Shri K N Balagopal",
-    role: "Minister for Finance",
+    role: "Ex-Minister for Finance",
     company: "Government of Kerala",
     muid: "",
     profileImage: "/assets/testimonials/balagopal.webp",
@@ -148,7 +148,7 @@ export const textTestimonials: TextTestimonial[] = [
     id: "t6",
     name: "Dr. Saji Gopinath",
     role: "Vice Chancellor",
-    company: "Kerala Digital University",
+    company: "Digital University Kerala",
     muid: "",
     profileImage: "/assets/testimonials/kdu.webp",
     quote: "µLearn provides a revolutionalised way of learning in a very experienced manner.",

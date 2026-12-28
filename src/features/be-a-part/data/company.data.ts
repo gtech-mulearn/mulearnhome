@@ -28,90 +28,39 @@ export const CompanyFeatures = [
 ];
 
 export const CompanyPartners = [
-  {
-    image: "/assets/company/foxlab.webp",
-    title: "foxlab",
-  },
-  {
-    image: "/assets/company/gdsc.webp",
-    title: "gdsc",
-  },
+  { image: "/assets/company/foxlab.webp", title: "Foxlab Makerspace", width: 158, height: 158 },
+  { image: "/assets/company/gdsc.webp", title: "Google Developers", width: 283, height: 158 },
   {
     image: "/assets/company/google-android.webp",
-    title: "google_android",
+    title: "Android Educators",
+    width: 250,
+    height: 96,
   },
-  {
-    image: "/assets/company/google.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/ieee.webp",
-    title: "ieee",
-  },
-  {
-    image: "/assets/company/softnotions.webp",
-    title: "softnotions",
-  },
-  {
-    image: "/assets/company/tiltlabs.webp",
-    title: "tiltlabs",
-  },
-  {
-    image: "/assets/company/tp.webp",
-    title: "Technopark",
-  },
-  {
-    image: "/assets/company/kuttycoders.webp",
-    title: "foxlab",
-  },
-  {
-    image: "/assets/company/triassic.webp",
-    title: "foxlab",
-  },
+  { image: "/assets/company/google.webp", title: "Google", width: 238, height: 133 },
+  { image: "/assets/company/ieee.webp", title: "IEEE", width: 258, height: 92 },
+  { image: "/assets/company/softnotions.webp", title: "Softnotions", width: 279, height: 119 },
+  { image: "/assets/company/tiltlabs.webp", title: "TiltLabs", width: 360, height: 71 },
+  { image: "/assets/company/tp.webp", title: "Technopark", width: 263, height: 56 },
+  { image: "/assets/company/kuttycoders.webp", title: "KuttyCoders", width: 233, height: 200 },
+  { image: "/assets/company/triassic.webp", title: "Triassic", width: 179, height: 179 },
 ];
 
 export const CompanyPartners1 = [
-  {
-    image: "/assets/company/icfoss.webp",
-    title: "foxlab",
-  },
-  {
-    image: "/assets/company/kites.webp",
-    title: "gdsc",
-  },
-  {
-    image: "/assets/company/ksum.webp",
-    title: "google_android",
-  },
-  {
-    image: "/assets/company/kdisc.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/blockchain.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/ecesis.webp",
-    title: "Google",
-  },
+  { image: "/assets/company/icfoss.webp", title: "ICFOSS", width: 296, height: 138 },
+  { image: "/assets/company/kites.webp", title: "Kites Foundation", width: 117, height: 154 },
+  { image: "/assets/company/ksum.webp", title: "Kerala Startup Mission", width: 217, height: 175 },
+  { image: "/assets/company/kdisc.webp", title: "K-DISC", width: 267, height: 88 },
+  { image: "/assets/company/blockchain.webp", title: "KBA", width: 156, height: 156 },
+  { image: "/assets/company/ecesis.webp", title: "Ecesis", width: 150, height: 150 },
   {
     image: "/assets/company/experion.webp",
-    title: "Google",
+    title: "Experion Technologies",
+    width: 242,
+    height: 200,
   },
-  {
-    image: "/assets/company/pits.webp",
-    title: "Google",
-  },
-  {
-    image: "/assets/company/suntec.webp",
-    title: "Google",
-  },
-
-  {
-    image: "/assets/company/thinkpalm.webp",
-    title: "Google",
-  },
+  { image: "/assets/company/pits.webp", title: "PITS", width: 154, height: 154 },
+  { image: "/assets/company/suntec.webp", title: "SunTec", width: 279, height: 200 },
+  { image: "/assets/company/thinkpalm.webp", title: "ThinkPalm", width: 225, height: 200 },
 ];
 
 export const SuccessStories = [
@@ -139,7 +88,7 @@ export const SuccessStories = [
     role: "Vice Chancellor",
     company: "Kerala Digital University",
     profileImage: "/assets/testimonials/kdu.webp",
-    quote: "µLearn provides a revolutionalised way of learning in a very experienced manner.",
+    quote: "µLearn provides a revolutionised way of learning in a very experienced manner.",
   },
   {
     id: "t4",

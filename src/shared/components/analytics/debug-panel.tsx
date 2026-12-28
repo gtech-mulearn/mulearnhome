@@ -111,7 +111,7 @@ export function DebugPanel() {
       >
         <Bug className="h-5 w-5" />
         {events.length > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-mulearn-trusty-blue text-xs font-bold">
+          <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-brand-blue text-xs font-bold">
             {events.length}
           </span>
         )}
@@ -130,7 +130,7 @@ export function DebugPanel() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-gray-700 bg-gray-800 p-3">
               <div className="flex items-center gap-2">
-                <Activity className="h-4 w-4 text-mulearn-trusty-blue" />
+                <Activity className="h-4 w-4 text-brand-blue" />
                 <span className="text-sm font-semibold">Analytics Debug</span>
               </div>
               <div className="flex items-center gap-1">
@@ -241,7 +241,7 @@ export function DebugPanel() {
                                 title={JSON.stringify(event.params, null, 2)}
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="font-medium text-mulearn-trusty-blue">
+                                  <span className="font-medium text-brand-blue">
                                     {event.eventName}
                                   </span>
                                   <span className="text-gray-500">

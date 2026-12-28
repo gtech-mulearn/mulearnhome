@@ -23,11 +23,16 @@ export function SectionHeading({
   title,
   description,
   align = "center",
+  as: Heading = "h2",
+  size = "default",
   className,
 }: {
   title: ReactNode;
   description?: ReactNode;
   align?: "center" | "left";
+  as?: "h1" | "h2" | "h3";
+  /** "sm" is for headings inside a section that already has its own. */
+  size?: "default" | "sm";
   className?: string;
 }) {
   const centered = align === "center";
@@ -39,13 +44,19 @@ export function SectionHeading({
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={cn(centered ? "mx-auto max-w-4xl text-center" : "max-w-2xl", className)}
     >
-      <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black leading-tight text-balance">
+      <Heading
+        className={cn(
+          "font-black leading-tight text-balance",
+          size === "sm" ? "text-2xl md:text-3xl" : "text-3xl sm:text-4xl md:text-5xl lg:text-6xl",
+        )}
+      >
         {title}
-      </h2>
+      </Heading>
       {description && (
         <p
           className={cn(
-            "mt-4 text-lg md:text-xl text-mulearn-gray-600 text-pretty",
+            "text-muted-foreground text-pretty",
+            size === "sm" ? "mt-2 text-base md:text-lg" : "mt-4 text-lg md:text-xl",
             centered && "mx-auto max-w-3xl",
           )}
         >

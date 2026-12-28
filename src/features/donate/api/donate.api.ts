@@ -8,6 +8,7 @@ import type {
   DonateSubscriptionCreateApiResponse,
   DonateVerifyApiResponse,
   DonationFormPayload,
+  PaymentEvents,
   RazorpayErrorResponse,
   RazorpayOrderResponse,
   RazorpaySubscriptionResponse,
@@ -33,28 +34,24 @@ const createBaseRazorpayOptions = (data: DonationFormPayload, razorpayKey: strin
 });
 
 const handlePaymentSuccess = (
-  pdfData: ApiResponse<DonateVerifyApiResponse>,
+  receipt: DonateVerifyApiResponse,
   data: DonationFormPayload,
   paymentId: string,
-  orderId?: string,
-  subscriptionId?: string,
 ) => {
-  localStorage.setItem(
+  sessionStorage.setItem(
     "donationData",
     JSON.stringify({
-      ...pdfData,
       donationType: data.donationType,
       amount: data.amount,
       name: data.name,
       email: data.email,
       paymentId,
-      orderId,
-      subscriptionId,
-      isSubscription: !!subscriptionId,
+      invoiceNumber: receipt.invoice_number,
+      invoicePdf: receipt.invoice_pdf,
     }),
   );
 
-  const storeData = localStorage.getItem("donationData");
+  const storeData = sessionStorage.getItem("donationData");
   if (storeData) {
     window.location.href = "/donate/success";
   } else {
@@ -73,10 +70,18 @@ const loadRazorpayScript = async (): Promise<void> => {
 
   const script = document.createElement("script");
   script.src = "https://checkout.razorpay.com/v1/checkout.js";
-  document.body.appendChild(script);
 
-  await new Promise<void>((resolve) => {
+  await new Promise<void>((resolve, reject) => {
     script.onload = () => resolve();
+    script.onerror = () => {
+      script.remove();
+      reject(
+        new Error(
+          "Could not load the payment window. Check your connection or ad blocker, then try again.",
+        ),
+      );
+    };
+    document.body.appendChild(script);
   });
 };
 
@@ -90,10 +95,10 @@ const getRazorpayKey = (): string => {
   return razorpayKey;
 };
 
-export const submitDonationForm = async (data: DonationFormPayload) => {
-  await loadRazorpayScript();
-
+export const submitDonationForm = async (data: DonationFormPayload, events?: PaymentEvents) => {
   try {
+    await loadRazorpayScript();
+
     const envelope = await publicGateway.post<ApiResponse<DonateOrderApiResponse>>(
       endpoints.donation.order,
       {
@@ -125,6 +130,7 @@ export const submitDonationForm = async (data: DonationFormPayload) => {
       description: `Donation - ${data.donationType.charAt(0).toUpperCase() + data.donationType.slice(1)}`,
       order_id: paymentId,
       handler: (response: RazorpayOrderResponse) => {
+        events?.onVerifying();
         publicGateway
           .post<ApiResponse<DonateVerifyApiResponse>>(endpoints.donation.verify, {
             razorpay_order_id: response.razorpay_order_id,
@@ -135,15 +141,11 @@ export const submitDonationForm = async (data: DonationFormPayload) => {
             toast.success(
               res.message?.general?.[0] || "Payment Successful! Thank you for your donation.",
             );
-            handlePaymentSuccess(
-              res,
-              data,
-              response.razorpay_payment_id,
-              response.razorpay_order_id,
-            );
+            handlePaymentSuccess(res.response, data, response.razorpay_payment_id);
           })
           .catch((error) => {
             console.error("Payment verification error:", error);
+            events?.onVerifyFailed(response.razorpay_payment_id);
             toast.error(
               getApiResponseError(error, {
                 fallback: "Error in validating payment. Please contact support.",
@@ -154,6 +156,7 @@ export const submitDonationForm = async (data: DonationFormPayload) => {
       modal: {
         ondismiss: () => {
           toast.error("Payment cancelled");
+          events?.onDismiss();
         },
       },
     };
@@ -171,10 +174,10 @@ export const submitDonationForm = async (data: DonationFormPayload) => {
   }
 };
 
-export const submitSubscription = async (data: DonationFormPayload) => {
-  await loadRazorpayScript();
-
+export const submitSubscription = async (data: DonationFormPayload, events?: PaymentEvents) => {
   try {
+    await loadRazorpayScript();
+
     const envelope = await publicGateway.post<ApiResponse<DonateSubscriptionCreateApiResponse>>(
       endpoints.donation.subscription,
       {
@@ -203,6 +206,7 @@ export const submitSubscription = async (data: DonationFormPayload) => {
       subscription_id: subscriptionId,
       description: `${data.donationType.charAt(0).toUpperCase() + data.donationType.slice(1)} Recurring Donation - ₹${(amount / 100).toLocaleString("en-IN")}`,
       handler: (response: RazorpaySubscriptionResponse) => {
+        events?.onVerifying();
         publicGateway
           .post<ApiResponse<DonateVerifyApiResponse>>(endpoints.donation.subscriptionVerify, {
             razorpay_subscription_id: response.razorpay_subscription_id,
@@ -214,16 +218,11 @@ export const submitSubscription = async (data: DonationFormPayload) => {
               res.message?.general?.[0] ||
                 "Subscription Successful! Thank you for your recurring donation.",
             );
-            handlePaymentSuccess(
-              res,
-              data,
-              response.razorpay_payment_id,
-              undefined,
-              response.razorpay_subscription_id,
-            );
+            handlePaymentSuccess(res.response, data, response.razorpay_payment_id);
           })
           .catch((error) => {
             console.error("Subscription verification error:", error);
+            events?.onVerifyFailed(response.razorpay_payment_id);
             toast.error(
               getApiResponseError(error, {
                 fallback: "Error in validating subscription. Please contact support.",
@@ -234,6 +233,7 @@ export const submitSubscription = async (data: DonationFormPayload) => {
       modal: {
         ondismiss: () => {
           toast.error("Subscription cancelled");
+          events?.onDismiss();
         },
       },
     };

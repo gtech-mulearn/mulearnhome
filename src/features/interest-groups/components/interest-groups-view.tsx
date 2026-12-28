@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import {
   CtaBanner,
   FeatureCard,
@@ -19,23 +19,21 @@ export async function InterestGroupsView() {
   const groups = await getInterestGroupDisplayItems();
 
   return (
-    <div className="min-h-screen bg-mulearn-whitish">
+    <div className="min-h-screen bg-background">
       <PageHero
         title={
           <>
-            Find your <span className="text-mulearn">tribe</span>, grow together
+            Find your <span className="text-brand-blue">tribe</span>, grow together
           </>
         }
-        description="Join communities where learners explore specific domains, collaborate on projects and grow together through shared curiosity and hands-on learning."
+        description="Join communities where learners explore specific domains, collaborate on projects and grow together through shared curiosity and hands-on learning. To join, sign in and choose your groups on your profile page."
         actions={
           <>
             <Button asChild className="font-semibold">
-              <Link href="#groups">Browse groups</Link>
+              <MuLink href="#groups">Browse groups</MuLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <Link href={JOIN_URL} target="_blank" rel="noopener noreferrer">
-                Join an Interest Group
-              </Link>
+              <MuLink href={JOIN_URL}>Join an Interest Group</MuLink>
             </Button>
           </>
         }
@@ -54,7 +52,7 @@ export async function InterestGroupsView() {
         <SectionHeading
           title={
             <>
-              Built on community <span className="text-mulearn">values</span>
+              Built on community <span className="text-brand-blue">values</span>
             </>
           }
           description="At µLearn, we believe in the power of learning together."
@@ -75,16 +73,14 @@ export async function InterestGroupsView() {
       <StepsSection
         title={
           <>
-            Your learning <span className="text-mulearn">journey</span>
+            Your learning <span className="text-brand-blue">journey</span>
           </>
         }
         description="From curiosity to career readiness in five steps."
         steps={igJourneySteps}
         action={
           <Button asChild className="font-semibold">
-            <Link href={JOIN_URL} target="_blank" rel="noopener noreferrer">
-              Start your journey
-            </Link>
+            <MuLink href={JOIN_URL}>Start your journey</MuLink>
           </Button>
         }
       />
@@ -93,8 +89,8 @@ export async function InterestGroupsView() {
 
       <CtaBanner
         title="Ready to find your tribe?"
-        description="Join thousands of learners who are building skills, making connections and preparing for the careers of tomorrow."
-        action={{ label: "Join an Interest Group", href: JOIN_URL, external: true }}
+        description="Join thousands of learners who are building skills, making connections and preparing for the careers of tomorrow. Sign in and choose your groups on your profile page."
+        action={{ label: "Join an Interest Group", href: JOIN_URL }}
       />
     </div>
   );

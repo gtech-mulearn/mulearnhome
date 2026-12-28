@@ -7,11 +7,6 @@ export const contactPage = {
     },
     description:
       "Join our growing community of learners, innovators, and partners. Whether you're starting your journey or looking to collaborate, we're here to support your growth every step of the way.",
-    stats: [
-      { value: "60K+", label: "Learners" },
-      { value: "400+", label: "Partners" },
-      { value: "48h", label: "Response" },
-    ],
   },
   getInTouch: {
     title: "Get in Touch",

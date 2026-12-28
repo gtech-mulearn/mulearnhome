@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { MotionDiv } from "@/components/layouts";
+import { MotionDiv, MuLink } from "@/components/layouts";
 import {
   CtaBanner,
   FeatureCard,
@@ -16,23 +15,21 @@ import { LevelsOverview } from "./levels-overview";
 
 export function LevelStructureView() {
   return (
-    <div className="min-h-screen bg-mulearn-whitish">
+    <div className="min-h-screen bg-background">
       <PageHero
         title={
           <>
-            The <span className="text-mulearn">µLearn</span> Odyssey
+            The <span className="text-brand-blue">µLearn</span> Odyssey
           </>
         }
         description="All learners enter college with a bag full of hopes and a pocket full of dreams. For most, the next three or four years are predictable: attend lectures, write exams, finish the degree. µLearn's seven levels turn those years into a journey."
         actions={
           <>
             <Button asChild className="font-semibold">
-              <Link href="#levels">Begin the odyssey</Link>
+              <MuLink href="#levels">Begin the odyssey</MuLink>
             </Button>
             <Button asChild variant="outline" className="rounded-full">
-              <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noopener noreferrer">
-                Join µLearn
-              </Link>
+              <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL}>Join µLearn</MuLink>
             </Button>
           </>
         }
@@ -41,6 +38,7 @@ export function LevelStructureView() {
           alt: "A µLearn astronaut leaping forward",
           width: 760,
           height: 903,
+          sizes: "(min-width: 1024px) 384px, (min-width: 640px) 320px, 240px",
         }}
         imageClassName="max-w-[15rem] sm:max-w-xs lg:max-w-sm"
       />
@@ -51,7 +49,7 @@ export function LevelStructureView() {
             align="left"
             title={
               <>
-                Every learner holds <span className="text-mulearn">quiet dreams</span>
+                Every learner holds <span className="text-brand-blue">quiet dreams</span>
               </>
             }
             description="But they remain invisible until spoken aloud. And exactly at this point, their journey with µLearn begins."
@@ -63,11 +61,11 @@ export function LevelStructureView() {
 
       <LevelsOverview />
 
-      <div className="mx-auto max-w-7xl px-6">
+      <Section className="py-0 md:py-0">
         {levels.map((level) => (
           <LevelArticle key={level.number} level={level} />
         ))}
-      </div>
+      </Section>
 
       <Section>
         <MotionDiv
@@ -76,20 +74,18 @@ export function LevelStructureView() {
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
-          <figure className="mx-auto max-w-4xl border-l-4 border-mulearn pl-6 md:pl-8">
-            <blockquote className="text-2xl md:text-3xl font-medium leading-snug text-mulearn-blackish text-pretty">
-              “Instead of falling into the cycle they find in college, students can find their own
-              path. A predictable college life turns extraordinary by investing in the right skills
-              to complement their passion.”
-            </blockquote>
-          </figure>
+          <p className="mx-auto max-w-4xl border-l-4 border-brand-blue pl-6 md:pl-8 text-2xl md:text-3xl font-medium leading-snug text-foreground text-pretty">
+            Instead of falling into the cycle they find in college, students can find their own
+            path. A predictable college life turns extraordinary by investing in the right skills to
+            complement their passion.
+          </p>
         </MotionDiv>
 
         <SectionHeading
           className="mt-20"
           title={
             <>
-              Why it <span className="text-mulearn">matters</span>
+              Why it <span className="text-brand-blue">matters</span>
             </>
           }
           description="One journey, with value for everyone around the learner."
@@ -113,7 +109,6 @@ export function LevelStructureView() {
         action={{
           label: "Start your odyssey",
           href: clientEnv.NEXT_PUBLIC_APP_URL,
-          external: true,
         }}
       />
     </div>

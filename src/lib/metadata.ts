@@ -34,7 +34,7 @@ export function constructMetadata({
     icons: { icon: "/favicon.ico" },
     openGraph: {
       type: "website",
-      url: canonical || siteConfig.url,
+      ...(canonical && { url: canonical }),
       title,
       description,
       siteName: siteConfig.name,
@@ -47,7 +47,7 @@ export function constructMetadata({
       images: [image],
     },
     metadataBase: new URL(siteConfig.url),
-    alternates: { canonical: canonical || siteConfig.url },
+    ...(canonical && { alternates: { canonical } }),
     ...(noIndex && { robots: { index: false, follow: false } }),
   };
 }

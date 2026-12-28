@@ -1,5 +1,6 @@
 import type { Variants } from "framer-motion";
-import { MotionDiv, MotionSection, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage } from "@/components/layouts";
+import { Section, SectionHeading } from "@/components/sections";
 import { Card, CardContent } from "@/components/ui/card";
 import { opportunities } from "../data/home.data";
 
@@ -14,56 +15,55 @@ const fadeInUp: Variants = {
 
 export function Opportunities() {
   return (
-    <div className="px-4 sm:px-8 md:px-16 lg:px-32 xl:px-48 w-full ">
-      <MotionSection
-        className="flex flex-col justify-center py-24 items-center"
+    <Section>
+      <SectionHeading
+        title={
+          <>
+            At the <span className="text-brand-blue">end</span> of a μLearner&apos;s{" "}
+            <span className="text-brand-blue">journey</span>
+          </>
+        }
+        description="At the end of a μLearner's journey, they are equipped with a plethora of opportunities to choose from. They can choose to work in a job, freelance, research, start their own venture, or work for a social cause."
+      />
+      <MotionDiv
         variants={fadeInUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
       >
-        <MotionDiv className="text-center" variants={fadeInUp}>
-          <h2>
-            At The <span className="text-mulearn">End</span> Of a μLearners{" "}
-            <span className="text-mulearn">Journey</span>
-          </h2>
-          <p className="font-normal mb-16 max-w-[800px] mx-auto text-center text-lg sm:text-xl text-mulearn-gray-600 mt-2.5">
-            At the end of a μLearner&apos;s journey, they are equipped with a plethora of
-            opportunities to choose from. They can choose to work in a job, freelance, research,
-            start their own venture, or work for a social cause.
-          </p>
-        </MotionDiv>
-
         <MotionDiv
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 mt-4 gap-8 justify-center"
+          className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 mt-12 gap-4 sm:gap-8 justify-center"
           variants={fadeInUp}
         >
           {opportunities.map((opportunity) => (
-            <MotionDiv key={opportunity.id} variants={fadeInUp}>
+            <MotionDiv
+              key={opportunity.id}
+              variants={fadeInUp}
+              className="max-sm:last:col-span-2 max-sm:last:mx-auto max-sm:last:w-[calc(50%-0.5rem)]"
+            >
               <Card
                 variant="hoverable"
-                className="flex flex-col items-center justify-start h-full min-h-[250px] cursor-pointer"
+                className="flex flex-col items-center justify-start h-full sm:min-h-[250px]"
               >
-                <CardContent className="flex flex-col items-center justify-between h-full py-12 px-8">
-                  <span className="w-full flex justify-center max-w-[220px] mx-auto mb-4">
+                <CardContent className="flex flex-col items-center justify-between w-full h-full py-6 px-3 sm:py-12 sm:px-8">
+                  <span className="relative w-full h-36 sm:h-[200px] max-w-[200px] mx-auto mb-4">
                     <MuImage
                       src={opportunity.icon}
                       alt={opportunity.name}
-                      width={200}
-                      height={200}
-                      className="object-contain max-w-full max-h-full"
-                      loading="lazy"
-                      quality={75}
+                      fill
+                      className="object-contain"
                       sizes="200px"
                     />
                   </span>
-                  <p className="text-xl font-semibold text-center mt-auto">{opportunity.name}</p>
+                  <p className="text-sm sm:text-xl font-semibold text-center mt-auto">
+                    {opportunity.name}
+                  </p>
                 </CardContent>
               </Card>
             </MotionDiv>
           ))}
         </MotionDiv>
-      </MotionSection>
-    </div>
+      </MotionDiv>
+    </Section>
   );
 }

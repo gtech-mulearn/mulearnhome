@@ -7,6 +7,10 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/** True for links that leave mulearn.org. Subdomains (docs, app, launchpad...) count as other sites. */
+export const isExternalUrl = (url: string) =>
+  /^https?:\/\//.test(url) && !/^https?:\/\/(www\.)?mulearn\.org(\/|$)/.test(url);
+
 export const useRedirectToApp = () => {
   return useCallback((path: string, { open = false, replace = false } = {}) => {
     if (open) {

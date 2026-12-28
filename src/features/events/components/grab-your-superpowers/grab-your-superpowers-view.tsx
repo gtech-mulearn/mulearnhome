@@ -3,22 +3,30 @@
 import { AnimatePresence } from "framer-motion";
 import { Calendar, Clock, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { MotionSection } from "@/components/layouts";
-import { Badge } from "@/components/ui/badge";
+import { MotionDiv } from "@/components/layouts";
+import { PageHero, Section } from "@/components/sections";
+import { Button } from "@/components/ui/button";
 import { StateDisplay } from "@/components/ui/state-display";
+import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
+import { cn } from "@/lib/utils";
+import { PaginationControls } from "@/shared";
 import { useGrabYourSuperpowers } from "../../hooks/events.hooks";
 import type { GrabYourSuperpowersSession, WeeklyTwitchPagination } from "../../types/events.types";
 import { formatDate, formatTime } from "../../utils/events.utils";
 import {
+  BackToEvents,
   GenericEventCard,
   GenericEventCardSkeletonGrid,
-  Pagination,
+  RetryButton,
   SearchAndFilter,
   TabButton,
 } from "../common";
 
 type ViewType = "upcoming" | "previous";
+
+const PER_PAGE = 6;
+const LIST_ID = "grab-your-superpowers-sessions";
 
 const EMPTY_PAGINATION: WeeklyTwitchPagination = {
   count: 0,
@@ -40,11 +48,13 @@ export function GrabYourSuperpowersView() {
     pagination: fetchedPagination,
     error,
     isLoading,
+    retry,
   } = useGrabYourSuperpowers({
     status: view === "previous" ? "completed" : ["ongoing", "upcoming"],
+    sortBy: view === "previous" ? "-date" : "date",
     search: debouncedSearch || undefined,
     pageIndex: page,
-    perPage: 6,
+    perPage: PER_PAGE,
   });
 
   const pagination = fetchedPagination ?? EMPTY_PAGINATION;
@@ -75,6 +85,14 @@ export function GrabYourSuperpowersView() {
 
   const events = sessions.map((s, i) => toEvent(s, i));
   const hasActiveFilters = Boolean(debouncedSearch);
+
+  const emptyStateAction = error ? (
+    <RetryButton onRetry={retry} />
+  ) : view === "upcoming" && !hasActiveFilters ? (
+    <Button variant="outline" onClick={() => handleViewChange("previous")}>
+      See previous sessions
+    </Button>
+  ) : undefined;
 
   const emptyStateCopy = error
     ? {
@@ -108,90 +126,93 @@ export function GrabYourSuperpowersView() {
 
   return (
     <div className="min-h-screen">
-      <section className="relative overflow-hidden py-4 md:py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-4xl mx-auto">
-            <Badge
-              variant="outline"
-              className="mb-6 border-2 border-mulearn-trusty-blue text-mulearn-trusty-blue font-bold text-sm py-2 px-4"
-            >
-              <Sparkles className="w-4 h-4 mr-2" />
-              Community Platform
-            </Badge>
-
-            <h1 className="mb-6">
-              µLearn <span className="text-mulearn">Grab Your Superpowers</span>
-            </h1>
-
-            <p className="text-lg md:text-xl text-mulearn-gray-600 leading-relaxed mb-8">
-              Weekly sessions to help you unlock new skills and superpowers, guided by mentors and
-              practitioners from across campuses.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <SearchAndFilter
-        search={searchInput}
-        onSearchChange={handleSearchChange}
-        selectedTags={[]}
-        onTagToggle={() => {}}
-        allTags={[]}
-        view={view}
+      <BackToEvents />
+      <PageHero
+        title={
+          <>
+            µLearn <span className="text-brand-blue">Grab Your Superpowers</span>
+          </>
+        }
+        description="Weekly sessions to help you unlock new skills and superpowers, guided by mentors and practitioners from across campuses."
       />
 
-      <div className="flex justify-center gap-3 py-4">
-        <TabButton
-          icon={Clock}
-          label="Upcoming"
-          isActive={view === "upcoming"}
-          onClick={() => handleViewChange("upcoming")}
+      <Section className="pt-0 md:pt-0">
+        <h2 className="sr-only">Grab Your Superpowers sessions</h2>
+        <SearchAndFilter
+          search={searchInput}
+          onSearchChange={handleSearchChange}
+          selectedTags={[]}
+          onTagToggle={() => {}}
+          allTags={[]}
+          view={view}
         />
-        <TabButton
-          icon={Calendar}
-          label="Previous"
-          isActive={view === "previous"}
-          onClick={() => handleViewChange("previous")}
-        />
-      </div>
 
-      <AnimatePresence mode="wait">
-        <MotionSection
-          key={view}
-          variants={motionVariants}
-          initial="initial"
-          animate="animate"
-          exit="exit"
-          transition={{ duration: 0.35 }}
-          className="py-12 pb-20"
+        <Tabs
+          id={LIST_ID}
+          value={view}
+          onValueChange={(value) => handleViewChange(value as ViewType)}
+          className="scroll-mt-24"
         >
-          <div className="max-w-7xl mx-auto px-4">
-            {isLoading && events.length === 0 ? (
-              <GenericEventCardSkeletonGrid />
-            ) : events.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {events.map((event) => (
-                  <GenericEventCard
-                    key={event.id}
-                    event={event}
-                    variant="superpower"
-                    icon={Sparkles}
-                  />
-                ))}
-              </div>
-            ) : (
-              <StateDisplay
-                variant="no-results"
-                title={emptyStateCopy.title}
-                description={emptyStateCopy.description}
-                size="md"
-              />
-            )}
-
-            <Pagination page={page} setPage={setPage} total={pagination.count ?? 0} perPage={6} />
+          <div className="flex justify-center py-4">
+            <TabsList>
+              <TabButton icon={Clock} label="Upcoming" value="upcoming" />
+              <TabButton icon={Calendar} label="Previous" value="previous" />
+            </TabsList>
           </div>
-        </MotionSection>
-      </AnimatePresence>
+
+          <TabsContent value={view} className="mt-0">
+            <AnimatePresence mode="wait">
+              <MotionDiv
+                key={view}
+                variants={motionVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={{ duration: 0.35 }}
+                className="pt-8"
+              >
+                {isLoading && events.length === 0 ? (
+                  <GenericEventCardSkeletonGrid />
+                ) : events.length > 0 ? (
+                  <div
+                    aria-busy={isLoading}
+                    className={cn(
+                      "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-opacity",
+                      isLoading && "opacity-50",
+                    )}
+                  >
+                    {events.map((event) => (
+                      <GenericEventCard
+                        key={event.id}
+                        event={event}
+                        variant="superpower"
+                        icon={Sparkles}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <StateDisplay
+                    variant="no-results"
+                    title={emptyStateCopy.title}
+                    description={emptyStateCopy.description}
+                    size="md"
+                    action={emptyStateAction}
+                  />
+                )}
+
+                <PaginationControls
+                  page={page}
+                  setPage={setPage}
+                  total={pagination.count ?? 0}
+                  perPage={PER_PAGE}
+                  scrollToId={LIST_ID}
+                  itemLabel="sessions"
+                />
+              </MotionDiv>
+            </AnimatePresence>
+          </TabsContent>
+        </Tabs>
+      </Section>
     </div>
   );
 }

@@ -43,10 +43,9 @@ export function getPresentationMetadata(apiName: string): InterestGroupLocalMeta
   )
     return byName("Game Development");
   if (normApi.includes("cloud") || normApi.includes("devops")) return byName("Cloud and DevOps");
-  if (normApi === "ai" || normApi.includes("generativeai") || normApi === "genai")
-    return byName("AI & Machine Learning");
+  if (normApi.includes("generativeai") || normApi === "genai") return byName("Generative AI");
   if (normApi.includes("datastructure") || normApi === "dsa") return byName("Competitive Coding");
-  if (normApi.includes("datascience")) return byName("Data Analytics");
+  if (normApi.includes("datascience")) return byName("Data Science");
   if (
     normApi.includes("testing") ||
     normApi.includes("qualityassurance") ||
@@ -76,7 +75,7 @@ export function getPresentationMetadata(apiName: string): InterestGroupLocalMeta
     normApi.includes("artificialintelligence") ||
     normApi.includes("deeplearning")
   )
-    return byName("AI & Machine Learning");
+    return byName("AI");
   if (normApi.includes("quantum")) return byName("Quantum Computing");
   if (normApi.includes("dataanalytics") || normApi.includes("analytics"))
     return byName("Data Analytics");

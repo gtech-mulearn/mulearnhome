@@ -41,7 +41,7 @@ export const refundPolicy = {
 
 **Address:** GTech Nila Building, Phase 1, Technopark, Karyavattom, Trivandrum - 695581
 
-**Website:** <em>www.mulearn.org</em>`,
+**Website:** <em>mulearn.org</em>`,
       subsections: [],
     },
 

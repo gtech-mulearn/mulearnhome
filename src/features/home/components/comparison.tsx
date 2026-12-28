@@ -1,5 +1,6 @@
 import type { Variants } from "framer-motion";
-import { MotionDiv, MotionSection } from "@/components/layouts";
+import { MotionDiv } from "@/components/layouts";
+import { Section, SectionHeading } from "@/components/sections";
 import { comparisons } from "../data/home.data";
 
 const fadeInUp: Variants = {
@@ -13,26 +14,30 @@ const fadeInUp: Variants = {
 
 export function Comparison() {
   return (
-    <div className="px-4 sm:px-8 md:px-16 lg:px-32 xl:px-48 w-full">
-      <MotionSection
-        className="flex flex-col justify-center py-24 pb-0 items-center"
+    <Section>
+      <SectionHeading
+        title={
+          <>
+            <span className="text-brand-blue">μLearn</span> is here to solve all your learning
+            problems
+          </>
+        }
+      />
+      <MotionDiv
+        className="mt-12"
         variants={fadeInUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
       >
         <MotionDiv className="flex flex-col justify-center items-center" variants={fadeInUp}>
-          <h2 className="mb-16 text-center">
-            <span className="text-mulearn">μLearn</span> is here to solve all your learning problems
-          </h2>
-
           <table className="border-collapse w-full max-w-[800px] mx-auto">
             <thead>
               <tr>
-                <th className="pb-4 border-b border-mulearn-greyish text-mulearn-blackish text-lg text-right pr-4">
+                <th className="pb-4 border-b border-border text-foreground text-lg text-right pr-4">
                   Problems with Existing Systems
                 </th>
-                <th className="pb-4 border-b border-mulearn-greyish text-mulearn-blackish text-lg text-left pl-4 border-l">
+                <th className="pb-4 border-b border-border text-foreground text-lg text-left pl-4 border-l">
                   How μLearn Works
                 </th>
               </tr>
@@ -44,9 +49,9 @@ export function Comparison() {
                   return (
                     <tr key={problem}>
                       <td className="py-8 px-4 text-right pr-8">{problem}</td>
-                      <td className="py-8 px-4 text-left pl-8 border-l border-mulearn-greyish">
+                      <td className="py-8 px-4 text-left pl-8 border-l border-border">
                         {before}
-                        <span className="text-mulearn font-bold">{highlight}</span>
+                        <span className="text-brand-blue font-bold">{highlight}</span>
                         {after}
                       </td>
                     </tr>
@@ -56,16 +61,14 @@ export function Comparison() {
                 return (
                   <tr key={problem}>
                     <td className="py-8 px-4 text-right pr-8">{problem}</td>
-                    <td className="py-8 px-4 text-left pl-8 border-l border-mulearn-greyish">
-                      {solution}
-                    </td>
+                    <td className="py-8 px-4 text-left pl-8 border-l border-border">{solution}</td>
                   </tr>
                 );
               })}
             </tbody>
           </table>
         </MotionDiv>
-      </MotionSection>
-    </div>
+      </MotionDiv>
+    </Section>
   );
 }

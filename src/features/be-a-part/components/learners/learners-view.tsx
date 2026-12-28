@@ -1,3 +1,4 @@
+import { getInterestGroupDisplayItems } from "@/shared";
 import { CTA } from "./cta";
 import { LearnersHero } from "./hero";
 import { LearnerIntro } from "./intro";
@@ -6,20 +7,20 @@ import { RankingSection } from "./ranking";
 import { LearnersStatus } from "./status";
 import { WhatYouGet } from "./what-you-get";
 import { WhyKarmaPoints } from "./why-karma-points";
-import { WhyMuLearn } from "./why-mulearn";
 
-export function LearnersView() {
+export async function LearnersView() {
+  const interestGroups = await getInterestGroupDisplayItems();
+
   return (
-    <main className="min-h-screen bg-mulearn-whitish">
+    <div className="min-h-screen bg-background">
       <LearnersHero />
       <LearnerIntro />
-      <WhyMuLearn />
-      <RankingSection />
       <WhatYouGet />
+      <RankingSection />
       <WhyKarmaPoints />
       <LearnersOnboarding />
-      <LearnersStatus />
+      <LearnersStatus interestGroupCount={interestGroups.length} />
       <CTA />
-    </main>
+    </div>
   );
 }

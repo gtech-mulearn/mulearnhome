@@ -4,6 +4,7 @@ export interface GalleryMediaItem {
   thumbnail?: string;
   alt?: string;
   caption?: string;
+  captions?: string;
 }
 
 export interface GalleryEvent {

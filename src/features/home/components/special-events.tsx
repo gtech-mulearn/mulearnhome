@@ -2,9 +2,9 @@
 
 import type { Variants } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
 import { useRef } from "react";
-import { MotionDiv, MotionSection } from "@/components/layouts";
+import { MotionDiv, MuLink } from "@/components/layouts";
+import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Carousel, type CarouselHandle, CarouselSlide } from "@/components/ui/carousel";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -26,7 +26,7 @@ export function SpecialEvents() {
   const events = error ? null : safeMapEvents(data, "featured");
   const eventCount = events?.length ?? 0;
 
-  if (!isLoading && eventCount === 0) return null;
+  if (!isLoading && !error && eventCount === 0) return null;
 
   // Slides show 1/2/3 per view (base/sm/lg). When they all fit, Embla can't scroll and pins
   // them to the left, so center the track at the breakpoints where that happens.
@@ -34,38 +34,40 @@ export function SpecialEvents() {
     eventCount === 1 ? "justify-center" : eventCount === 2 ? "sm:justify-center" : "";
 
   return (
-    <div className="max-w-7xl mx-auto px-5 mt-20">
-      <MotionSection
+    <Section>
+      <SectionHeading
+        title={
+          <>
+            Special <span className="text-brand-blue">Events</span>
+          </>
+        }
+        description="Discover exclusive events designed to inspire innovation, enhance skills, and foster meaningful connections across technology, management, and creativity."
+      />
+      <MotionDiv
         variants={fadeInUp}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true }}
       >
-        <MotionDiv variants={fadeInUp} className="text-center mb-12">
-          <h2 className="mb-4">
-            Special <span className="text-mulearn">Events</span>
-          </h2>
-          <p className="font-medium text-lg text-mulearn-gray-600 max-w-3xl mx-auto">
-            Discover exclusive events designed to inspire innovation, enhance skills, and foster
-            meaningful connections across technology, management, and creativity.
-          </p>
-
+        <MotionDiv variants={fadeInUp} className="text-center">
           <div className="relative mt-12 px-0 sm:px-14">
             {!isLoading && eventCount > 1 && (
               <>
                 <Button
                   variant="default"
+                  aria-label="Previous event"
                   onClick={() => carouselRef.current?.scrollPrev()}
-                  className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 rounded-full w-12 h-12"
+                  className="flex absolute left-0 top-1/2 -translate-y-1/2 z-20 rounded-full w-12 h-12"
                 >
-                  <ChevronLeft className="w-6 h-6 text-mulearn-whitish" />
+                  <ChevronLeft className="w-6 h-6 text-primary-foreground" />
                 </Button>
                 <Button
                   variant="default"
+                  aria-label="Next event"
                   onClick={() => carouselRef.current?.scrollNext()}
-                  className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 rounded-full w-12 h-12"
+                  className="flex absolute right-0 top-1/2 -translate-y-1/2 z-20 rounded-full w-12 h-12"
                 >
-                  <ChevronRight className="w-6 h-6 text-mulearn-whitish" />
+                  <ChevronRight className="w-6 h-6 text-primary-foreground" />
                 </Button>
               </>
             )}
@@ -77,6 +79,10 @@ export function SpecialEvents() {
                   <Skeleton key={index} className="w-full sm:w-[380px] h-[460px] rounded-2xl" />
                 ))}
               </div>
+            ) : error ? (
+              <p role="status" className="text-lg text-muted-foreground">
+                We couldn&apos;t load these events right now. You can still browse the events page.
+              </p>
             ) : (
               <Carousel
                 ref={carouselRef}
@@ -97,14 +103,12 @@ export function SpecialEvents() {
             )}
           </div>
           <div className="mt-12">
-            <Link href="/events">
-              <Button variant={"default"} className="px-8 py-3 font-semibold">
-                View All Events
-              </Button>
-            </Link>
+            <Button asChild className="px-8 py-3 font-semibold">
+              <MuLink href="/events">View All Events</MuLink>
+            </Button>
           </div>
         </MotionDiv>
-      </MotionSection>
-    </div>
+      </MotionDiv>
+    </Section>
   );
 }

@@ -10,8 +10,8 @@ const cardVariants = cva("rounded-xl border bg-card text-card-foreground shadow"
       hoverable: "hover:shadow-xl transition-all duration-300 hover:-translate-y-2 overflow-hidden",
       interactive:
         "rounded-2xl p-6 shadow-sm transition-all border hover:scale-105 hover:shadow-md",
-      muted: "bg-mulearn-gray-50 rounded-2xl",
-      accent: "border-t-4 border-t-mulearn-trusty-blue",
+      muted: "bg-muted rounded-2xl",
+      accent: "border-t-4 border-t-brand-blue",
     },
   },
   defaultVariants: {

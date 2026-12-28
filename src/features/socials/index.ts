@@ -1,4 +1,3 @@
 export { SocialsView } from "./components";
-export type { SocialLinksGroup } from "./data";
-export { socialLinks } from "./data";
-export type { SocialLinks } from "./types";
+export { GITHUB_URL, interestChannels, mainChannels } from "./data";
+export type { InterestChannel, SocialChannel } from "./types";

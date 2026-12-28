@@ -24,6 +24,7 @@ export const navItems = [
         { label: "In50Hours", href: "/in50hours" },
         { label: "Trivial Ideas", href: "/trivial-ideas" },
         { label: "KKEM", href: "/kkem" },
+        { label: "YIP", href: "/yip" },
       ],
       Others: [
         {
@@ -50,9 +51,6 @@ export const navItems = [
           label: "Gallery",
           href: "/gallery",
         },
-        // { label: "ANNUAL REPORTS",
-        //   href: "/reports"
-        // },
       ],
     },
   },
@@ -67,7 +65,7 @@ export const navItems = [
       "Join Us": [
         { label: "Company", href: "/be-a-part/company" },
         { label: "Campus", href: "/be-a-part/campus" },
-        { label: "Enabler", href: "/be-a-part/enablers" },
+        { label: "Enablers", href: "/be-a-part/enablers" },
         { label: "Learners", href: "/be-a-part/learners" },
         { label: "Campus Logo Generator", href: "/campus-logo-generator" },
         {
@@ -138,14 +136,14 @@ export const footer = [
   {
     title: "Be Part of Us",
     links: [
-      { title: "Campus", url: "be-a-part/campus" },
-      { title: "Companies", url: "be-a-part/company" },
+      { title: "Campus", url: "/be-a-part/campus" },
+      { title: "Company", url: "/be-a-part/company" },
       {
-        title: "Students",
+        title: "Learners",
         url: "/be-a-part/learners",
       },
       {
-        title: "Mentors",
+        title: "Mentorship",
         url: `${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/search/mentors`,
       },
     ],
@@ -164,7 +162,7 @@ export const footer = [
 export const socials = [
   {
     icon: FaLinkedin,
-    url: "https://linkedin.com/company/gtechmulearn/",
+    url: "https://linkedin.com/company/mulearn",
     label: "LinkedIn",
   },
   {
@@ -179,7 +177,7 @@ export const socials = [
   },
   {
     icon: FaFacebook,
-    url: "http://facebook.com/gtechmulearn",
+    url: "https://facebook.com/gtechmulearn",
     label: "Facebook",
   },
 ];
@@ -202,5 +200,5 @@ export const contactInfo = {
   copyright: `μLearn Foundation | Copyright © ${new Date().getFullYear()} All rights reserved.`,
   address: "Technopark Phase 1, Thiruvananthapuram, Kerala - 695581",
   email: "info@mulearn.org",
-  website: "www.mulearn.org",
+  website: "mulearn.org",
 };

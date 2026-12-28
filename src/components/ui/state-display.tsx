@@ -111,7 +111,7 @@ export function StateDisplay({
         width={config.width}
         height={config.height}
         className={cn("h-auto w-full", ILLUSTRATION_MAX_WIDTH[size])}
-        priority={false}
+        sizes="360px"
       />
       <div className="flex max-w-md flex-col gap-1">
         <h2 className="text-lg font-semibold text-foreground sm:text-xl">

@@ -1,72 +1,45 @@
-import { ArrowRight, Calendar, MapPin } from "lucide-react";
-import Link from "next/link";
-import { MotionDiv, MuImage } from "@/components/layouts";
+import { Calendar, MapPin } from "lucide-react";
+import { MuImage, MuLink } from "@/components/layouts";
+import { Card } from "@/components/ui/card";
 import type { GalleryEvent } from "../types/gallery.types";
 
 interface GalleryEventCardProps {
   event: GalleryEvent;
-  variant: "grid" | "list";
+  preload?: boolean;
 }
 
-export function GalleryEventCard({ event, variant }: GalleryEventCardProps) {
-  if (variant === "list") {
-    return (
-      <Link href={`/gallery/${event.slug}`}>
-        <div className="group flex items-center gap-4 bg-mulearn-whitish rounded-2xl border border-border/50 hover:border-mulearn-trusty-blue hover:shadow-md transition-all duration-300 p-4">
-          {event.coverImage ? (
-            <MuImage
-              src={event.coverImage}
-              alt={event.name}
-              width={320}
-              height={240}
-              className="w-32 h-24 rounded-xl object-cover shrink-0"
-            />
-          ) : (
-            <div className="w-32 h-24 rounded-xl bg-mulearn shrink-0" />
-          )}
-
-          <div className="flex-1 min-w-0">
-            <h3 className="line-clamp-1">{event.name}</h3>
-            <p className="text-sm text-mulearn-gray-600">
-              {event.date || event.month} · {event.location}
-            </p>
-          </div>
-
-          <ArrowRight className="w-5 h-5 text-mulearn-greyish shrink-0 group-hover:text-mulearn-trusty-blue transition-colors" />
-        </div>
-      </Link>
-    );
-  }
-
+export function GalleryEventCard({ event, preload }: GalleryEventCardProps) {
   return (
-    <Link href={`/gallery/${event.slug}`}>
-      <MotionDiv className="group relative bg-mulearn-whitish rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-border/50 hover:border-mulearn-trusty-blue flex flex-col">
+    <MuLink href={`/gallery/${event.slug}`}>
+      <Card className="flex flex-col overflow-hidden rounded-2xl border-border/50 shadow-sm transition-all duration-300 hover:border-brand-blue hover:shadow-xl">
         {event.coverImage ? (
           <MuImage
             src={event.coverImage}
             alt={event.name}
             width={600}
             height={400}
+            preload={preload}
+            sizes="(min-width: 1024px) 395px, (min-width: 640px) 50vw, 100vw"
             className="w-full aspect-video object-cover"
           />
         ) : (
-          <div className="w-full aspect-video bg-mulearn" />
+          <div className="w-full aspect-video bg-brand-blue" />
         )}
 
         <div className="p-4 flex flex-col gap-2">
           <h3 className="line-clamp-2">{event.name}</h3>
 
-          <div className="flex items-center gap-2 text-sm text-mulearn-gray-600">
-            <Calendar className="w-4 h-4" />
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <Calendar className="size-4 shrink-0" aria-hidden="true" />
             {event.date || event.month}
           </div>
 
-          <div className="flex items-center gap-2 text-sm text-mulearn-gray-600">
-            <MapPin className="w-4 h-4" />
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <MapPin className="size-4 shrink-0" aria-hidden="true" />
             {event.location}
           </div>
         </div>
-      </MotionDiv>
-    </Link>
+      </Card>
+    </MuLink>
   );
 }

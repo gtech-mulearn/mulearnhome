@@ -2,7 +2,7 @@ import type { Viewport } from "next";
 import { Black_Ops_One, Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import type React from "react";
 import { Suspense } from "react";
-import { BackToTop, Footer, Navbar } from "@/components/layouts";
+import { BackToTop, Footer, MotionProvider, Navbar } from "@/components/layouts";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { constructMetadata } from "@/lib/metadata";
@@ -36,6 +36,8 @@ const blackopsone = Black_Ops_One({
   weight: ["400"],
   variable: "--font-blackopsone",
   display: "swap",
+  // Only the manifesto page uses this font, so do not preload it everywhere.
+  preload: false,
 });
 
 export default function RootLayout({
@@ -44,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <link rel="dns-prefetch" href="https://s3.ap-south-1.amazonaws.com" />
       </head>
@@ -52,15 +54,25 @@ export default function RootLayout({
         className={`${plusJakarta.variable} ${bricolage.variable} ${blackopsone.variable} font-sans antialiased`}
       >
         <AnalyticsProvider>
-          <Navbar />
-          <Suspense fallback={<Loader />}>{children}</Suspense>
-          <Footer />
-          <Toaster richColors theme="light" position="bottom-right" />
-          <div className="fixed bottom-4 right-4 z-50">
-            <BackToTop />
-          </div>
-          <CookieConsent />
-          <DebugPanel />
+          <MotionProvider>
+            <a
+              href="#main"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-9999 focus:rounded-full focus:bg-brand-blue focus:px-6 focus:py-3 focus:font-semibold focus:text-primary-foreground"
+            >
+              Skip to main content
+            </a>
+            <Navbar />
+            <main id="main" tabIndex={-1} className="outline-none">
+              <Suspense fallback={<Loader />}>{children}</Suspense>
+            </main>
+            <Footer />
+            <Toaster richColors theme="light" position="bottom-right" />
+            <div className="fixed bottom-4 right-4 z-50">
+              <BackToTop />
+            </div>
+            <CookieConsent />
+            <DebugPanel />
+          </MotionProvider>
         </AnalyticsProvider>
       </body>
     </html>

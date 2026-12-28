@@ -7,7 +7,7 @@ export function EnablersBenefits() {
       <SectionHeading
         title={
           <>
-            Benefits of an <span className="text-mulearn">Enabler</span>
+            Benefits of an <span className="text-brand-blue">Enabler</span>
           </>
         }
         description="What you and your institution gain by enabling a µLearn chapter."

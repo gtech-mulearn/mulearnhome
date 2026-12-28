@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function CareersCardSkeleton() {
   return (
-    <div className="w-80 rounded-2xl border border-mulearn-trusty-blue/30 bg-mulearn-whitish p-6 flex flex-col items-start gap-4">
+    <div className="w-80 rounded-2xl border border-brand-blue/30 bg-background p-6 flex flex-col items-start gap-4">
       <Skeleton className="h-5 w-2/3" />
       <Skeleton className="h-7 w-1/2" />
       <Skeleton className="h-4 w-3/4" />

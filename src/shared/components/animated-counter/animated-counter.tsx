@@ -1,6 +1,6 @@
 "use client";
 
-import { animate, useInView } from "framer-motion";
+import { animate, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 interface AnimatedCounterProps {
@@ -20,10 +20,15 @@ export const AnimatedCounter = ({
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
   const play = start ?? isInView;
+  const reduceMotion = useReducedMotion();
   const [value, setValue] = useState(0);
 
   useEffect(() => {
     if (!play) return;
+    if (reduceMotion) {
+      setValue(end);
+      return;
+    }
 
     const controls = animate(0, end, {
       duration,
@@ -32,7 +37,7 @@ export const AnimatedCounter = ({
     });
 
     return () => controls.stop();
-  }, [play, end, duration]);
+  }, [play, end, duration, reduceMotion]);
 
   return <span ref={ref}>{value.toLocaleString("en-US").replaceAll(",", separator)}</span>;
 };

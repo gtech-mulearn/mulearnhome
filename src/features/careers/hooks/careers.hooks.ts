@@ -7,6 +7,7 @@ import { fetchOngoingHiringPage, fetchPreviousHiringPage } from "../api/careers.
 interface HiringPageResult<T> {
   data: T[];
   count: number;
+  total: number | null;
   page: number;
   isLoading: boolean;
   error: boolean;
@@ -18,12 +19,15 @@ function useHiringPage<T>(
   fetcher: (
     pageIndex: number,
     perPage: number,
+    search?: string,
   ) => Promise<{ data: T[]; pagination: Pagination | null }>,
   perPage: number,
+  search = "",
 ): HiringPageResult<T> {
   const [page, setPage] = useState(1);
   const [data, setData] = useState<T[]>([]);
   const [count, setCount] = useState(0);
+  const [total, setTotal] = useState<number | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
   const [failedPage, setFailedPage] = useState<number | null>(null);
@@ -34,12 +38,13 @@ function useHiringPage<T>(
       const id = ++requestId.current;
       setIsLoading(true);
 
-      fetcher(nextPage, perPage)
+      fetcher(nextPage, perPage, search)
         .then(({ data: items, pagination }) => {
+          const resultCount = pagination?.count ?? items.length;
+          if (!search) setTotal(resultCount);
           if (id !== requestId.current) return;
           setData(items);
-          // Fall back to the returned page's item count if the backend omits `pagination`.
-          setCount(pagination?.count ?? items.length);
+          setCount(resultCount);
           setPage(nextPage);
           setError(false);
           setFailedPage(null);
@@ -60,21 +65,20 @@ function useHiringPage<T>(
           if (id === requestId.current) setIsLoading(false);
         });
     },
-    [fetcher, perPage],
+    [fetcher, perPage, search],
   );
 
   useEffect(() => {
     goToPage(1);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [goToPage]);
 
-  return { data, count, page, isLoading, error, failedPage, goToPage };
+  return { data, count, total, page, isLoading, error, failedPage, goToPage };
 }
 
 export function useOngoingHiring(perPage: number) {
   return useHiringPage(fetchOngoingHiringPage, perPage);
 }
 
-export function usePreviousHiring(perPage: number) {
-  return useHiringPage(fetchPreviousHiringPage, perPage);
+export function usePreviousHiring(perPage: number, search: string) {
+  return useHiringPage(fetchPreviousHiringPage, perPage, search);
 }

@@ -9,7 +9,7 @@ export const WhyKarmaPoints = () => {
           align="left"
           title={
             <>
-              Why karma points matter in <span className="text-mulearn">µLearn</span>
+              Why karma points matter in <span className="text-brand-blue">µLearn</span>
             </>
           }
           description="Karma points represent your real effort inside µLearn. They show how active, consistent and committed you are as you complete tasks."

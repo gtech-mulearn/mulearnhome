@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { StepsSection } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
@@ -10,16 +10,14 @@ export function Onboarding() {
       id="get-started"
       title={
         <>
-          How to begin as an <span className="text-mulearn">Enabler</span>
+          How to begin as an <span className="text-brand-blue">Enabler</span>
         </>
       }
       description="Five steps to start guiding a chapter on your campus."
       steps={enablerOnboardingSteps}
       action={
         <Button asChild className="font-semibold">
-          <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noopener noreferrer">
-            Create your account
-          </Link>
+          <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL}>Create your account</MuLink>
         </Button>
       }
     />

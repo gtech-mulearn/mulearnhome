@@ -1,1 +1,1 @@
-export type { GalleryItem, ImpactStat } from "./impact-gallery.types";
+export type { GalleryItem } from "./impact-gallery.types";

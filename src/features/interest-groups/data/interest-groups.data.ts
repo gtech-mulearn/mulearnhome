@@ -26,7 +26,8 @@ export const igJourneySteps = [
   },
   {
     title: "Choose your Interest Group",
-    description: "Explore the domains and join the group that fits your passion and career goals.",
+    description:
+      "Explore the domains and find the group that fits your passion and career goals. Then sign in and add it on your profile page.",
   },
   {
     title: "Learn through real-world problems",

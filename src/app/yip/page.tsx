@@ -3,7 +3,8 @@ import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
   title: "YIP",
-  description: "Young Innovators Programme (YIP 5.0) by the Kerala Government, K-DISC, and µLearn.",
+  description:
+    "Young Innovators Programme (YIP), a yearly Government of Kerala initiative by K-DISC",
   keywords: ["yip", "young innovators programme", "kerala government yip", "k-disc"],
   canonical: "https://mulearn.org/yip",
 });

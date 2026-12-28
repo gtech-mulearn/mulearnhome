@@ -8,8 +8,9 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { CUSTOM_DIMENSIONS, GA4_CONFIG } from "@/lib/analytics/config";
-import { getStoredConsent, getVisitorId, isBrowser } from "@/lib/analytics/consent";
+import { getVisitorId, isBrowser } from "@/lib/analytics/consent";
 import {
+  hasAnalyticsConsent,
   processEventQueue,
   sendEvent,
   trackPageView as trackPageViewFn,
@@ -42,8 +43,7 @@ export function useAnalytics(options: UseAnalyticsOptions = {}): UseAnalyticsRet
 
   // Get consent and visitor state
   const getConsent = useCallback(() => {
-    const consent = getStoredConsent();
-    return consent?.hasInteracted === true && consent?.categories?.analytics === true;
+    return hasAnalyticsConsent();
   }, []);
 
   const hasConsent = isBrowser() ? getConsent() : false;

@@ -60,8 +60,8 @@ This document explains **why each major library is used** in the µLearn Next.js
 ### **Radix UI (`@radix-ui/*`)**
 
 * Accessible, unstyled UI primitives
-* Used for accordion, avatar, dialog, label, navigation-menu, popover, radio-group, select,
-  separator, slot, switch, and tabs (`src/components/ui/`)
+* Used for accordion, avatar, dialog, label, navigation-menu, popover, select, slot, switch,
+  and tabs (`src/components/ui/`)
 
 ### **clsx**
 
@@ -130,14 +130,6 @@ This document explains **why each major library is used** in the µLearn Next.js
 
 ---
 
-## Networking & Communication
-
-### **date-fns**
-
-* Date formatting/parsing utilities (careers listings, events)
-
----
-
 ## Notifications & Feedback
 
 ### **sonner**
@@ -153,10 +145,6 @@ This document explains **why each major library is used** in the µLearn Next.js
 * High-performance image processing
 * Used by `scripts/optimize-images.ts` and `scripts/generate-blur-placeholders.ts`
 
-### **html-to-image**
-
-* Converts DOM nodes to images (campus logo generator's download/share flow)
-
 ### **embla-carousel-react**
 
 * Touch-enabled carousel engine powering the `Carousel` primitive (`src/components/ui/carousel.tsx`)
@@ -164,10 +152,6 @@ This document explains **why each major library is used** in the µLearn Next.js
 ### **canvas-confetti**
 
 * Celebratory confetti effect on the donation success page
-
-### **dompurify**
-
-* Sanitizes user-influenced HTML/SVG before rendering (`src/lib/sanitize.ts`)
 
 ---
 
@@ -208,14 +192,6 @@ This document explains **why each major library is used** in the µLearn Next.js
 
 * Integrates Tailwind v4 with PostCSS (handles vendor prefixing internally — no separate
   `autoprefixer` needed)
-
----
-
-## Developer Utilities
-
-### **baseline-browser-mapping**
-
-* Ensures consistent browser support targets, consumed automatically by the build tooling
 
 ---
 

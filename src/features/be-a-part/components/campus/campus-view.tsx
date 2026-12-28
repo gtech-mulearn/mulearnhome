@@ -8,7 +8,7 @@ import { WhyChapter } from "./why";
 
 export function CampusView() {
   return (
-    <div className="min-h-screen bg-mulearn-whitish">
+    <div className="min-h-screen bg-background">
       <CampusHero />
       <WhyChapter />
       <Structure />

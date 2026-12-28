@@ -4,7 +4,9 @@ import { AnimatePresence } from "framer-motion";
 import { useState } from "react";
 
 import { MotionDiv } from "@/components/layouts";
+import { type FilterOption, FilterPills } from "@/components/sections";
 import { Button } from "@/components/ui/button";
+import { StateDisplay } from "@/components/ui/state-display";
 import type { TextTestimonial } from "../types";
 import { TextTestimonialCard } from "./text-testimonial-card";
 
@@ -33,13 +35,16 @@ export function TextTestimonialsGrid({
   const visibleTestimonials = filteredTestimonials.slice(0, visibleCount);
   const hasMore = filteredTestimonials.length > visibleCount;
 
-  const filterOptions: { value: TextFilterType; label: string }[] = [
+  const filterOptions: FilterOption<TextFilterType>[] = [
     { value: "all", label: "All" },
     { value: "academia", label: "Academia" },
     { value: "industry", label: "Industry" },
     { value: "government", label: "Government" },
     { value: "civic-society", label: "Civic Society" },
   ];
+  const availableFilters = filterOptions.filter(
+    ({ value }) => value === "all" || testimonials.some((t) => t.type === value),
+  );
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -59,23 +64,16 @@ export function TextTestimonialsGrid({
 
   return (
     <div className="w-full">
-      <div className="flex justify-center mb-16">
-        <div className="flex flex-wrap justify-center items-center gap-4">
-          {filterOptions.map((option) => (
-            <Button
-              key={option.value}
-              variant={filter === option.value ? "default" : "outline"}
-              onClick={() => {
-                setFilter(option.value);
-                setVisibleCount(6);
-              }}
-              className="px-8 py-2 rounded-full font-bold transition-all duration-300 border-2"
-            >
-              {option.label}
-            </Button>
-          ))}
-        </div>
-      </div>
+      <FilterPills
+        label="Filter testimonials"
+        options={availableFilters}
+        value={filter}
+        onChange={(value) => {
+          setFilter(value);
+          setVisibleCount(6);
+        }}
+        className="mb-12"
+      />
 
       <MotionDiv
         variants={containerVariants}
@@ -101,12 +99,12 @@ export function TextTestimonialsGrid({
         </AnimatePresence>
 
         {filteredTestimonials.length === 0 && (
-          <MotionDiv
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="col-span-full text-center py-20"
-          >
-            <p className="text-mulearn-gray-600 text-lg">No testimonials found in this category.</p>
+          <MotionDiv initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="col-span-full">
+            <StateDisplay
+              variant="no-results"
+              title="No testimonials found"
+              description="There are no testimonials in this category yet."
+            />
           </MotionDiv>
         )}
       </MotionDiv>

@@ -7,4 +7,4 @@ export {
   Judges,
   MentorCard,
 } from "./components";
-export { artOfTeachingMentors, artOfTeachingUrls } from "./data";
+export { artOfTeachingLevels, artOfTeachingMentors, artOfTeachingVideos } from "./data";

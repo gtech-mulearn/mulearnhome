@@ -27,8 +27,10 @@ export async function fetchOngoingHiringPage(
 export async function fetchPreviousHiringPage(
   pageIndex = 1,
   perPage = 12,
+  search = "",
 ): Promise<PaginatedCareersResponse<PreviousHiring>> {
   const qs = new URLSearchParams({ pageIndex: String(pageIndex), perPage: String(perPage) });
+  if (search) qs.set("search", search);
   const envelope = await publicGateway.get<ApiResponse<PreviousHiringApiResponse>>(
     `${endpoints.careerLab.previous}?${qs}`,
   );

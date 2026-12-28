@@ -28,6 +28,12 @@ export interface DonationFormPayload {
   currency?: string;
 }
 
+export interface PaymentEvents {
+  onDismiss: () => void;
+  onVerifying: () => void;
+  onVerifyFailed: (paymentId: string) => void;
+}
+
 export interface RazorpayOrderResponse {
   razorpay_order_id: string;
   razorpay_payment_id: string;
@@ -78,7 +84,7 @@ export interface DonateSubscriptionCreateApiResponse {
   donation_type: string;
 }
 
-/** Shared shape of `/donate/verify/` and `/donate/subscription/verify/` — capitalized field names, matches the backend's `transaction_details` dict exactly. Only spread into `localStorage`, never destructured by name (see docs/api-schema-audit-2026-08-29.md). */
+/** Shared shape of `/donate/verify/` and `/donate/subscription/verify/` — capitalized field names, matches the backend's `transaction_details` dict exactly. Only `invoice_pdf` and `invoice_number` are kept for the success page (see docs/api-schema-audit-2026-08-29.md). */
 export interface DonateVerifyApiResponse {
   Amount: number;
   Currency: string;

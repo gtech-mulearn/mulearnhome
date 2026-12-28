@@ -1,70 +1,54 @@
-import { ChevronDown, Compass, Handshake, Info, Zap } from "lucide-react";
-import type { ComponentType, ReactNode } from "react";
+import { Compass, Handshake, Info, type LucideIcon, Zap } from "lucide-react";
+import type { ReactNode } from "react";
+import { CtaBanner, FeatureCard, PageHero, Section, SectionHeading } from "@/components/sections";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { badgeVariants } from "@/components/ui/badge";
+import { clientEnv } from "@/config/env.client";
+import { cn } from "@/lib/utils";
 
 type NeedKey = "Autonomy" | "Competence" | "Relatedness";
 
-const needStyles: Record<
-  NeedKey,
-  {
-    text: string;
-    panel: string;
-    watermark: string;
-    header: string;
-    headerOpen: string;
-    badge: string;
-    chevron: string;
-  }
-> = {
-  Autonomy: {
-    text: "text-mulearn",
-    panel: "bg-mulearn/8",
-    watermark: "text-mulearn/15",
-    header: "bg-mulearn/5",
-    headerOpen: "group-open:bg-mulearn/12",
-    badge: "bg-mulearn/15 text-mulearn",
-    chevron: "text-mulearn",
-  },
-  Competence: {
-    text: "text-mulearn-duke-purple",
-    panel: "bg-mulearn-duke-purple/8",
-    watermark: "text-mulearn-duke-purple/15",
-    header: "bg-mulearn-duke-purple/5",
-    headerOpen: "group-open:bg-mulearn-duke-purple/12",
-    badge: "bg-mulearn-duke-purple/15 text-mulearn-duke-purple",
-    chevron: "text-mulearn-duke-purple",
-  },
-  Relatedness: {
-    text: "text-mulearn-trusty-blue",
-    panel: "bg-mulearn-trusty-blue/8",
-    watermark: "text-mulearn-trusty-blue/15",
-    header: "bg-mulearn-trusty-blue/5",
-    headerOpen: "group-open:bg-mulearn-trusty-blue/12",
-    badge: "bg-mulearn-trusty-blue/15 text-mulearn-trusty-blue",
-    chevron: "text-mulearn-trusty-blue",
-  },
+const blueStyle = {
+  text: "text-brand-blue",
+  item: "bg-brand-blue/5 data-[state=open]:bg-brand-blue/12",
+  badge: "bg-brand-blue/15",
 };
 
-const needs: { key: NeedKey; icon: ComponentType<{ className?: string }>; description: string }[] =
-  [
-    {
-      key: "Autonomy",
-      icon: Compass,
-      description:
-        "The experience of volition — acting from one's own values and interests, not external pressure. People perform better and stay intrinsically motivated when they feel in control of their own journey.",
-    },
-    {
-      key: "Competence",
-      icon: Zap,
-      description:
-        "The need to feel effective and capable in one's activities. When people receive meaningful, progressive feedback, they internalise growth rather than chase external validation.",
-    },
-    {
-      key: "Relatedness",
-      icon: Handshake,
-      description:
-        "The need to feel connected, valued, and to matter to others. Belonging to a community transforms isolated learning into a shared identity and sustains long-term engagement.",
-    },
-  ];
+const needStyles: Record<NeedKey, typeof blueStyle> = {
+  Autonomy: blueStyle,
+  Competence: {
+    text: "text-brand-purple",
+    item: "bg-brand-purple/5 data-[state=open]:bg-brand-purple/12",
+    badge: "bg-brand-purple/15",
+  },
+  Relatedness: blueStyle,
+};
+
+const needs: { key: NeedKey; icon: LucideIcon; description: string }[] = [
+  {
+    key: "Autonomy",
+    icon: Compass,
+    description:
+      "The experience of volition — acting from one's own values and interests, not external pressure. People perform better and stay intrinsically motivated when they feel in control of their own journey.",
+  },
+  {
+    key: "Competence",
+    icon: Zap,
+    description:
+      "The need to feel effective and capable in one's activities. When people receive meaningful, progressive feedback, they internalise growth rather than chase external validation.",
+  },
+  {
+    key: "Relatedness",
+    icon: Handshake,
+    description:
+      "The need to feel connected, valued, and to matter to others. Belonging to a community transforms isolated learning into a shared identity and sustains long-term engagement.",
+  },
+];
 
 const pillars: { key: NeedKey; title: string; description: ReactNode }[] = [
   {
@@ -110,6 +94,12 @@ const pillars: { key: NeedKey; title: string; description: ReactNode }[] = [
   },
 ];
 
+const organization = {
+  "@type": "Organization",
+  name: "µLearn",
+  url: "https://mulearn.org/",
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
@@ -120,166 +110,148 @@ const jsonLd = {
     description:
       "A macro theory of human motivation and personality proposing that people thrive when the needs for autonomy, competence, and relatedness are met.",
   },
-  author: [
-    { "@type": "Person", name: "Edward L. Deci" },
-    { "@type": "Person", name: "Richard M. Ryan" },
-  ],
-  publisher: {
-    "@type": "Organization",
-    name: "µLearn",
-    url: "https://mulearn.org/",
-  },
+  author: organization,
+  publisher: organization,
   mainEntityOfPage: "https://mulearn.org/self-determination-theory",
 };
 
 export function SelfDeterminationTheoryView() {
   return (
-    <main className="bg-background">
-      {/* SEO: structured data for the theory */}
+    <div className="bg-background">
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: static, build-time JSON-LD
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:py-14">
-        {/* ── Hero ─────────────────────────────────────────────── */}
-        <section className="relative flex min-h-[60vh] flex-col justify-between overflow-hidden rounded-4xl bg-linear-to-br from-mulearn/15 via-background to-mulearn-duke-purple/15 p-7 sm:p-12 lg:min-h-[66vh]">
-          {/* faceted-glass shapes, top-right */}
+      <Section className="py-6 sm:py-10 md:py-14">
+        <div className="relative overflow-hidden rounded-4xl bg-linear-to-br from-brand-blue/15 via-background to-brand-purple/15">
           <div
-            aria-hidden
+            aria-hidden="true"
             className="pointer-events-none absolute -right-6 -top-6 h-80 w-80 sm:right-0"
           >
-            <div className="absolute right-4 top-6 h-52 w-52 rotate-12 rounded-[2.5rem] bg-linear-to-br from-mulearn/40 to-mulearn-trusty-blue/10 blur-[2px]" />
-            <div className="absolute right-24 top-20 h-40 w-40 -rotate-6 rounded-4xl bg-linear-to-br from-mulearn-duke-purple/35 to-transparent" />
-            <div className="absolute right-10 top-2 h-28 w-28 rotate-45 rounded-3xl border border-mulearn-whitish/50 bg-mulearn-whitish/30 backdrop-blur-sm" />
+            <div className="absolute right-4 top-6 h-52 w-52 rotate-12 rounded-[2.5rem] bg-linear-to-br from-brand-blue/40 to-brand-blue/10 blur-[2px]" />
+            <div className="absolute right-24 top-20 h-40 w-40 -rotate-6 rounded-4xl bg-linear-to-br from-brand-purple/35 to-transparent" />
+            <div className="absolute right-10 top-2 h-28 w-28 rotate-45 rounded-3xl border border-background/50 bg-background/30 backdrop-blur-sm" />
           </div>
 
-          <span className="relative inline-flex w-fit items-center gap-2 rounded-full border border-mulearn/20 bg-mulearn-whitish/60 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-mulearn backdrop-blur">
-            <Info className="h-3.5 w-3.5" />
-            The Science Behind MuLearn
+          <PageHero
+            badge={
+              <>
+                <Info aria-hidden="true" /> The Science Behind µLearn
+              </>
+            }
+            title={
+              <>
+                Self-Determination Theory <span className="text-brand-blue">(SDT)</span>
+              </>
+            }
+            description={
+              <>
+                Developed by <strong>Edward L. Deci &amp; Richard M. Ryan</strong>
+                <br />
+                University of Rochester, 1985
+              </>
+            }
+          />
+        </div>
+      </Section>
+
+      <Section className="text-center">
+        <p className="text-balance text-2xl font-medium leading-snug tracking-tight text-foreground sm:text-4xl sm:leading-snug">
+          <span aria-hidden="true" className="text-brand-blue">
+            →{" "}
           </span>
+          Self-Determination Theory is a macro theory of human motivation and personality, proposing
+          that people are most{" "}
+          <span className="text-brand-blue">creative, engaged, and psychologically healthy</span>{" "}
+          when three fundamental psychological needs are met. µLearn is intentionally architected
+          around these <span className="text-brand-purple">three pillars</span> — not as a metaphor,
+          but as a structural design principle.
+        </p>
+      </Section>
 
-          <div className="relative mt-16 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
-            <h1 className="max-w-3xl font-display text-5xl font-black leading-[0.95] tracking-tight text-mulearn-blackish sm:text-7xl">
-              Self-Determination Theory <span className="text-mulearn">(SDT)</span>
-            </h1>
-            <p className="max-w-xs text-sm leading-relaxed text-mulearn-gray-600 sm:text-base">
-              Developed by{" "}
-              <strong className="font-semibold text-mulearn-blackish">
-                Edward L. Deci &amp; Richard M. Ryan
-              </strong>
-              <br />
-              University of Rochester, 1985
-            </p>
-          </div>
-        </section>
+      <Section>
+        <SectionHeading
+          title={
+            <>
+              The Three Basic <span className="text-brand-blue">Psychological Needs</span>
+            </>
+          }
+          description="The foundation of SDT"
+        />
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {needs.map(({ key, icon, description }, index) => (
+            <FeatureCard
+              key={key}
+              icon={icon}
+              title={key}
+              description={description}
+              index={index}
+            />
+          ))}
+        </div>
+      </Section>
 
-        {/* ── Statement ────────────────────────────────────────── */}
-        <section className="mx-auto max-w-4xl py-20 text-center sm:py-28">
-          <p className="text-balance text-2xl font-medium leading-snug tracking-tight text-mulearn-blackish sm:text-4xl sm:leading-snug">
-            <span className="text-mulearn">→ </span>
-            Self-Determination Theory is a macro theory of human motivation and personality,
-            proposing that people are most{" "}
-            <span className="text-mulearn">creative, engaged, and psychologically healthy</span>{" "}
-            when three fundamental psychological needs are met. µLearn is intentionally architected
-            around these <span className="text-mulearn-duke-purple">three pillars</span> — not as a
-            metaphor, but as a structural design principle.
-          </p>
-        </section>
-
-        {/* ── Three basic psychological needs ──────────────────── */}
-        <section>
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-mulearn-blackish/10 pt-8">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-mulearn-blackish sm:text-5xl">
-              The Three Basic
-              <br className="hidden sm:block" /> Psychological Needs
-            </h2>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-mulearn-gray-600">
-              The foundation of SDT
-            </span>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {needs.map((need, i) => {
-              const style = needStyles[need.key];
-              const Icon = need.icon;
-              return (
-                <article
-                  key={need.key}
-                  className={`group relative overflow-hidden rounded-4xl p-8 transition-transform duration-300 hover:-translate-y-1.5 ${style.panel}`}
-                >
+      <Section>
+        <SectionHeading
+          title={
+            <>
+              How µLearn is built <span className="text-brand-blue">around SDT</span>
+            </>
+          }
+          description="Theory, structurally applied"
+        />
+        <Accordion
+          type="multiple"
+          defaultValue={[pillars[0].title]}
+          className="mt-12 flex flex-col gap-3"
+        >
+          {pillars.map(({ key, title, description }, index) => {
+            const style = needStyles[key];
+            return (
+              <AccordionItem
+                key={title}
+                value={title}
+                className={`rounded-3xl border-b-0 transition-colors [&>[role=region][data-state=closed]]:hidden ${style.item}`}
+              >
+                <AccordionTrigger className="gap-4 rounded-3xl p-5 hover:no-underline sm:gap-6 sm:p-7">
                   <span
-                    aria-hidden
-                    className={`pointer-events-none absolute -right-2 -top-6 font-display text-9xl font-black leading-none ${style.watermark}`}
+                    className={`font-(family-name:--font-display) text-lg font-black tabular-nums sm:text-2xl ${style.text}`}
                   >
-                    {i + 1}
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="relative">
-                    <Icon className={`h-9 w-9 ${style.text}`} />
-                    <h3 className={`mt-8 text-2xl font-bold tracking-tight ${style.text}`}>
-                      {need.key}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-mulearn-gray-600">
-                      {need.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ── How µLearn is built around SDT (accordion) ───────── */}
-        <section className="mt-24 sm:mt-32">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-mulearn-blackish/10 pt-8">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-mulearn-blackish sm:text-5xl">
-              How µLearn is built
-              <br className="hidden sm:block" /> around SDT
-            </h2>
-            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-mulearn-gray-600">
-              Theory, structurally applied
-            </span>
-          </div>
-
-          <div className="mt-10 flex flex-col gap-3">
-            {pillars.map((pillar, i) => {
-              const style = needStyles[pillar.key];
-              return (
-                <details
-                  key={pillar.title}
-                  open={i === 0}
-                  className={`group overflow-hidden rounded-3xl transition-colors ${style.header} ${style.headerOpen}`}
-                >
-                  <summary className="flex cursor-pointer list-none items-center gap-4 p-5 sm:gap-6 sm:p-7 [&::-webkit-details-marker]:hidden">
+                  <span className="flex flex-1 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-6">
                     <span
-                      className={`font-display text-lg font-black tabular-nums sm:text-2xl ${style.text}`}
+                      className={cn(
+                        badgeVariants({ variant: "outline" }),
+                        "shrink-0 rounded-full border-transparent px-3 py-1",
+                        style.badge,
+                      )}
                     >
-                      {String(i + 1).padStart(2, "0")}
+                      {key}
                     </span>
-                    <span
-                      className={`hidden shrink-0 rounded-full px-3 py-1 text-xs font-semibold sm:inline-block ${style.badge}`}
-                    >
-                      {pillar.key}
+                    <span className="text-base font-bold tracking-tight text-foreground sm:text-xl">
+                      {title}
                     </span>
-                    <h3 className="flex-1 text-base font-bold tracking-tight text-mulearn-blackish sm:text-xl">
-                      {pillar.title}
-                    </h3>
-                    <ChevronDown
-                      className={`h-5 w-5 shrink-0 transition-transform duration-300 group-open:rotate-180 ${style.chevron}`}
-                    />
-                  </summary>
-                  <div className="px-5 pb-6 sm:px-7 sm:pb-7 sm:pl-14">
-                    <p className="max-w-3xl text-sm leading-relaxed text-mulearn-gray-600 sm:text-base sm:leading-relaxed">
-                      {pillar.description}
-                    </p>
-                  </div>
-                </details>
-              );
-            })}
-          </div>
-        </section>
-      </div>
-    </main>
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent forceMount className="px-5 pb-6 sm:px-7 sm:pb-7 sm:pl-14">
+                  <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base sm:leading-relaxed">
+                    {description}
+                  </p>
+                </AccordionContent>
+              </AccordionItem>
+            );
+          })}
+        </Accordion>
+      </Section>
+
+      <CtaBanner
+        title="Start your own learning journey"
+        description="Choose your own path, build real skills and grow with your peers at µLearn."
+        action={{ label: "Join µLearn", href: clientEnv.NEXT_PUBLIC_APP_URL }}
+      />
+    </div>
   );
 }

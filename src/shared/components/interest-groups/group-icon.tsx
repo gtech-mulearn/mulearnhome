@@ -102,17 +102,15 @@ export function GroupMark({
 }) {
   const Icon = groupIcon(name, category);
   return (
-    <div
-      className={cn("relative overflow-hidden rounded-3xl bg-mulearn-trusty-blue/10", className)}
-    >
+    <div className={cn("relative overflow-hidden rounded-3xl bg-brand-blue/10", className)}>
       <Icon
-        className="absolute -right-10 -bottom-10 size-56 text-mulearn/10"
+        className="absolute -right-10 -bottom-10 size-56 text-brand-blue/10"
         strokeWidth={1}
         aria-hidden="true"
       />
       <Sparkles className="top-5 left-5" />
       <div className="absolute inset-0 flex items-center justify-center">
-        <span className="flex size-24 items-center justify-center rounded-3xl bg-card text-mulearn shadow-sm ring-1 ring-mulearn/10">
+        <span className="flex size-24 items-center justify-center rounded-3xl bg-card text-brand-blue shadow-sm ring-1 ring-brand-blue/10">
           <Icon className="size-12" strokeWidth={1.5} aria-hidden="true" />
         </span>
       </div>

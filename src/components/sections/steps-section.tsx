@@ -4,7 +4,7 @@ import { Section, SectionHeading } from "./section";
 
 export interface Step {
   title: string;
-  description: string;
+  description: ReactNode;
 }
 
 interface StepsSectionProps {
@@ -20,7 +20,7 @@ export function StepsSection({ id, title, description, steps, action }: StepsSec
   return (
     <Section id={id}>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
-        <div className="lg:sticky lg:top-12 lg:self-start">
+        <div className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading
             align="left"
             title={title}
@@ -43,15 +43,15 @@ export function StepsSection({ id, title, description, steps, action }: StepsSec
               {index < steps.length - 1 && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-6 top-12 bottom-0 w-px -translate-x-1/2 bg-mulearn/20"
+                  className="absolute left-6 top-12 bottom-0 w-px -translate-x-1/2 bg-brand-blue/20"
                 />
               )}
-              <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-mulearn/20 bg-card font-(family-name:--font-display) text-lg font-bold text-mulearn shadow-sm">
+              <span className="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-brand-blue/20 bg-card font-(family-name:--font-display) text-lg font-bold text-brand-blue shadow-sm">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <div className="pt-2">
                 <h3 className="text-xl font-bold">{step.title}</h3>
-                <p className="mt-1 text-mulearn-gray-600">{step.description}</p>
+                <p className="mt-1 text-muted-foreground">{step.description}</p>
               </div>
             </MotionLi>
           ))}

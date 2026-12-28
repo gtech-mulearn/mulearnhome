@@ -50,6 +50,14 @@ export const endpoints = {
     list: "/dashboard/ig/list/",
   },
 
+  enablers: {
+    list: "/public/enablers/",
+  },
+
+  organisations: {
+    colleges: "/dashboard/organisation/institutes/College/",
+  },
+
   // ============================================
   // Career Lab Endpoints
   // ============================================

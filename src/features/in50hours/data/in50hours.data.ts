@@ -14,7 +14,7 @@ export const in50hrs = {
     {
       title: "GET FUNDED",
       titleSpan: "GET",
-      description: "Pitch your boldest ideas and captivate them all in just minutes.",
+      description: "Show what you built and make the case for the funding to take it further.",
     },
   ],
   steps: [
@@ -22,19 +22,23 @@ export const in50hrs = {
       step: "STEP 1",
       stepSpan: "1",
       description:
-        "Collect your coupons, go to the In-50hr-Challenge and type /get-in50hours-coupon to get your coupon code.",
+        "Participants went to the In50Hours challenge channel on our Discord and typed /get-in50hours-coupon to get their coupon code.",
+      link: {
+        label: "our Discord",
+        href: "https://discord.com/invite/gtech-mulearn-771670169691881483",
+      },
     },
     {
       step: "STEP 2",
       stepSpan: "2",
       description:
-        "Go to MakeMyPass.com and register for the event using the coupon code. In case you are not in level 5, you can pay and register.",
+        "They registered for the event on MakeMyPass.com using the coupon code. Those who were not in level 5 paid to register.",
+      link: { label: "MakeMyPass.com", href: "https://www.makemypass.com" },
     },
     {
       step: "STEP 3",
       stepSpan: "3",
-      description:
-        "You will receive a confirmation mail having the ticket for joining the event on the 23rd of February.",
+      description: "They received a confirmation mail with their ticket for the event.",
     },
   ],
 };

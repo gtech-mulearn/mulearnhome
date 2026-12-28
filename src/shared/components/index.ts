@@ -16,4 +16,6 @@ export {
   InterestGroupDirectory,
   MemberCard,
 } from "./interest-groups";
+export { PaginationControls } from "./pagination-controls";
 export { StatsLoader } from "./stats-loader";
+export { StoreBadges } from "./store-badges";

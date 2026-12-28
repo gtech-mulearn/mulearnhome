@@ -29,7 +29,7 @@ const audiences: Audience[] = [
         id: "internships",
         content: (
           <>
-            Access internships via <strong>Launchpad</strong> and the{" "}
+            Access internships via <strong>Launchpad</strong>, our job fair, and the{" "}
             <strong>Top 100 Series</strong>
           </>
         ),
@@ -61,7 +61,7 @@ export function WhyChapter() {
       <SectionHeading
         title={
           <>
-            Why start a <span className="text-mulearn">Chapter</span>?
+            Why start a <span className="text-brand-blue">Chapter</span>?
           </>
         }
         description="A chapter turns a campus into a place where students learn by building, and colleges can see it happen."
@@ -77,23 +77,21 @@ export function WhyChapter() {
             transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
             className={cn(
               "rounded-3xl p-8 sm:p-10",
-              index === 0
-                ? "border border-mulearn/10 bg-card shadow-sm"
-                : "bg-mulearn-trusty-blue/10",
+              index === 0 ? "border border-brand-blue/10 bg-card shadow-sm" : "bg-brand-blue/10",
             )}
           >
             <div className="flex items-center gap-4">
-              <Icon className="size-10 text-mulearn" strokeWidth={1.5} aria-hidden="true" />
+              <Icon className="size-10 text-brand-blue" strokeWidth={1.5} aria-hidden="true" />
               <h3 className="text-2xl md:text-3xl font-bold">{title}</h3>
             </div>
             <ul className="mt-8 space-y-4">
               {points.map((point) => (
                 <li
                   key={point.id}
-                  className="flex gap-3 text-lg text-mulearn-gray-600 [&_strong]:font-semibold [&_strong]:text-mulearn-blackish"
+                  className="flex gap-3 text-lg text-muted-foreground [&_strong]:font-semibold [&_strong]:text-foreground"
                 >
                   <Check
-                    className="mt-1 size-5 shrink-0 text-mulearn"
+                    className="mt-1 size-5 shrink-0 text-brand-blue"
                     strokeWidth={2.5}
                     aria-hidden="true"
                   />
