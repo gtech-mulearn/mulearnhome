@@ -1,14 +1,12 @@
+"use client";
+
 import { MuImage, MuLink } from "@/components/layouts";
+import { useSuggestedPages } from "@/hooks/use-suggested-pages";
 import { cdnUrl } from "@/shared";
 import { Button } from "../ui/button";
 
-const links = [
-  { label: "Events", href: "/events" },
-  { label: "Interest Groups", href: "/interest-groups" },
-  { label: "Contact", href: "/contact" },
-];
-
 export function NotFoundPage() {
+  const links = useSuggestedPages();
   const stone = cdnUrl("src/components/assests/NotFound/Stone.webp");
   const ufo = cdnUrl("src/components/assests/NotFound/UFO.webp");
   const fourNotFour = cdnUrl("src/components/assests/NotFound/FourNotFour.webp");
@@ -63,7 +61,7 @@ export function NotFoundPage() {
         </Button>
         <nav
           aria-label="Other pages"
-          className="mt-3 flex gap-5 whitespace-nowrap rounded-full bg-background/90 px-5 py-2 text-sm"
+          className="mt-3 flex w-max max-w-[calc(100vw-2rem)] flex-wrap justify-center gap-x-5 gap-y-1 whitespace-nowrap rounded-3xl bg-background/90 px-5 py-2 text-sm"
         >
           {links.map(({ label, href }) => (
             <MuLink
