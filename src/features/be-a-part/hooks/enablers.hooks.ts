@@ -52,6 +52,7 @@ export function useEnablers(perPage: number) {
     hasMore: visibleCount < loaded.length || nextPage !== null,
     isExpanded: visibleCount > perPage,
     showMore,
+    retry: () => loadPage(nextPage ?? 1),
     showLess: () => setVisibleCount(perPage),
   };
 }

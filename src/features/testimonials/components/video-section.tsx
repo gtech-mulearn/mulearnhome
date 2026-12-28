@@ -18,6 +18,7 @@ const getSubtitle = ({ role, company }: VideoTestimonial) =>
 export function VideoSection({ testimonials }: VideoSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const carouselRef = useRef<CarouselHandle>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
   const openVideo = openIndex === null ? null : testimonials[openIndex];
 
   const step = (offset: number) =>
@@ -37,7 +38,10 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
           >
             <Button
               variant="plain"
-              onClick={() => setOpenIndex(index)}
+              onClick={(event) => {
+                openerRef.current = event.currentTarget;
+                setOpenIndex(index);
+              }}
               aria-label={`Play video from ${video.name}`}
               className="group relative block aspect-9/16 h-auto w-full overflow-hidden rounded-3xl bg-foreground p-0 hover:bg-foreground focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-blue"
             >
@@ -81,7 +85,13 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
 
       <Dialog open={openVideo !== null} onOpenChange={(open) => !open && setOpenIndex(null)}>
         {openVideo && (
-          <DialogContent className="sm:max-w-md">
+          <DialogContent
+            className="sm:max-w-md"
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+              openerRef.current?.focus({ preventScroll: true });
+            }}
+          >
             <div className="pr-6">
               <DialogTitle className="leading-snug">{openVideo.name}</DialogTitle>
               <DialogDescription>
