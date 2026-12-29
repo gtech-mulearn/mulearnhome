@@ -20,7 +20,6 @@ const YEARS_PER_PAGE = 6;
 
 const documents = [
   { key: "financialStatements", label: "Financial statements" },
-  { key: "auditorsReport", label: "Auditor's report" },
   { key: "annualReport", label: "Annual report" },
 ] as const;
 

@@ -6,9 +6,6 @@ export const reportYears: ReportYear[] = [
     financialStatements: {
       href: "/reports/2025-26/audited-financial-statements.pdf",
     },
-    auditorsReport: {
-      href: "/reports/2025-26/auditors-report.pdf",
-    },
   },
   {
     year: "2024-25",

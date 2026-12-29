@@ -5,6 +5,5 @@ export interface ReportFile {
 export interface ReportYear {
   year: string;
   financialStatements?: ReportFile;
-  auditorsReport?: ReportFile;
   annualReport?: ReportFile;
 }
