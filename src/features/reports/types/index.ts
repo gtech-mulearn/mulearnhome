@@ -1,1 +1,1 @@
-export type { AnnualReport, FinancialYear, ReportFile } from "./reports.types";
+export type { ReportFile, ReportYear } from "./reports.types";
