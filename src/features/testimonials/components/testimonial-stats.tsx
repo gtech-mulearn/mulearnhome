@@ -12,9 +12,9 @@ export function TestimonialStats() {
 
   const stats = counts && [
     { value: getMemberCount(counts), label: "Members" },
-    { value: getMentorCount(counts), label: "Expert Mentors" },
-    { value: getCompanyCount(counts), label: "Partner Companies" },
+    { value: getMentorCount(counts), label: "Mentors" },
+    { value: getCompanyCount(counts), label: "Companies" },
   ];
 
-  return <StatsSection count={3} stats={stats} />;
+  return <StatsSection count={3} stats={stats} metrics={["members", "mentors", "companies"]} />;
 }

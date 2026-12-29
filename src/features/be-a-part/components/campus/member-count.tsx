@@ -14,7 +14,7 @@ export function MemberCount() {
   return members && `${members} `;
 }
 
-/** "Join a 64,123 member community with 36 partner communities", counts dropped until valid. */
+/** "Join a 64,123 member community with 36 communities on the platform", counts dropped until valid. */
 export function JoinCommunity() {
   const { counts, hasError } = useLandingStats();
   const members = format(getMemberCount(counts), hasError);
@@ -22,7 +22,7 @@ export function JoinCommunity() {
   return (
     <>
       Join a {members && `${members} member `}community with {communities && `${communities} `}
-      partner communities
+      communities on the platform
     </>
   );
 }

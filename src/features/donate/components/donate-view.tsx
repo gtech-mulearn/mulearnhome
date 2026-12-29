@@ -1,4 +1,7 @@
+import { Building2, Handshake, MapPin, ReceiptIndianRupee } from "lucide-react";
 import { Suspense } from "react";
+import { IconList, Section, SectionHeading } from "@/components/sections";
+import { organization } from "@/config/organization";
 import { getInterestGroupDisplayItems } from "@/shared";
 import { DonateHero } from "./donate-hero";
 import { DonationForm } from "./donation-form";
@@ -19,6 +22,29 @@ export async function DonateView() {
       <WhereItGoes />
       <GallerySneakPeek />
       <TrustBar interestGroupCount={interestGroups.length} />
+      <Section className="pt-0 md:pt-0">
+        <SectionHeading
+          size="sm"
+          title={
+            <>
+              Who receives your <span className="text-brand-blue">donation</span>
+            </>
+          }
+          className="mb-8"
+        />
+        <IconList
+          items={[
+            {
+              icon: Building2,
+              title: organization.legalName,
+              description: `${organization.structure}. CIN: ${organization.cin}`,
+            },
+            { icon: MapPin, title: "Registered address", description: organization.address },
+            { icon: Handshake, title: "Ownership", description: organization.ownership },
+            { icon: ReceiptIndianRupee, title: "Tax status", description: organization.taxStatus },
+          ]}
+        />
+      </Section>
     </div>
   );
 }

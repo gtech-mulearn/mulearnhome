@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
+import { useOpenPreviousWhenEmpty } from "@/hooks/use-open-previous-when-empty";
 import { cn } from "@/lib/utils";
 import { PaginationControls } from "@/shared";
 import { useSaltMangoTree } from "../../hooks/events.hooks";
@@ -99,6 +100,12 @@ export function SaltMangoTreeView() {
   const events = episodes.map((e, i) => toEvent(e, i));
   const hasActiveFilters = Boolean(debouncedSearch) || selectedTags.length > 0;
 
+  useOpenPreviousWhenEmpty({
+    isReady: !isLoading && !error,
+    isEmpty: episodes.length === 0 && !hasActiveFilters,
+    openPrevious: () => handleViewChange("previous"),
+  });
+
   const emptyStateAction = error ? (
     <RetryButton onRetry={retry} />
   ) : view === "upcoming" && !hasActiveFilters ? (
@@ -148,7 +155,7 @@ export function SaltMangoTreeView() {
         }
         description="English! English! English! I don't like it, I avoid it. But English likes me, I can't avoid it! Since avoiding English isn't an option, let's work together to improve our skills by practicing."
         image={{
-          src: "/assets/smt/smt.svg",
+          src: "/assets/learning-circle/learning-circle-illustration.svg",
           alt: "Salt Mango Tree Illustration",
           width: 750,
           height: 500,

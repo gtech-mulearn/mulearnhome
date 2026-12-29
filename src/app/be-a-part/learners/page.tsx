@@ -2,7 +2,7 @@ import { LearnersView } from "@/features/be-a-part";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Unlock Your Potential",
+  title: "Become a Learner",
   description:
     "Join µLearn as a learner — unlock your potential through peer-to-peer, proof-of-work learning.",
   keywords: [

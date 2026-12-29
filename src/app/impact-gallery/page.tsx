@@ -19,7 +19,7 @@ export default async function ImpactGallery() {
       <PageHero
         title={
           <>
-            μLearn <span className="text-brand-blue">Impact Gallery</span>
+            µLearn <span className="text-brand-blue">Impact Gallery</span>
           </>
         }
         description={
@@ -37,7 +37,7 @@ export default async function ImpactGallery() {
         }
         image={{
           src: "/assets/impact-gallery/hero-pic.webp",
-          alt: "μLearn Impact Gallery",
+          alt: "µLearn Impact Gallery",
           width: 430,
           height: 486,
         }}

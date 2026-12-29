@@ -21,23 +21,26 @@ export const AnimatedCounter = ({
   const isInView = useInView(ref, { once: true });
   const play = start ?? isInView;
   const reduceMotion = useReducedMotion();
-  const [value, setValue] = useState(0);
+  const current = useRef(0);
+  const [value, setValue] = useState<number | null>(null);
 
   useEffect(() => {
-    if (!play) return;
-    if (reduceMotion) {
-      setValue(end);
+    if (!play || reduceMotion) {
+      setValue(null);
       return;
     }
 
-    const controls = animate(0, end, {
+    const controls = animate(current.current, end, {
       duration,
       ease: "easeOut",
-      onUpdate: (latest) => setValue(Math.round(latest)),
+      onUpdate: (latest) => {
+        current.current = Math.round(latest);
+        setValue(current.current);
+      },
     });
 
     return () => controls.stop();
   }, [play, end, duration, reduceMotion]);
 
-  return <span ref={ref}>{value.toLocaleString("en-US").replaceAll(",", separator)}</span>;
+  return <span ref={ref}>{(value ?? end).toLocaleString("en-US").replaceAll(",", separator)}</span>;
 };

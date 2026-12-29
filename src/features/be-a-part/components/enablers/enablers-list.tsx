@@ -21,11 +21,10 @@ function getInitials(name: string) {
 }
 
 export function EnablersList() {
-  const { enablers, isLoading, hasError, hasMore, isExpanded, showMore, showLess, retry } =
+  const { enablers, isLoading, hasError, hasMore, isExpanded, showMore, showLess } =
     useEnablers(PER_PAGE);
-  const isEmpty = enablers.length === 0;
 
-  if (!isLoading && !hasError && isEmpty) return null;
+  if (enablers.length === 0) return null;
 
   return (
     <div className="mt-10 first:mt-0">
@@ -69,15 +68,8 @@ export function EnablersList() {
       </ul>
       {hasError && (
         <p role="alert" className="mt-6 text-center text-sm text-muted-foreground">
-          Couldn&apos;t load {isEmpty ? "enablers" : "more enablers"}. Please try again.
+          Couldn&apos;t load more enablers. Please try again.
         </p>
-      )}
-      {hasError && isEmpty && (
-        <div className="mt-4 flex justify-center">
-          <Button variant="outline" className="bg-card" onClick={retry}>
-            Try again
-          </Button>
-        </div>
       )}
       {(hasMore || isExpanded) && (
         <div className="mt-8 flex flex-wrap justify-center gap-3">

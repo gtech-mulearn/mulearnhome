@@ -14,7 +14,7 @@ export function TestimonialsView() {
             Voices of <span className="text-brand-blue">Impact</span>
           </>
         }
-        description="Discover how μLearn is empowering thousands to learn, build, and lead through a global peer-to-peer ecosystem."
+        description="Discover how µLearn is empowering thousands to learn, build, and lead through a global peer-to-peer ecosystem."
       />
 
       <TestimonialStats />

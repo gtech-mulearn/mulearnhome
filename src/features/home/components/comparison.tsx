@@ -18,7 +18,7 @@ export function Comparison() {
       <SectionHeading
         title={
           <>
-            <span className="text-brand-blue">μLearn</span> is here to solve all your learning
+            <span className="text-brand-blue">µLearn</span> is here to solve all your learning
             problems
           </>
         }
@@ -38,7 +38,7 @@ export function Comparison() {
                   Problems with Existing Systems
                 </th>
                 <th className="pb-4 border-b border-border text-foreground text-lg text-left pl-4 border-l">
-                  How μLearn Works
+                  How µLearn Works
                 </th>
               </tr>
             </thead>

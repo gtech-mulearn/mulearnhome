@@ -57,7 +57,7 @@ export function FoundersMessageView() {
           >
             {/* Main bold opening statement */}
             <p className="text-lg md:text-xl font-bold text-foreground leading-relaxed mb-8">
-              μLearn was not born out of policy, funding, or disruption theatre. It was born out of
+              µLearn was not born out of policy, funding, or disruption theatre. It was born out of
               a simple discomfort: the quiet but persistent feeling that we are wasting human
               potential at scale.
             </p>
@@ -73,11 +73,11 @@ export function FoundersMessageView() {
 
             {/* Standalone brand message */}
             <p className="text-lg md:text-xl font-bold text-brand-blue leading-relaxed mb-8">
-              μLearn exists to interrupt this pattern.
+              µLearn exists to interrupt this pattern.
             </p>
 
             <p className="mb-8">
-              At its core, μLearn is not a platform. It is a belief system made operational. A
+              At its core, µLearn is not a platform. It is a belief system made operational. A
               belief that learning is not something delivered; it is something activated. A belief
               that talent is universal, but opportunity, context, and confidence are not. A belief
               that motivation cannot be commanded; it must be designed for. And a belief that the
@@ -92,7 +92,7 @@ export function FoundersMessageView() {
                   •
                 </span>
                 <span className="font-bold text-brand-blue">To students, </span>
-                μLearn exists to return something that was taken away early: agency. You are not
+                µLearn exists to return something that was taken away early: agency. You are not
                 here to fit into predefined roles. You are here to explore, to build, to fail
                 safely, to find your edge, and to contribute before you are &quot;ready&quot;. Your
                 curiosity is not a distraction. It is your signal.
@@ -102,9 +102,9 @@ export function FoundersMessageView() {
                   •
                 </span>
                 <span className="font-bold text-brand-blue">To industry, </span>
-                μLearn exists as a mirror and an invitation. The skills you seek cannot be
+                µLearn exists as a mirror and an invitation. The skills you seek cannot be
                 manufactured through hiring alone. They must be cultivated through ecosystems that
-                reward learning, collaboration, and real-world contribution. μLearn connects you not
+                reward learning, collaboration, and real-world contribution. µLearn connects you not
                 to resumes, but to capability in motion.
               </li>
               <li className="relative pl-6">
@@ -112,7 +112,7 @@ export function FoundersMessageView() {
                   •
                 </span>
                 <span className="font-bold text-brand-blue">To governments, </span>
-                μLearn exists as a public good. A living infrastructure for skills, motivation, and
+                µLearn exists as a public good. A living infrastructure for skills, motivation, and
                 civic capability. Not another program layered onto an overloaded system, but a
                 protocol that allows learning to happen anywhere, anytime, driven by communities and
                 aligned with national priorities.
@@ -122,13 +122,13 @@ export function FoundersMessageView() {
                   •
                 </span>
                 <span className="font-bold text-brand-blue">To NGOs and civil society, </span>
-                μLearn exists as leverage. A way to scale impact by empowering people not just to
+                µLearn exists as leverage. A way to scale impact by empowering people not just to
                 receive help, but to develop agency, skills, and dignity through contribution.
               </li>
             </ul>
 
             <p className="mb-6">
-              I serve μLearn not as its owner, but as its chief volunteer. Because movements like
+              I serve µLearn not as its owner, but as its chief volunteer. Because movements like
               this do not belong to founders. They belong to the people who show up, learn out loud,
               build in public, and pull others forward with them.
             </p>
@@ -139,7 +139,7 @@ export function FoundersMessageView() {
             </p>
 
             <p className="text-lg md:text-xl font-bold text-brand-blue leading-relaxed mb-12">
-              μLearn exists to make that future inevitable.
+              µLearn exists to make that future inevitable.
             </p>
 
             {/* Muted Quote Block */}
@@ -148,9 +148,9 @@ export function FoundersMessageView() {
               learning civilization.&quot;
             </blockquote>
 
-            {/* Welcome to μLearn */}
+            {/* Welcome to µLearn */}
             <p className="text-foreground text-lg md:text-xl mb-12">
-              Welcome to <span className="font-bold text-foreground">μLearn</span>
+              Welcome to <span className="font-bold text-foreground">µLearn</span>
             </p>
           </MotionDiv>
 
@@ -173,7 +173,10 @@ export function FoundersMessageView() {
                 Deepu S Nath
               </h3>
               <p className="text-brand-blue font-semibold text-sm leading-tight mt-0.5">
-                Chief Volunteer
+                Founder and Chief Volunteer, µLearn
+              </p>
+              <p className="text-muted-foreground text-sm leading-tight mt-1">
+                Managing Director, FAYA
               </p>
               <MuLink
                 href="https://deepusnath.com"
@@ -182,7 +185,7 @@ export function FoundersMessageView() {
                 deepusnath.com
               </MuLink>
               <p className="text-muted-foreground text-sm leading-tight mt-0.5">
-                Mulearn Foundation
+                MuLearn Foundation
               </p>
             </div>
           </MotionDiv>

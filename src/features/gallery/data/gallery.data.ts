@@ -147,7 +147,7 @@ export const galleryEvents: GalleryEvent[] = (
       location: "Clubhouse, Technopark, Thiruvananthapuram",
       coverImage: "/assets/gallery/launchpad2024/1.webp",
       description:
-        "A skill-driven recruitment initiative by GTech MuLearn and IEEE Kerala Section to bridge the gap between fresh graduates and the IT industry.",
+        "A skill-driven recruitment initiative by GTech µLearn and IEEE Kerala Section to bridge the gap between fresh graduates and the IT industry.",
       media: [
         {
           type: "image",
@@ -310,7 +310,7 @@ export const galleryEvents: GalleryEvent[] = (
       location: "Abideep's Paradise, Vadanapilly, Thrissur",
       coverImage: "/assets/gallery/sandshore/1.webp",
       description:
-        "A 24-hour offline hackathon by KKEM and Mulearn KMEA featuring AI/ML, AR/VR, Web, and App Development tracks, aimed at fostering creativity and problem-solving beyond traditional boundaries.",
+        "A 24-hour offline hackathon by KKEM and µLearn KMEA featuring AI/ML, AR/VR, Web, and App Development tracks, aimed at fostering creativity and problem-solving beyond traditional boundaries.",
       media: [
         {
           type: "image",
@@ -342,7 +342,7 @@ export const galleryEvents: GalleryEvent[] = (
       location: "Kerala Knowledge Economy Mission",
       coverImage: "/assets/gallery/codestorm/1.webp",
       description:
-        "The Grand Tech Adventure: CodeStorm was a 24-hour offline hackathon organized by Kerala Knowledge Economy Mission in association with μLearn KMEA. The event brought together participants from diverse domains to showcase their creativity, technical skills, and problem-solving abilities through a gamified and collaborative competition format.",
+        "The Grand Tech Adventure: CodeStorm was a 24-hour offline hackathon organized by Kerala Knowledge Economy Mission in association with µLearn KMEA. The event brought together participants from diverse domains to showcase their creativity, technical skills, and problem-solving abilities through a gamified and collaborative competition format.",
       media: [
         {
           type: "image",
@@ -412,7 +412,7 @@ export const galleryEvents: GalleryEvent[] = (
 
     {
       slug: "muplay",
-      name: "μplay",
+      name: "µplay",
       date: "July 7, 2024",
       location: "Kerala Startup Mission (KSUM), Kalamassery",
       coverImage: "/assets/gallery/muplay/1.webp",
@@ -422,13 +422,13 @@ export const galleryEvents: GalleryEvent[] = (
         {
           type: "image",
           src: "/assets/gallery/muplay/1.webp",
-          alt: "Game showcase at μplay",
+          alt: "Game showcase at µplay",
         },
 
         {
           type: "image",
           src: "/assets/gallery/muplay/2.webp",
-          alt: "Players testing games at μplay",
+          alt: "Players testing games at µplay",
         },
       ],
     },

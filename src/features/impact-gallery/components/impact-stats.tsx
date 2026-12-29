@@ -23,5 +23,11 @@ export function ImpactStats() {
     { value: getCollegeCount(counts), label: "Colleges" },
   ];
 
-  return <StatsSection count={4} stats={stats} />;
+  return (
+    <StatsSection
+      count={4}
+      stats={stats}
+      metrics={["members", "companies", "mentors", "colleges"]}
+    />
+  );
 }

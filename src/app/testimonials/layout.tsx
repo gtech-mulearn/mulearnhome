@@ -5,11 +5,5 @@ export default function TestimonialsLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <>
-      <link rel="preconnect" href="https://i.ytimg.com" crossOrigin="anonymous" />
-      <link rel="dns-prefetch" href="https://i.ytimg.com" />
-      {children}
-    </>
-  );
+  return children;
 }

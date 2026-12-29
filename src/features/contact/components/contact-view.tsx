@@ -1,11 +1,12 @@
 "use client";
 
-import { Mail, MapPin } from "lucide-react";
+import { Building2, Handshake, Mail, MapPin, ReceiptIndianRupee } from "lucide-react";
 import { Suspense } from "react";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 import { MuImage } from "@/components/layouts";
 import { IconList, Section, SectionHeading } from "@/components/sections";
 import { clientEnv } from "@/config/env.client";
+import { organization } from "@/config/organization";
 import { contactInfo } from "@/shared";
 import { contactPage } from "../data/contact.data";
 import { ContactForm } from "./contact-form";
@@ -78,7 +79,18 @@ export function ContactView() {
                   description: contactInfo.email,
                   href: `mailto:${contactInfo.email}`,
                 },
-                { icon: MapPin, title: "Location", description: contactInfo.address },
+                { icon: MapPin, title: "Registered address", description: contactInfo.address },
+                {
+                  icon: Building2,
+                  title: organization.legalName,
+                  description: `${organization.structure}. CIN: ${organization.cin}`,
+                },
+                { icon: Handshake, title: "Ownership", description: organization.ownership },
+                {
+                  icon: ReceiptIndianRupee,
+                  title: "Tax status",
+                  description: organization.taxStatus,
+                },
               ]}
             />
           </div>

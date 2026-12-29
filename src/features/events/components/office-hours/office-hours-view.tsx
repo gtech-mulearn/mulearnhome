@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
+import { useOpenPreviousWhenEmpty } from "@/hooks/use-open-previous-when-empty";
 import { cn } from "@/lib/utils";
 import { PaginationControls } from "@/shared";
 import { useOfficeHours } from "../../hooks/events.hooks";
@@ -105,6 +106,12 @@ export function OfficeHoursView() {
 
   const events = filteredSessions.map(toEvent);
   const hasActiveFilters = Boolean(debouncedSearch) || selectedTags.length > 0;
+
+  useOpenPreviousWhenEmpty({
+    isReady: !isLoading && !error,
+    isEmpty: sessions.length === 0 && !hasActiveFilters,
+    openPrevious: () => handleViewChange("previous"),
+  });
 
   const emptyStateAction = error ? (
     <RetryButton onRetry={retry} />

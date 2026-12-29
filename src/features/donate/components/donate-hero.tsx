@@ -1,7 +1,6 @@
 import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { cdnUrl } from "@/shared";
 
 export function DonateHero() {
   return (
@@ -24,7 +23,7 @@ export function DonateHero() {
         </>
       }
       image={{
-        src: cdnUrl("src/modules/Public/Donation/assets/heroImg.jpg"),
+        src: "/assets/donate/donate-hero.webp",
         alt: "µLearn community members collaborating",
         width: 1200,
         height: 800,

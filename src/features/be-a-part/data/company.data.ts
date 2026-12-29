@@ -86,7 +86,7 @@ export const SuccessStories = [
     id: "t3",
     name: "Dr. Saji Gopinath",
     role: "Vice Chancellor",
-    company: "Kerala Digital University",
+    company: "Digital University Kerala",
     profileImage: "/assets/testimonials/kdu.webp",
     quote: "µLearn provides a revolutionised way of learning in a very experienced manner.",
   },

@@ -42,6 +42,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
 
   const getCategoryStyles = (type: TextTestimonial["type"]) => {
     switch (type) {
+      case "learner":
       case "academia":
         return {
           bg: "bg-brand-blue/10",
@@ -79,6 +80,8 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
 
   const getTypeLabel = (type: TextTestimonial["type"]) => {
     switch (type) {
+      case "learner":
+        return "Learner";
       case "academia":
         return "Academia";
       case "industry":
@@ -94,6 +97,7 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
 
   const getTypeColor = (type: TextTestimonial["type"]) => {
     switch (type) {
+      case "learner":
       case "academia":
         return "bg-brand-blue text-primary-foreground";
       case "industry":
@@ -165,6 +169,9 @@ export function TextTestimonialCard({ testimonial }: TextTestimonialCardProps) {
             {testimonial.role}
             {testimonial.company && ` • ${testimonial.company}`}
           </p>
+          {testimonial.note && (
+            <p className="mt-1 text-xs text-muted-foreground">{testimonial.note}</p>
+          )}
         </div>
       </div>
     </Card>

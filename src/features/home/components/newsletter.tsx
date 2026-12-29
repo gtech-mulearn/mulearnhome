@@ -45,7 +45,7 @@ export function Newsletter() {
           <div className="flex items-center gap-2 text-base">
             <Checkbox id="a1ef1" name="l" required value="a1ef1095-7430-4b91-973f-8826ac7c79d7" />
             <Label htmlFor="a1ef1" className="font-normal">
-              I agree to subscribe to the μPulse Newsletter
+              I agree to subscribe to the µPulse Newsletter
             </Label>
           </div>
 

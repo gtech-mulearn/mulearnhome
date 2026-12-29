@@ -2,7 +2,7 @@ import { YipView } from "@/features/yip";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "YIP",
+  title: "Young Innovators Programme (YIP)",
   description:
     "Young Innovators Programme (YIP), a yearly Government of Kerala initiative by K-DISC",
   keywords: ["yip", "young innovators programme", "kerala government yip", "k-disc"],

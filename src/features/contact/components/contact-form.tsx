@@ -64,7 +64,7 @@ export function ContactForm() {
   const intents = [
     { value: "", label: "Select one", disabled: true },
     { value: "student", label: "Join the student community" },
-    { value: "partner", label: "Partner with μLearn" },
+    { value: "partner", label: "Partner with µLearn" },
     { value: "program", label: "Run a challenge or program" },
     { value: "hiring", label: "Hiring & Launchpad" },
     { value: "events", label: "Events & Speaking" },

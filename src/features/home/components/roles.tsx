@@ -33,7 +33,7 @@ export function Roles() {
       <SectionHeading
         title={
           <>
-            <span className="text-brand-blue">Roles</span> in μLearn Network
+            <span className="text-brand-blue">Roles</span> in µLearn Network
           </>
         }
         description="A brief overview of the diverse roles that power our network."

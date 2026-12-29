@@ -17,6 +17,7 @@ import {
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
+import { useOpenPreviousWhenEmpty } from "@/hooks/use-open-previous-when-empty";
 import { cdnUrl, PaginationControls } from "@/shared";
 import { companies } from "../data/careers.data";
 import { useOngoingHiring, usePreviousHiring } from "../hooks/careers.hooks";
@@ -58,6 +59,12 @@ export function CareersView() {
     goToPage: goToPreviousPage,
   } = usePreviousHiring(ITEMS_PER_PAGE, search);
 
+  useOpenPreviousWhenEmpty({
+    isReady: ongoingTotal !== null,
+    isEmpty: ongoingTotal === 0,
+    openPrevious: () => setActiveTab("previous"),
+  });
+
   const hiringCalls =
     ongoingTotal !== null && previousTotal !== null
       ? ongoingTotal + previousTotal
@@ -81,7 +88,7 @@ export function CareersView() {
         }
         image={{
           src: "/assets/career/career-hero.svg",
-          alt: "μLearn Career Illustration",
+          alt: "µLearn Career Illustration",
           width: 500,
           height: 500,
         }}

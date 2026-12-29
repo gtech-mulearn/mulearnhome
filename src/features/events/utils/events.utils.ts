@@ -59,7 +59,7 @@ export function mapPublicEventToEvent(item: PublicEvent): Event {
 
   const category = item.category_name || item.event_type || "General";
   const organizedBy =
-    item.organizer?.organiser_ig?.name || item.organizer?.organiser_campus?.title || "MuLearn";
+    item.organizer?.organiser_ig?.name || item.organizer?.organiser_campus?.title || "µLearn";
 
   const venueType = item.venue?.venue_type;
   const venueLabel =

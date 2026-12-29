@@ -46,7 +46,7 @@ export function VideoSection({ testimonials }: VideoSectionProps) {
               className="group relative block aspect-9/16 h-auto w-full overflow-hidden rounded-3xl bg-foreground p-0 hover:bg-foreground focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-brand-blue"
             >
               <MuImage
-                src={`https://i.ytimg.com/vi/${video.videoUrl}/maxresdefault.jpg`}
+                src={video.thumbnail}
                 alt=""
                 fill
                 sizes="(max-width: 640px) 125vw, 730px"

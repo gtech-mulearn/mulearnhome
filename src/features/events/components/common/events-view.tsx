@@ -110,7 +110,7 @@ function EventsList() {
       onRetry: retryOngoing,
       emptyTitle: "Nothing's live right now",
       emptyDescription:
-        "μLearn's stage is quiet at the moment. Check back soon to catch something happening live.",
+        "µLearn's stage is quiet at the moment. Check back soon to catch something happening live.",
       footer: (
         <PaginationControls
           page={ongoingPage}

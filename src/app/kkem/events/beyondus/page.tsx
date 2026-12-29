@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from "@/components/layouts";
 import { BeyondusView } from "@/features/kkem";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -10,5 +11,15 @@ export const metadata = constructMetadata({
 });
 
 export default async function BeyondusPage() {
-  return <BeyondusView />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Kerala Knowledge Economy Mission", path: "/kkem" },
+          { name: "Beyond Us", path: "/kkem/events/beyondus" },
+        ]}
+      />
+      <BeyondusView />
+    </>
+  );
 }

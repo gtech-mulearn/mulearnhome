@@ -1,6 +1,7 @@
 "use client";
 
-import { Section, SectionHeading, StatsSection } from "@/components/sections";
+import { MuLink } from "@/components/layouts";
+import { Section, SectionHeading, StatsNote, StatsSection } from "@/components/sections";
 import {
   getCollegeCount,
   getCompanyCount,
@@ -25,7 +26,19 @@ export function TrustBar({ interestGroupCount }: { interestGroupCount: number })
       <Section className="pb-12 md:pb-12">
         <SectionHeading
           title="Transparent. Accountable. Community first."
-          description="We share our updates, finances, and impact openly with our community. Because trust builds everything we do."
+          description={
+            <>
+              We share our updates,{" "}
+              <MuLink href="/reports" className="text-brand-blue underline underline-offset-4">
+                finances
+              </MuLink>
+              , and impact openly with our community. Because trust builds everything we do.
+            </>
+          }
+        />
+        <StatsNote
+          metrics={["members", "colleges", "learningCircles", "interestGroups", "companies"]}
+          className="mt-4"
         />
       </Section>
       {!hasError && <StatsSection count={5} stats={counts && stats} className="pb-16 md:pb-20" />}

@@ -19,11 +19,11 @@ export function Opportunities() {
       <SectionHeading
         title={
           <>
-            At the <span className="text-brand-blue">end</span> of a μLearner&apos;s{" "}
+            At the <span className="text-brand-blue">end</span> of a µLearner&apos;s{" "}
             <span className="text-brand-blue">journey</span>
           </>
         }
-        description="At the end of a μLearner's journey, they are equipped with a plethora of opportunities to choose from. They can choose to work in a job, freelance, research, start their own venture, or work for a social cause."
+        description="At the end of a µLearner's journey, they are equipped with a plethora of opportunities to choose from. They can choose to work in a job, freelance, research, start their own venture, or work for a social cause."
       />
       <MotionDiv
         variants={fadeInUp}

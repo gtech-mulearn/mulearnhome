@@ -16,20 +16,18 @@ export const onboardingSteps: OnboardingStep[] = [
   {
     step: 1,
     title: "Create your µLearn account",
-    description: "Sign up in minutes and get access to the community.",
-    iconUrl: "/assets/learners/icons/mu-icon.svg",
+    description:
+      "Sign up in minutes and get access to the community. Joining and learning are free.",
   },
   {
     step: 2,
     title: "Choose an interest group",
     description: "Join one that matches your skills and goals.",
-    iconUrl: "/assets/learners/icons/discord-icon.svg",
   },
   {
     step: 3,
     title: "Start engaging & earn karma",
     description: "Complete tasks, collaborate, and grow your karma points.",
-    iconUrl: "/assets/learners/icons/bulb-icon.svg",
   },
 ];
 

@@ -4,7 +4,7 @@ import { clientEnv } from "@/config/env.client";
 import { cdnUrl } from "@/shared";
 
 const bglogo = cdnUrl("/src/modules/Public/Manifesto/assets/µ.png");
-const handimg = cdnUrl("src/modules/Public/Manifesto/assets/hand.png");
+const handimg = "/assets/manifesto/hand.webp";
 
 export function ManifestoView() {
   return (
