@@ -1,7 +1,6 @@
 import type { Viewport } from "next";
 import { Black_Ops_One, Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import type React from "react";
-import { Suspense } from "react";
 import { BackToTop, Footer, JsonLd, MotionProvider, Navbar } from "@/components/layouts";
 import "./globals.css";
 import { Toaster } from "sonner";
@@ -10,7 +9,6 @@ import { siteConfig } from "@/config/site";
 import { constructMetadata } from "@/lib/metadata";
 import { AnalyticsProvider, CookieConsent, DebugPanel, socials } from "@/shared";
 import { LandingStats } from "@/shared/components/landing-stats";
-import Loader from "./loading";
 
 export const metadata = constructMetadata();
 
@@ -58,7 +56,6 @@ const blackopsone = Black_Ops_One({
   weight: ["400"],
   variable: "--font-blackopsone",
   display: "swap",
-  // Only the manifesto page uses this font, so do not preload it everywhere.
   preload: false,
 });
 
@@ -86,9 +83,7 @@ export default function RootLayout({
             </a>
             <Navbar />
             <main id="main" tabIndex={-1} className="outline-none">
-              <Suspense fallback={<Loader />}>
-                <LandingStats>{children}</LandingStats>
-              </Suspense>
+              <LandingStats>{children}</LandingStats>
             </main>
             <Footer />
             <Toaster richColors theme="light" position="bottom-right" />
