@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, production]
+  pull_request:
+    branches: [dev, production]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Type Check, Lint and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+      NEXT_PUBLIC_API_BASE_URL: ${{ vars.NEXT_PUBLIC_API_BASE_URL }}
+      NEXT_PUBLIC_CDN_URL: ${{ vars.NEXT_PUBLIC_CDN_URL }}
+      NEXT_PUBLIC_RAZORPAY_KEY_ID: ${{ vars.NEXT_PUBLIC_RAZORPAY_KEY_ID }}
+      DISCORD_CONTACT_WEBHOOK: ${{ secrets.DISCORD_CONTACT_WEBHOOK }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check for wrong package managers
+        run: |
+          if [ -f "package-lock.json" ] || [ -f "yarn.lock" ] || [ -f "pnpm-lock.yaml" ]; then
+            echo "❌ ERROR: Wrong package manager detected!"
+            echo "This project uses bun. Please remove package-lock.json, yarn.lock, or pnpm-lock.yaml"
+            exit 1
+          fi
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint check
+        run: bun run lint
+
+      - name: TypeScript type check
+        if: env.NEXT_PUBLIC_APP_URL && env.NEXT_PUBLIC_API_BASE_URL && env.NEXT_PUBLIC_CDN_URL && env.NEXT_PUBLIC_RAZORPAY_KEY_ID
+        run: bun run typecheck
+
+      - name: Build check
+        if: env.NEXT_PUBLIC_APP_URL && env.NEXT_PUBLIC_API_BASE_URL && env.NEXT_PUBLIC_CDN_URL && env.NEXT_PUBLIC_RAZORPAY_KEY_ID && env.DISCORD_CONTACT_WEBHOOK
+        run: bun run build
