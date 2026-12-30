@@ -1,6 +1,6 @@
 "use client";
 
-import { Section, SectionHeading, StatPanel, StatTile } from "@/components/sections";
+import { Section, SectionHeading, StatPanel, StatsNote, StatTile } from "@/components/sections";
 import {
   getMemberCount,
   getProofOfWorkCount,
@@ -22,6 +22,11 @@ export const LearnersStatus = ({ interestGroupCount }: { interestGroupCount: num
             µLearn in <span className="text-brand-blue">numbers</span>
           </>
         }
+      />
+      <StatsNote
+        metrics={["members", "interestGroups", "proofsOfWork"]}
+        dated={[{ label: "Verified Projects", updatedOn: manualStats.verifiedProjects.updatedOn }]}
+        className="mt-4"
       />
       <StatPanel className="mt-12">
         {counts ? (

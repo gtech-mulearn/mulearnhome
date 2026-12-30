@@ -1,5 +1,6 @@
 import { Globe, Mail } from "lucide-react";
 import { Logo, MotionFooter, MuLink } from "@/components/layouts";
+import { organization } from "@/config/organization";
 import { CookieSettingsLink, contactInfo, footer, StoreBadges, socials } from "@/shared";
 
 export function Footer() {
@@ -91,6 +92,9 @@ export function Footer() {
         <div className="flex flex-col lg:flex-row justify-between items-center space-y-6 md:space-y-4 lg:space-y-0">
           <div className="text-center lg:text-left">
             <div className="text-sm text-muted-foreground font-medium">{contactInfo.copyright}</div>
+            <div className="text-xs text-muted-foreground mt-1">
+              {organization.structure}. CIN: {organization.cin}
+            </div>
             <div className="text-xs text-muted-foreground mt-1">{contactInfo.address}</div>
           </div>
 

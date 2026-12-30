@@ -15,7 +15,7 @@ export const team = [
           {
             id: 1,
             name: "Deepu S Nath",
-            team: "Managing Director Faya",
+            team: "Founder of µLearn and Managing Director of FAYA",
             image: "public/assets/team/muteam/execom/Deepu S Nath.webp",
             linkedin: "https://linkedin.com/in/deepusnath",
           },
@@ -190,7 +190,7 @@ export const team = [
         ],
       },
       {
-        type: "µLearn Interns Q1",
+        type: "µLearn Interns Q1 2026",
         description: internsDescription,
         members: [
           {
@@ -876,7 +876,7 @@ export const team = [
         ],
       },
       {
-        type: "µLearn Interns Q2",
+        type: "µLearn Interns Q2 2026",
         description: internsDescription,
         members: [
           {
@@ -1255,7 +1255,7 @@ export const team = [
         ],
       },
       {
-        type: "µLearn Interns Q2",
+        type: "µLearn Interns Q2 2025",
         description: internsDescription,
         members: [
           {
@@ -1380,7 +1380,7 @@ export const team = [
         ],
       },
       {
-        type: "µLearn Interns Q1",
+        type: "µLearn Interns Q1 2025",
         description: internsDescription,
         members: [
           {
@@ -1551,7 +1551,7 @@ export const team = [
     year: "2024",
     teams: [
       {
-        type: "µlearn Associates",
+        type: "µLearn Associates",
         description:
           "The Associates are the ones who are responsible for the smooth functioning of different teams and the community as a whole.",
         members: [
@@ -1648,7 +1648,7 @@ export const team = [
         ],
       },
       {
-        type: "µLearn Interns Q1",
+        type: "µLearn Interns Q1 2024",
         description: internsDescription,
         members: [
           {
@@ -2756,7 +2756,7 @@ export const team = [
           {
             id: 1,
             name: "Deepu S Nath",
-            team: "Managing Director Faya",
+            team: "Founder of µLearn and Managing Director of FAYA",
             image: "public/assets/team/muteam/execom/Deepu S Nath.webp",
             linkedin: "https://linkedin.com/in/deepusnath",
           },
@@ -2881,7 +2881,7 @@ export const team = [
         ],
       },
       {
-        type: "µlearn Associates",
+        type: "µLearn Associates",
         description:
           "The Associates are the ones who are responsible for the smooth functioning of different teams and the community as a whole.",
         members: [
@@ -2926,7 +2926,7 @@ export const team = [
         ],
       },
       {
-        type: "µlearn Pillars Q3",
+        type: "µLearn Pillars Q3 2023",
         description:
           "The Pillars of µLearn are the ones who support the µLearn Community. They are a group of students who assist the peers with their work and help the community thrive.",
         members: [
@@ -3507,7 +3507,7 @@ export const team = [
             name: "Sreelakshmi G",
             image: "public/assets/team/2023/pillars/Sreelakshmi g.webp",
             muid: "sreelakhmig@mulearn",
-            linkedin: "http://linkedin.com/in/g-sreelakshmi-3b8250211",
+            linkedin: "https://linkedin.com/in/g-sreelakshmi-3b8250211",
             x: "",
             github: "",
             team: "Operations Manager",
@@ -3777,7 +3777,7 @@ export const team = [
         ],
       },
       {
-        type: "µlearn Pillars Q1",
+        type: "µLearn Pillars Q1 2023",
         description:
           "The Pillars of µLearn are the ones who support the µLearn Community. They are a group of students who assist the peers with their work and help the community thrive.",
         members: [
@@ -4176,7 +4176,7 @@ export const team = [
           {
             id: 1,
             name: "Deepu S Nath",
-            team: "Managing Director Faya",
+            team: "Founder of µLearn and Managing Director of FAYA",
             image: "public/assets/team/muteam/execom/Deepu S Nath.webp",
             linkedin: "https://linkedin.com/in/deepusnath",
           },
@@ -5791,7 +5791,7 @@ export const team = [
             id: 15,
             name: "Rajat Mathew",
             team: "µ-Web",
-            linkedin: "http://linkedin.com/in/rajatmathew",
+            linkedin: "https://linkedin.com/in/rajatmathew",
             image: "public/assets/team/2023/tech/Rajat Mathew.webp",
           },
           {
@@ -5805,7 +5805,7 @@ export const team = [
             id: 17,
             name: "Akash Santhosh",
             team: "µ-Web",
-            linkedin: "http://linkedin.com/in/akashsanthosh",
+            linkedin: "https://linkedin.com/in/akashsanthosh",
             image: "public/assets/team/2023/tech/Akash Santhosh.webp",
           },
           {

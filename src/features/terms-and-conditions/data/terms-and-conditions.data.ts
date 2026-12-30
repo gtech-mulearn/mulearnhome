@@ -131,14 +131,14 @@ export const termsAndConditions = {
       content: [
         "If you have any comments, questions or concerns about any of the information in this Agreement, or any other issues relating to the Processing of Personal Data carried out by us, or on our behalf, you can contact us by any of the following methods:",
         "Email: info@mulearn.org",
-        "Postal Address: Technopark Trivandrum, Kazhakkoottam, Trivandrum - 695581, Kerala, India",
+        "Postal Address: MuLearn Foundation, Ground Floor, Nila Building, Technopark Phase 1, Technopark Karyavattom, Trivandrum 695581",
       ],
       subsections: [],
     },
     {
       heading: "Cookies and Similar Technologies",
       content: [
-        "We may Process your Personal Data by placing or reading Cookies and similar technologies. For more information, please see our Cookie Policy. When you visit our Website we may place Cookies onto your device, or read Cookies already on your device, subject always to obtaining your consent, where required, in accordance with Applicable Law. We use Cookies to record information about your device, your browser and in some cases, your preferences and browsing habits. We may process your Personal Data through Cookies and similar technologies, in accordance with our Cookie Policy and Privacy Policy.",
+        "We may Process your Personal Data by placing or reading Cookies and similar technologies. For more information, please see the “Cookies and Tracking Technologies” section of our Privacy Policy. When you visit our Website we may place Cookies onto your device, or read Cookies already on your device, subject always to obtaining your consent, where required, in accordance with Applicable Law. We use Cookies to record information about your device, your browser and in some cases, your preferences and browsing habits. We may process your Personal Data through Cookies and similar technologies, in accordance with our Privacy Policy.",
       ],
       subsections: [],
     },

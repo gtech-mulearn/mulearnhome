@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, useInView, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 interface AnimatedCounterProps {
   end: number;
@@ -21,23 +21,38 @@ export const AnimatedCounter = ({
   const isInView = useInView(ref, { once: true });
   const play = start ?? isInView;
   const reduceMotion = useReducedMotion();
-  const [value, setValue] = useState(0);
+  const current = useRef(0);
+  const [value, setValue] = useState<number | null>(null);
+
+  useLayoutEffect(() => {
+    setValue(current.current);
+  }, []);
 
   useEffect(() => {
-    if (!play) return;
     if (reduceMotion) {
-      setValue(end);
+      setValue(null);
       return;
     }
+    if (!play) return;
 
-    const controls = animate(0, end, {
+    const controls = animate(current.current, end, {
       duration,
       ease: "easeOut",
-      onUpdate: (latest) => setValue(Math.round(latest)),
+      onUpdate: (latest) => {
+        current.current = Math.round(latest);
+        setValue(current.current);
+      },
     });
 
     return () => controls.stop();
   }, [play, end, duration, reduceMotion]);
 
-  return <span ref={ref}>{value.toLocaleString("en-US").replaceAll(",", separator)}</span>;
+  return (
+    <span
+      ref={ref}
+      className={value === null ? "motion-safe:[@media(scripting:enabled)]:opacity-0" : undefined}
+    >
+      {(value ?? end).toLocaleString("en-US").replaceAll(",", separator)}
+    </span>
+  );
 };

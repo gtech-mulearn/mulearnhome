@@ -1,6 +1,6 @@
 "use client";
 
-import { StatTile } from "@/components/sections";
+import { StatsNote, StatTile } from "@/components/sections";
 import { getCompanyCount, manualStats, StatsLoader, useLandingStats } from "@/shared";
 
 /** `hiringCalls`: open + closed Career Lab postings; null while loading, "error" if either request failed. */
@@ -11,25 +11,31 @@ export function CareersStats({ hiringCalls }: { hiringCalls: number | "error" | 
     return null;
   }
 
-  // Wait for both sources so every counter animates once with its final value.
-  if (!counts || hiringCalls === null) {
+  if (!counts) {
     return <StatsLoader count={3} className="grid-cols-3 md:grid-cols-3" />;
   }
 
   return (
-    <div className="grid grid-cols-3 gap-4 sm:gap-6">
-      <StatTile
-        variant="plain"
-        value={manualStats.hiredCandidates.value}
-        suffix="+"
-        label="Hired Candidates"
+    <div>
+      <StatsNote
+        metrics={["companies", "hiringCalls"]}
+        dated={[{ label: "Hired Candidates", updatedOn: manualStats.hiredCandidates.updatedOn }]}
+        className="mb-4 lg:text-left"
       />
-      <StatTile variant="plain" value={getCompanyCount(counts)} label="Companies" />
-      <StatTile
-        variant="plain"
-        value={hiringCalls === "error" ? "—" : hiringCalls}
-        label="Hiring Calls"
-      />
+      <div className="grid grid-cols-3 gap-4 sm:gap-6">
+        <StatTile
+          variant="plain"
+          value={manualStats.hiredCandidates.value}
+          suffix="+"
+          label="Hired Candidates"
+        />
+        <StatTile variant="plain" value={getCompanyCount(counts)} label="Companies" />
+        <StatTile
+          variant="plain"
+          value={typeof hiringCalls === "number" ? hiringCalls : "—"}
+          label="Hiring Calls"
+        />
+      </div>
     </div>
   );
 }

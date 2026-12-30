@@ -1,5 +1,6 @@
 export { BackToTop } from "./backto-top";
 export { Footer } from "./footer";
+export { BreadcrumbJsonLd, JsonLd } from "./json-ld";
 export { Logo } from "./logo";
 export { MotionProvider } from "./motion-provider";
 export {

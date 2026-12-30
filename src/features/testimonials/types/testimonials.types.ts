@@ -4,6 +4,7 @@ export interface VideoTestimonial {
   role: string;
   company: string;
   videoUrl: string;
+  thumbnail: string;
 }
 
 export interface TextTestimonial {
@@ -14,7 +15,8 @@ export interface TextTestimonial {
   muid?: string;
   profileImage: string;
   quote: string;
-  type: "academia" | "industry" | "government" | "civic-society";
+  note?: string;
+  type: "learner" | "academia" | "industry" | "government" | "civic-society";
   rating: number;
   date: string;
   socialProof?: string;

@@ -2,6 +2,16 @@ import type { Counts } from "../types/stats.types";
 
 type MaybeCounts = Counts | null | undefined;
 
+const statsMonthFormat = new Intl.DateTimeFormat("en-GB", {
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
+
+export function formatStatsMonth(date: string): string {
+  return statsMonthFormat.format(new Date(date));
+}
+
 function getOrgCount(counts: MaybeCounts, type: string): number {
   return counts?.org_type_counts?.find((org) => org.org_type === type)?.org_count ?? 0;
 }

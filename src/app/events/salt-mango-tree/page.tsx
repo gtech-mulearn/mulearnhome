@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from "@/components/layouts";
 import { SaltMangoTreeView } from "@/features/events/components/salt-mango-tree";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -9,5 +10,15 @@ export const metadata = constructMetadata({
 });
 
 export default async function SaltMangoTreePage() {
-  return <SaltMangoTreeView />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Events", path: "/events" },
+          { name: "Salt Mango Tree", path: "/events/salt-mango-tree" },
+        ]}
+      />
+      <SaltMangoTreeView />
+    </>
+  );
 }

@@ -3,7 +3,7 @@ import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
   title: "Refund Policy",
-  description: "µLearn Foundation refund policy and donation guidelines.",
+  description: "MuLearn Foundation refund policy and donation guidelines.",
   keywords: ["refund policy", "donation guidelines", "mulearn foundation refund"],
   canonical: "https://mulearn.org/refund-policy",
 });

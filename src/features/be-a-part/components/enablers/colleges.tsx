@@ -65,11 +65,11 @@ export function FiftyPlusColleges() {
           collegeCount > 0 ? (
             <>
               <span className="text-brand-blue">{collegeCount.toLocaleString("en-US")}</span>{" "}
-              colleges are µLearnified
+              colleges listed on µLearn
             </>
           ) : (
             <>
-              Colleges that are <span className="text-brand-blue">µLearn</span>ified
+              Colleges listed on <span className="text-brand-blue">µLearn</span>
             </>
           )
         }
@@ -94,7 +94,7 @@ export function FiftyPlusColleges() {
               pauseOnHover
               fadeOut
               fadeOutColor="var(--background)"
-              ariaLabel={`µLearnified colleges, row ${index + 1}`}
+              ariaLabel={`Colleges listed on µLearn, row ${index + 1}`}
             />
           ))}
         </div>

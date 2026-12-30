@@ -4,6 +4,8 @@
  * e.g. `endpoints.donation.order`.
  */
 export const endpoints = {
+  landingStats: "wss://mulearn.org/ws/v1/public/landing-stats/",
+
   // ============================================
   // Donation Endpoints
   // ============================================

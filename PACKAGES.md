@@ -122,6 +122,15 @@ This document explains **why each major library is used** in the µLearn Next.js
 
 ---
 
+## Data
+
+### **ws**
+
+* Server-side WebSocket client, needed because Node 20 has none built in
+* Used only by `landing-stats.api.ts` to read the impact numbers once an hour
+
+---
+
 ## UI Utilities
 
 ### **cmdk**

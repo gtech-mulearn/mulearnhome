@@ -34,7 +34,7 @@ export function CommunityPartnersView() {
         <SectionHeading
           title={
             <>
-              <span className="text-brand-blue">Community</span> Partners
+              Featured <span className="text-brand-blue">Community</span> Partners
             </>
           }
           description="µLearn has partnered with multiple communities to give peers the best resources and events to learn and upskill."

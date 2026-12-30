@@ -1,6 +1,6 @@
 "use client";
 
-import { Section, SectionHeading, StatPanel, StatTile } from "@/components/sections";
+import { Section, SectionHeading, StatPanel, StatsNote, StatTile } from "@/components/sections";
 import {
   getKarmaCount,
   getLearningCircleCount,
@@ -27,6 +27,16 @@ export function Mission() {
             <span className="text-brand-blue">Growth</span>
           </>
         }
+      />
+      <StatsNote
+        metrics={["members", "learningCircles", "karma", "proofsOfWork"]}
+        dated={[
+          { label: "Events", updatedOn: manualStats.events.updatedOn },
+          { label: "Internships", updatedOn: manualStats.internships.updatedOn },
+          { label: "Jobs", updatedOn: manualStats.jobs.updatedOn },
+          { label: "Products", updatedOn: manualStats.products.updatedOn },
+        ]}
+        className="mt-4"
       />
       <StatPanel className="mt-12">
         {counts ? (

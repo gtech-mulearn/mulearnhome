@@ -71,7 +71,7 @@ function createEmbed(data: EmailData) {
     fields: fields,
     timestamp: new Date().toISOString(),
     footer: {
-      text: "μLearn Contact Form",
+      text: "µLearn Contact Form",
     },
   };
 }

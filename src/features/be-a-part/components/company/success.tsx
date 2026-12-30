@@ -12,7 +12,7 @@ export const Success = () => {
       <SectionHeading
         title={
           <>
-            Success stories from <span className="text-brand-blue">µLearn partners</span>
+            What <span className="text-brand-blue">partners and supporters</span> say
           </>
         }
       />

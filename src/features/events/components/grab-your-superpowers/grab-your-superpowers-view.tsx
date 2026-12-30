@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
+import { useOpenPreviousWhenEmpty } from "@/hooks/use-open-previous-when-empty";
 import { cn } from "@/lib/utils";
 import { PaginationControls } from "@/shared";
 import { useGrabYourSuperpowers } from "../../hooks/events.hooks";
@@ -85,6 +86,12 @@ export function GrabYourSuperpowersView() {
 
   const events = sessions.map((s, i) => toEvent(s, i));
   const hasActiveFilters = Boolean(debouncedSearch);
+
+  useOpenPreviousWhenEmpty({
+    isReady: !isLoading && !error,
+    isEmpty: sessions.length === 0 && !hasActiveFilters,
+    openPrevious: () => handleViewChange("previous"),
+  });
 
   const emptyStateAction = error ? (
     <RetryButton onRetry={retry} />

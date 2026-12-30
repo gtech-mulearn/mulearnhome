@@ -1,6 +1,6 @@
 "use client";
 
-import { Section, SectionHeading, StatPanel, StatTile } from "@/components/sections";
+import { Section, SectionHeading, StatPanel, StatsNote, StatTile } from "@/components/sections";
 import {
   getCollegeCount,
   getEnablerCount,
@@ -24,8 +24,9 @@ export function MissionAndGrowth() {
         }
         description="The institutions and people behind µLearn's campus network."
       />
+      <StatsNote metrics={["colleges", "enablers", "mentors"]} className="mt-4" />
 
-      <StatPanel className="mt-12">
+      <StatPanel className="mt-12 empty:hidden">
         {!hasError &&
           (counts ? (
             <div className="grid gap-4 sm:grid-cols-3">

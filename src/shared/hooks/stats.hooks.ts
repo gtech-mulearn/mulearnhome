@@ -1,19 +1,18 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
+import { endpoints } from "../api/endpoints";
 import type { Counts } from "../types/stats.types";
-
-/** Public endpoint, no auth. */
-const LANDING_STATS_URL = "wss://mulearn.org/ws/v1/public/landing-stats/";
 
 interface LandingStats {
   counts: Counts | null;
+  asOf: string | null;
   /** True only when there is nothing to show; a failure after data arrived keeps the last counts. */
   hasError: boolean;
 }
 
 const FIRST_MESSAGE_TIMEOUT_MS = 8000;
-const INITIAL_STATE: LandingStats = { counts: null, hasError: false };
+const INITIAL_STATE: LandingStats = { counts: null, asOf: null, hasError: false };
 
 // One connection shared by every component on the page: opened by the first subscriber, closed by the last.
 let state = INITIAL_STATE;
@@ -26,7 +25,7 @@ function setState(next: LandingStats) {
 }
 
 function fail() {
-  if (!state.counts && !state.hasError) setState({ counts: null, hasError: true });
+  if (!state.counts && !state.hasError) setState({ ...INITIAL_STATE, hasError: true });
 }
 
 function connect() {
@@ -34,7 +33,7 @@ function connect() {
 
   let socket: WebSocket;
   try {
-    socket = new WebSocket(LANDING_STATS_URL);
+    socket = new WebSocket(endpoints.landingStats);
   } catch (error) {
     console.error("Failed to initialize WebSocket:", error);
     fail();
@@ -49,7 +48,11 @@ function connect() {
     "message",
     (event: MessageEvent) => {
       try {
-        setState({ counts: JSON.parse(event.data) as Counts, hasError: false });
+        setState({
+          counts: JSON.parse(event.data) as Counts,
+          asOf: new Date().toISOString(),
+          hasError: false,
+        });
         clearTimeout(timeout);
       } catch (error) {
         console.error("Failed to parse WebSocket message:", error);
@@ -81,9 +84,13 @@ function subscribe(listener: () => void) {
   };
 }
 
-const getSnapshot = () => state;
-const getServerSnapshot = () => INITIAL_STATE;
+export const LandingStatsContext = createContext<LandingStats>(INITIAL_STATE);
 
 export function useLandingStats() {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const initial = useContext(LandingStatsContext);
+  return useSyncExternalStore(
+    subscribe,
+    () => (state.counts || !initial.counts ? state : initial),
+    () => initial,
+  );
 }

@@ -10,7 +10,7 @@ import { StateDisplay } from "@/components/ui/state-display";
 import type { TextTestimonial } from "../types";
 import { TextTestimonialCard } from "./text-testimonial-card";
 
-export type TextFilterType = "all" | "academia" | "industry" | "government" | "civic-society";
+export type TextFilterType = "all" | TextTestimonial["type"];
 
 interface TextTestimonialsGridProps {
   testimonials: TextTestimonial[];
@@ -37,6 +37,7 @@ export function TextTestimonialsGrid({
 
   const filterOptions: FilterOption<TextFilterType>[] = [
     { value: "all", label: "All" },
+    { value: "learner", label: "Learner" },
     { value: "academia", label: "Academia" },
     { value: "industry", label: "Industry" },
     { value: "government", label: "Government" },

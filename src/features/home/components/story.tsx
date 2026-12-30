@@ -28,7 +28,7 @@ export function Story() {
     <SplitSection
       title={
         <>
-          Understand μLearn with a <span className="text-brand-blue">Story</span>
+          Understand µLearn with a <span className="text-brand-blue">Story</span>
         </>
       }
       description="Meet Aami, an eager learner hungry for growth! Join her voyage through the captivating µVerse, where she seizes opportunities, builds learning circles, and immerses herself in events, emerging industry-ready with newfound skills and confidence."

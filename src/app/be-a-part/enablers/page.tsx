@@ -2,7 +2,7 @@ import { EnablersView } from "@/features/be-a-part";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Empower Your Campus",
+  title: "Become a Campus Enabler",
   description:
     "Become a µLearn Enabler — guide chapters, mentor learners, and empower your campus community.",
   keywords: [

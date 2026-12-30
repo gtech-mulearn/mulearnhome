@@ -16,7 +16,7 @@ import type {
 
 const createBaseRazorpayOptions = (data: DonationFormPayload, razorpayKey: string) => ({
   key: razorpayKey,
-  name: "µLearn Foundation",
+  name: "MuLearn Foundation",
   image: "/assets/logo.webp",
   prefill: {
     name: data.name,

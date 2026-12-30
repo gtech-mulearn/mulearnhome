@@ -2,14 +2,36 @@ import type { Viewport } from "next";
 import { Black_Ops_One, Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import type React from "react";
 import { Suspense } from "react";
-import { BackToTop, Footer, MotionProvider, Navbar } from "@/components/layouts";
+import { BackToTop, Footer, JsonLd, MotionProvider, Navbar } from "@/components/layouts";
 import "./globals.css";
 import { Toaster } from "sonner";
+import { organization } from "@/config/organization";
+import { siteConfig } from "@/config/site";
 import { constructMetadata } from "@/lib/metadata";
-import { AnalyticsProvider, CookieConsent, DebugPanel } from "@/shared";
+import { AnalyticsProvider, CookieConsent, DebugPanel, socials } from "@/shared";
+import { LandingStats } from "@/shared/components/landing-stats";
 import Loader from "./loading";
 
 export const metadata = constructMetadata();
+
+const organizationJsonLd = {
+  "@type": "Organization",
+  "@id": `${siteConfig.url}#organization`,
+  name: siteConfig.name,
+  alternateName: "MuLearn",
+  legalName: organization.legalName,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  logo: new URL(siteConfig.ogImage, siteConfig.url).href,
+  email: organization.email,
+  address: organization.address,
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "CIN",
+    value: organization.cin,
+  },
+  sameAs: socials.map(({ url }) => url),
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -53,6 +75,7 @@ export default function RootLayout({
       <body
         className={`${plusJakarta.variable} ${bricolage.variable} ${blackopsone.variable} font-sans antialiased`}
       >
+        <JsonLd data={organizationJsonLd} />
         <AnalyticsProvider>
           <MotionProvider>
             <a
@@ -63,7 +86,9 @@ export default function RootLayout({
             </a>
             <Navbar />
             <main id="main" tabIndex={-1} className="outline-none">
-              <Suspense fallback={<Loader />}>{children}</Suspense>
+              <Suspense fallback={<Loader />}>
+                <LandingStats>{children}</LandingStats>
+              </Suspense>
             </main>
             <Footer />
             <Toaster richColors theme="light" position="bottom-right" />

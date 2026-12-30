@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { BreadcrumbJsonLd, JsonLd } from "@/components/layouts";
+import { siteConfig } from "@/config/site";
 import { EventMediaClient, galleryEvents, getGalleryEventBySlug } from "@/features/gallery";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -8,6 +10,32 @@ const GALLERY_EVENT_KEYWORDS = [
   "campus event",
   "mulearn community event",
 ];
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+function parseEventDates(date = "") {
+  const [, month, firstDay, lastDay, year] =
+    date.match(/^([A-Z][a-z]+) (\d{1,2})(?:-(\d{1,2}))?, (\d{4})$/) ?? [];
+  const monthNumber = MONTHS.indexOf(month) + 1;
+  if (monthNumber === 0) return {};
+
+  const toIsoDate = (day: string) =>
+    `${year}-${String(monthNumber).padStart(2, "0")}-${day.padStart(2, "0")}`;
+  return { startDate: toIsoDate(firstDay), endDate: toIsoDate(lastDay ?? firstDay) };
+}
 
 export const dynamicParams = false;
 
@@ -38,5 +66,26 @@ export default async function EventGalleryPage({
 
   if (!event) notFound();
 
-  return <EventMediaClient event={event} />;
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@type": "Event",
+          name: event.name,
+          description: event.description,
+          image: new URL(event.coverImage, siteConfig.url).href,
+          url: `https://mulearn.org/gallery/${event.slug}`,
+          location: { "@type": "Place", name: event.location, address: event.location },
+          ...parseEventDates(event.date),
+        }}
+      />
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Gallery", path: "/gallery" },
+          { name: event.name, path: `/gallery/${event.slug}` },
+        ]}
+      />
+      <EventMediaClient event={event} />
+    </>
+  );
 }

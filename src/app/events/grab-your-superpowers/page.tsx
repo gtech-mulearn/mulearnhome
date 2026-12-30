@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from "@/components/layouts";
 import { GrabYourSuperpowersView } from "@/features/events/components/grab-your-superpowers";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -9,5 +10,15 @@ export const metadata = constructMetadata({
 });
 
 export default async function GrabYourSuperpowersPage() {
-  return <GrabYourSuperpowersView />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Events", path: "/events" },
+          { name: "Grab Your Superpowers", path: "/events/grab-your-superpowers" },
+        ]}
+      />
+      <GrabYourSuperpowersView />
+    </>
+  );
 }

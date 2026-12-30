@@ -5,6 +5,7 @@ export {
   toDisplayItem,
 } from "./interest-groups.utils";
 export {
+  formatStatsMonth,
   getCollegeCount,
   getCommunityCount,
   getCompanyCount,

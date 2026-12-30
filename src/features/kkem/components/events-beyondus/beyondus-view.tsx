@@ -11,7 +11,6 @@ import {
   StatTile,
 } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { cdnUrl } from "@/shared";
 import { kkem } from "../../data/kkem.data";
 
 export function BeyondusView() {
@@ -35,7 +34,7 @@ export function BeyondusView() {
           </>
         }
         image={{
-          src: cdnUrl("src/modules/Public/KKEM/assets/past_events/beyondus/beyondus.png"),
+          src: "/assets/kkem/beyondus.webp",
           alt: "Beyond Us Hackathon poster",
           width: 1080,
           height: 1080,

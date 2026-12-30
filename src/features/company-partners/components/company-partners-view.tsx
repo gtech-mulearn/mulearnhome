@@ -33,7 +33,7 @@ export function CompanyPartnersView() {
         <SectionHeading
           title={
             <>
-              Our Company <span className="text-brand-blue">Partners</span>
+              Featured Company <span className="text-brand-blue">Partners</span>
             </>
           }
           description="Some of the companies that have partnered with µLearn to support our learners."

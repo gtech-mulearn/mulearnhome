@@ -30,7 +30,9 @@ export {
   contactInfo,
   footer,
   interestGroups,
+  type MetricKey,
   manualStats,
+  metricDefinitions,
   navItems,
   socials,
 } from "./data";
@@ -70,6 +72,7 @@ export type {
 export { ApiResponseSchema, PaginationSchema } from "./types";
 export {
   aboutExcerpt,
+  formatStatsMonth,
   getCollegeCount,
   getCommunityCount,
   getCompanyCount,

@@ -3,7 +3,7 @@
 import { useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { MotionDiv } from "@/components/layouts";
-import { Section, SectionHeading } from "@/components/sections";
+import { Section, SectionHeading, StatsNote } from "@/components/sections";
 import {
   AnimatedCounter,
   getEnablerCount,
@@ -56,10 +56,32 @@ export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
         <SectionHeading
           title={
             <>
-              The Impact of <span className="text-brand-blue">μLearn</span>
+              The Impact of <span className="text-brand-blue">µLearn</span>
             </>
           }
           description="So far, our community has made an impact on a significant number of students, mentors, and facilitators, enabling them to gain more knowledge about the ecosystem of learning and upskill themselves."
+        />
+        <StatsNote
+          metrics={[
+            "members",
+            "learningCircles",
+            "colleges",
+            "communities",
+            "companies",
+            "interestGroups",
+            "karma",
+            "proofsOfWork",
+            "enablers",
+            "mentors",
+          ]}
+          dated={[
+            { label: "Events", updatedOn: manualStats.events.updatedOn },
+            { label: "Internships", updatedOn: manualStats.internships.updatedOn },
+            { label: "Jobs", updatedOn: manualStats.jobs.updatedOn },
+            { label: "Products", updatedOn: manualStats.products.updatedOn },
+            { label: "Worth of Gig Works", updatedOn: manualStats.gigWorkValue.updatedOn },
+          ]}
+          className="mt-4"
         />
 
         <MotionDiv
@@ -69,7 +91,7 @@ export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
           viewport={{ once: true }}
           className="mt-12"
         >
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 max-md:[&>*:last-child:nth-child(odd)]:col-span-2">
             <StatCard start={inView} value={getMemberCount(counts)} label="Members" />
             <StatCard
               start={inView}
@@ -113,7 +135,7 @@ function StatCard({
   start: boolean;
 }) {
   return (
-    <div className="flex flex-col justify-center items-center p-4">
+    <div className="flex flex-col items-center p-4">
       <p className="font-semibold text-brand-blue text-2xl sm:text-3xl lg:text-[2rem]">
         {isString ? (
           value
@@ -121,7 +143,9 @@ function StatCard({
           <AnimatedCounter end={value as number} duration={1.5} separator="," start={start} />
         )}
       </p>
-      <p className="text-center text-sm sm:text-base font-medium mt-1 text-foreground">{label}</p>
+      <p className="text-center text-sm sm:text-base font-medium mt-1 text-foreground">
+        {label}
+      </p>{" "}
     </div>
   );
 }
