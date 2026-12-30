@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, useInView, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 interface AnimatedCounterProps {
   end: number;
@@ -24,11 +24,16 @@ export const AnimatedCounter = ({
   const current = useRef(0);
   const [value, setValue] = useState<number | null>(null);
 
+  useLayoutEffect(() => {
+    setValue(current.current);
+  }, []);
+
   useEffect(() => {
-    if (!play || reduceMotion) {
+    if (reduceMotion) {
       setValue(null);
       return;
     }
+    if (!play) return;
 
     const controls = animate(current.current, end, {
       duration,
@@ -42,5 +47,12 @@ export const AnimatedCounter = ({
     return () => controls.stop();
   }, [play, end, duration, reduceMotion]);
 
-  return <span ref={ref}>{(value ?? end).toLocaleString("en-US").replaceAll(",", separator)}</span>;
+  return (
+    <span
+      ref={ref}
+      className={value === null ? "motion-safe:[@media(scripting:enabled)]:opacity-0" : undefined}
+    >
+      {(value ?? end).toLocaleString("en-US").replaceAll(",", separator)}
+    </span>
+  );
 };
