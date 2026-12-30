@@ -19,9 +19,13 @@ export type WeeklyTwitchPagination = Pagination;
 export interface WeeklyTwitchParams {
   status?: "upcoming" | "ongoing" | "completed" | Array<"upcoming" | "ongoing" | "completed">;
   search?: string;
+  zone?: WeeklyTwitchZone;
+  sortBy?: "date" | "-date";
   pageIndex?: number;
   perPage?: number;
 }
+
+export type WeeklyTwitchZone = "NORTH" | "CENTRAL" | "SOUTH";
 
 export interface OfficeHoursSession {
   id: string;
@@ -41,7 +45,7 @@ export interface WeeklyTwitchEpisode {
   id: string;
   topic: string;
   campus: string;
-  zone?: "north" | "central" | "south" | null;
+  zone?: WeeklyTwitchZone | null;
   date: string;
   time?: string | null;
   description?: string | null;

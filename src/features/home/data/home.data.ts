@@ -5,49 +5,49 @@ import type { Role, RolesContent } from "../types/home.types";
 export const features = [
   {
     title: "Community",
-    description: "Join 60,000+ learners & innovators.",
-    image: cdnUrl("public/assets/landing/College Project Concept Illustration.png"),
-    bgColor: "#9bc8ff",
+    description: "Join our learners & innovators.",
+    image: "/assets/home/college-project.webp",
+    bgColor: "var(--chart-2)",
     cta: "Join Community",
     url: `${clientEnv.NEXT_PUBLIC_APP_URL}`,
   },
   {
     title: "Mentors",
     description: "Learn from those ahead of you, mentor those behind you.",
-    image: cdnUrl("public/assets/landing/searching.png"),
-    bgColor: "#ffb0a1",
+    image: "/assets/home/searching.webp",
+    bgColor: "var(--chart-5)",
     cta: "Find a Mentor",
     url: `${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/search/mentors`,
   },
   {
     title: "Interest Groups",
     description: "Connect with like-minded people who share your interests",
-    image: cdnUrl("public/assets/landing/Content Team Concept Illustration.png"),
-    bgColor: "#5ce5c9",
+    image: "/assets/home/content-team.webp",
+    bgColor: "var(--chart-3)",
     cta: "Explore IGs",
     url: "/interest-groups",
   },
   {
     title: "Roadmaps",
     description: "Structured learning paths for skill mastery.",
-    image: cdnUrl("public/assets/landing/Roadmap.png"),
-    bgColor: "#ffe399",
+    image: "/assets/home/roadmap.webp",
+    bgColor: "var(--chart-4)",
     cta: "View Roadmaps",
     url: `${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/mujourney`,
   },
   {
     title: "Challenges",
     description: "Engage in real-world problem-solving.",
-    image: cdnUrl("public/assets/landing/collab.png"),
-    bgColor: "#b594ff",
+    image: "/assets/home/collaborate.webp",
+    bgColor: "var(--chart-1)",
     cta: "Start Challenges",
-    url: `${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/mujourney`,
+    url: `${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/problem-statements`,
   },
   {
     title: "Opportunities",
     description: "Discover Gigs, Jobs, and best opportunities around you",
-    image: "https://www.propeers.in/images/cuate.svg",
-    bgColor: "#55bfe9",
+    image: "/assets/home/job-offers.svg",
+    bgColor: "var(--brand-blue)",
     cta: "See Opportunities",
     url: "/careers",
   },
@@ -76,7 +76,7 @@ export const specialevents = [
     id: 3,
     title: "Perµte",
     description:
-      "Perµte is the annual flagship celebration of the µLearn Foundation—an electrifying gathering that honors excellence, sparks bold ideas through thought-provoking panels, unveils visionary roadmaps, and ignites connections across a vibrant tapestry of talent and innovation.",
+      "Perµte is the annual flagship celebration of µLearn—an electrifying gathering that honors excellence, sparks bold ideas through thought-provoking panels, unveils visionary roadmaps, and ignites connections across a vibrant tapestry of talent and innovation.",
     recurrence: "Monthly",
     link: "https://permute.mulearn.org/",
     image: "/assets/home/permute.webp",
@@ -88,22 +88,22 @@ export const opportunities = [
   {
     id: 1,
     name: "Job",
-    icon: "https://www.propeers.in/images/rafiki.svg",
+    icon: "/assets/home/opportunity-job.svg",
   },
   {
     id: 2,
     name: "Freelance",
-    icon: "https://www.propeers.in/images/Mentors-cuate.svg",
+    icon: "/assets/home/opportunity-freelance.svg",
   },
   {
     id: 3,
     name: "Research",
-    icon: "https://www.propeers.in/images/cuate.svg",
+    icon: "/assets/home/opportunity-research.svg",
   },
   {
     id: 4,
     name: "Entrepreneurship",
-    icon: cdnUrl("public/assets/landing/College Project Concept Illustration.png"),
+    icon: "/assets/home/college-project.webp",
   },
   {
     id: 5,
@@ -207,37 +207,6 @@ export const rolesContent: RolesContent = {
       description:
         "Access mentorship from industry leaders while also giving back by guiding others. Gain valuable insights, career advice, and professional support to accelerate personal and professional growth.",
       image: cdnUrl("public/assets/roles_images/mentorship.svg"),
-    },
-  ],
-  enabler: [
-    {
-      id: 1,
-      name: "Resource Provision",
-      description:
-        "Facilitate access to cutting-edge tools and technologies, empowering learners with the resources they need to succeed.",
-      image: "https://img.freepik.com/free-vector/digital-transformation_23-2148804417.jpg",
-    },
-    {
-      id: 2,
-      name: "Skill Bridging",
-      description:
-        "Bridge the gap between academic learning and industry demands by providing practical, hands-on training modules.",
-      image: "https://img.freepik.com/free-vector/technology-innovation_23-2148812878.jpg",
-    },
-    {
-      id: 3,
-      name: "Innovative Platforms",
-      description:
-        "Deploy innovative platforms that support creative learning, foster collaboration, and drive digital transformation.",
-      image: "https://img.freepik.com/free-vector/businessman-using-digital-tablet_74855-6340.jpg",
-    },
-    {
-      id: 4,
-      name: "Community Support",
-      description:
-        "Invest in a thriving ecosystem by supporting initiatives that benefit all members of the learning community.",
-      image:
-        "https://img.freepik.com/free-vector/customer-support-concept-illustration_114360-5090.jpg",
     },
   ],
 };

@@ -2,7 +2,7 @@
 
 import { Calendar, Clock, MapPin } from "lucide-react";
 import { useState } from "react";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -32,7 +32,7 @@ export const SpecialEventCard: React.FC<{ specialevent: SpecialEvent }> = ({ spe
           className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
           sizes="(max-width: 640px) 90vw, 400px"
         />
-        <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-mulearn-blackish/60 to-transparent">
+        <div className="absolute bottom-0 left-0 right-0 p-8 bg-gradient-to-t from-foreground/60 to-transparent">
           <Button
             variant={"default"}
             className="py-3 px-8 flex items-center justify-center w-full font-semibold"
@@ -53,7 +53,7 @@ export const SpecialEventCard: React.FC<{ specialevent: SpecialEvent }> = ({ spe
 
           <DialogHeader className="px-6 pt-6">
             <DialogTitle className="text-2xl font-bold">{specialevent.title}</DialogTitle>
-            <DialogDescription className="text-mulearn-gray-600 text-base pt-2">
+            <DialogDescription className="text-muted-foreground text-base pt-2">
               {specialevent.description}
             </DialogDescription>
           </DialogHeader>
@@ -62,7 +62,7 @@ export const SpecialEventCard: React.FC<{ specialevent: SpecialEvent }> = ({ spe
             <div className="flex flex-col gap-4">
               {specialevent.date && (
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-mulearn-greyish/50 text-mulearn-blackish">
+                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-muted text-foreground">
                     <Calendar className="w-5 h-5" />
                   </div>
                   <p className="font-medium text-base">{specialevent.date}</p>
@@ -70,7 +70,7 @@ export const SpecialEventCard: React.FC<{ specialevent: SpecialEvent }> = ({ spe
               )}
               {specialevent.time && (
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-mulearn/10 text-mulearn">
+                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
                     <Clock className="w-5 h-5" />
                   </div>
                   <p>{specialevent.time}</p>
@@ -78,7 +78,7 @@ export const SpecialEventCard: React.FC<{ specialevent: SpecialEvent }> = ({ spe
               )}
               {specialevent.location && (
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-mulearn/10 text-mulearn">
+                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-brand-blue/10 text-brand-blue">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <p>{specialevent.location}</p>
@@ -88,12 +88,10 @@ export const SpecialEventCard: React.FC<{ specialevent: SpecialEvent }> = ({ spe
           </CardContent>
 
           <DialogFooter className="px-6 pb-6">
-            <Button
-              variant={"default"}
-              className="font-semibold py-3 px-6 w-full"
-              onClick={() => window.open(specialevent.link, "_blank")}
-            >
-              Explore More
+            <Button asChild variant={"default"} className="font-semibold py-3 px-6 w-full">
+              <MuLink href={specialevent.link} newTab>
+                Explore More
+              </MuLink>
             </Button>
           </DialogFooter>
         </DialogContent>

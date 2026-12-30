@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { MuLink } from "@/components/layouts";
 import { PageHero } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
@@ -8,7 +8,7 @@ export const LearnersHero = () => {
     <PageHero
       title={
         <>
-          Unlock your potential with <span className="text-mulearn">µLearn</span>
+          Unlock your potential with <span className="text-brand-blue">µLearn</span>
         </>
       }
       description={
@@ -17,7 +17,7 @@ export const LearnersHero = () => {
             Try new skills, learn at your own pace and build confidence through real, hands-on work.
             µLearn connects your curiosity with the right resources, action and proof-of-work.
           </p>
-          <p className="mt-3 text-lg font-semibold text-mulearn">
+          <p className="mt-3 text-lg font-semibold text-brand-blue">
             Stay curious. Stay active. Grow every day.
           </p>
         </>
@@ -25,12 +25,10 @@ export const LearnersHero = () => {
       actions={
         <>
           <Button asChild className="font-semibold">
-            <Link href={clientEnv.NEXT_PUBLIC_APP_URL} target="_blank" rel="noopener noreferrer">
-              Join µLearn
-            </Link>
+            <MuLink href={clientEnv.NEXT_PUBLIC_APP_URL}>Join µLearn</MuLink>
           </Button>
           <Button asChild variant="outline" className="rounded-full">
-            <Link href="#top-learners">Meet top learners</Link>
+            <MuLink href="#top-learners">Meet top learners</MuLink>
           </Button>
         </>
       }

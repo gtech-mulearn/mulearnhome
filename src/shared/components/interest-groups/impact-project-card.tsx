@@ -2,7 +2,7 @@
 
 import { ChevronDown, ExternalLink, Github, Globe } from "lucide-react";
 import { useState } from "react";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
 import { cn } from "@/lib/utils";
@@ -36,7 +36,7 @@ export function ImpactProjectCard({
   const [expanded, setExpanded] = useState(defaultExpanded);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-mulearn/10 bg-card">
+    <div className="overflow-hidden rounded-2xl border border-brand-blue/10 bg-card">
       <button
         type="button"
         onClick={() => setExpanded((prev) => !prev)}
@@ -45,20 +45,18 @@ export function ImpactProjectCard({
         className="flex w-full cursor-pointer items-center gap-3 p-4 text-left"
       >
         {project.image ? (
-          <div className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-mulearn/10">
-            <MuImage src={project.image} alt="" fill className="object-cover" />
+          <div className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-brand-blue/10">
+            <MuImage src={project.image} alt="" fill sizes="36px" className="object-cover" />
           </div>
         ) : (
-          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-mulearn/10 text-sm font-bold text-mulearn">
+          <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-blue/10 text-sm font-bold text-brand-blue">
             {project.title.charAt(0).toUpperCase()}
           </div>
         )}
-        <span className="min-w-0 flex-1 truncate font-bold text-mulearn-blackish">
-          {project.title}
-        </span>
+        <span className="min-w-0 flex-1 truncate font-bold text-foreground">{project.title}</span>
         <ChevronDown
           className={cn(
-            "size-4 shrink-0 text-mulearn-gray-600 transition-transform",
+            "size-4 shrink-0 text-muted-foreground transition-transform",
             expanded && "rotate-180",
           )}
           aria-hidden="true"
@@ -68,27 +66,25 @@ export function ImpactProjectCard({
       {expanded && (
         <div id={`impact-project-${project.id}`} className="space-y-3 px-4 pb-4">
           {project.description && (
-            <p className="text-sm text-mulearn-gray-600">{project.description}</p>
+            <p className="text-sm text-muted-foreground">{project.description}</p>
           )}
 
           {project.team.length > 0 && (
-            <p className="text-sm text-mulearn-gray-600">
+            <p className="text-sm text-muted-foreground">
               Built by{" "}
               {[...project.team]
                 .sort((a, b) => Number(b.is_lead) - Number(a.is_lead))
                 .map((member, index, sorted) => (
                   <span key={member.muid}>
-                    <a
+                    <MuLink
                       href={`${clientEnv.NEXT_PUBLIC_APP_URL}profile/${member.muid}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className={cn(
-                        "font-semibold text-mulearn-blackish hover:text-mulearn hover:underline",
-                        member.is_lead && "text-mulearn",
+                        "font-semibold text-foreground hover:text-brand-blue hover:underline",
+                        member.is_lead && "text-brand-blue",
                       )}
                     >
                       {member.name}
-                    </a>
+                    </MuLink>
                     {member.is_lead && " (Lead)"}
                     {index < sorted.length - 2 && ", "}
                     {index === sorted.length - 2 && " and "}
@@ -109,10 +105,10 @@ export function ImpactProjectCard({
                     size="sm"
                     className="rounded-full"
                   >
-                    <a href={link.url} target="_blank" rel="noopener noreferrer">
+                    <MuLink href={link.url} newTab>
                       <Icon className="size-3.5 shrink-0" aria-hidden="true" />
                       {text}
-                    </a>
+                    </MuLink>
                   </Button>
                 );
               })}

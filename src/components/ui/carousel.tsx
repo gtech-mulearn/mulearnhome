@@ -2,6 +2,7 @@
 
 import type { EmblaOptionsType } from "embla-carousel";
 import useEmblaCarousel from "embla-carousel-react";
+import { useReducedMotion } from "framer-motion";
 import {
   createContext,
   forwardRef,
@@ -49,6 +50,7 @@ export const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carou
   const [emblaRef, emblaApi] = useEmblaCarousel(options);
   const [selectedIndex, setSelectedIndex] = useState(0);
   const isHovering = useRef(false);
+  const reduceMotion = useReducedMotion();
 
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
@@ -69,7 +71,7 @@ export const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carou
   }, [emblaApi, onSelect]);
 
   useEffect(() => {
-    if (!emblaApi || !autoplay) return;
+    if (!emblaApi || !autoplay || reduceMotion) return;
     const id = setInterval(() => {
       if (isHovering.current) return;
       if (autoplay.reverseDirection) {
@@ -79,7 +81,7 @@ export const Carousel = forwardRef<CarouselHandle, CarouselProps>(function Carou
       }
     }, autoplay.delay);
     return () => clearInterval(id);
-  }, [emblaApi, autoplay]);
+  }, [emblaApi, autoplay, reduceMotion]);
 
   useImperativeHandle(ref, () => ({
     scrollPrev: () => emblaApi?.scrollPrev(),

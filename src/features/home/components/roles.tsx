@@ -2,7 +2,8 @@
 
 import type { Variants } from "framer-motion";
 import { useState } from "react";
-import { MotionDiv, MotionSection, MuImage } from "@/components/layouts";
+import { MotionDiv, MuImage } from "@/components/layouts";
+import { Section, SectionHeading } from "@/components/sections";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -25,30 +26,24 @@ const fadeInUp: Variants = {
 };
 
 export function Roles() {
-  const [activeRole, setActiveRole] = useState<string>("partner");
+  const [activeRole, setActiveRole] = useState<string>("learner");
 
   return (
-    <MotionSection
-      className="py-[30px] px-5 max-w-[1200px] mx-auto"
-      variants={fadeInUp}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-    >
-      <MotionDiv className="text-center mb-10" variants={fadeInUp}>
-        <h2>
-          <span className="text-mulearn">Roles</span> in μLearn Network
-        </h2>
-        <p className="font-medium text-[1.2rem] text-mulearn-gray-600 mt-2.5">
-          A brief overview of the diverse roles that power our network.
-        </p>
-      </MotionDiv>
+    <Section>
+      <SectionHeading
+        title={
+          <>
+            <span className="text-brand-blue">Roles</span> in µLearn Network
+          </>
+        }
+        description="A brief overview of the diverse roles that power our network."
+      />
 
-      <Tabs value={activeRole} onValueChange={setActiveRole} className="w-full">
+      <Tabs value={activeRole} onValueChange={setActiveRole} className="mt-12 w-full">
         <div className="flex flex-col w-full mb-6 items-center justify-center sm:hidden">
           <Select value={activeRole} onValueChange={(v) => setActiveRole(v)}>
             <SelectTrigger
-              className="w-[200px] border-mulearn shadow-[0_4px_16px_rgba(60,130,246,0.18)] text-mulearn"
+              className="w-[200px] border-brand-blue shadow-[0_4px_16px_rgba(60,130,246,0.18)] text-brand-blue"
               aria-label="Select a role"
             >
               <SelectValue placeholder="Select Role" />
@@ -63,13 +58,9 @@ export function Roles() {
           </Select>
         </div>
 
-        <TabsList className="hidden sm:flex justify-center mb-10 h-auto bg-transparent">
+        <TabsList className="mx-auto mb-10 hidden sm:flex">
           {rolesTitle.map((role: Role) => (
-            <TabsTrigger
-              key={role.id}
-              value={role.id}
-              className="text-base px-4 py-2.5 data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-mulearn data-[state=active]:font-bold data-[state=active]:text-mulearn rounded-none"
-            >
+            <TabsTrigger key={role.id} value={role.id}>
               {role.label}
             </TabsTrigger>
           ))}
@@ -78,31 +69,29 @@ export function Roles() {
         {rolesTitle.map((role: Role) => (
           <TabsContent key={role.id} value={role.id} className="mt-0">
             <MotionDiv
-              className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-5 px-5"
+              className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(250px,1fr))] sm:gap-5 sm:px-5"
               variants={fadeInUp}
               initial="hidden"
               animate="visible"
             >
               {rolesContent[role.id].map((item: RoleItem) => (
                 <MotionDiv key={item.id} variants={fadeInUp}>
-                  <Card variant="hoverable" className="h-full border-mulearn/10">
+                  <Card variant="hoverable" className="h-full border-brand-blue/10">
                     <CardHeader className="p-0">
                       <MuImage
                         src={item.image}
                         alt={item.name}
                         width={300}
                         height={200}
-                        className="w-full min-h-[220px] object-cover rounded-t-lg"
-                        loading="lazy"
-                        quality={75}
-                        sizes="(max-width: 768px) 100vw, 250px"
+                        className="w-full max-sm:aspect-6/5 sm:min-h-[220px] object-cover rounded-t-lg"
+                        sizes="(min-width: 640px) 290px, 50vw"
                       />
                     </CardHeader>
-                    <CardContent className="p-5 text-center">
-                      <CardTitle className="text-[1.1rem] font-bold text-mulearn-blackish mb-2">
+                    <CardContent className="p-3 sm:p-5 text-center">
+                      <CardTitle className="text-sm sm:text-[1.1rem] font-bold text-foreground mb-2">
                         {item.name}
                       </CardTitle>
-                      <CardDescription className="text-[0.85rem] font-normal text-mulearn-gray-600">
+                      <CardDescription className="text-xs sm:text-[0.85rem] font-normal text-muted-foreground">
                         {item.description}
                       </CardDescription>
                     </CardContent>
@@ -113,6 +102,6 @@ export function Roles() {
           </TabsContent>
         ))}
       </Tabs>
-    </MotionSection>
+    </Section>
   );
 }

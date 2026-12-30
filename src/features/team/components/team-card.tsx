@@ -1,11 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { FaGithub, FaLinkedin, FaTwitter } from "react-icons/fa";
-import { MuImage } from "@/components/layouts";
+import { MuImage, MuLink } from "@/components/layouts";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import { cdnUrl } from "@/shared";
 import type { TeamCardProps } from "../types";
 
@@ -35,11 +35,12 @@ export function TeamCard({
   const hiddenCount = teamRoles.length - 1;
 
   return (
-    <Card className="mx-auto max-w-md w-full h-42 md:h-47 overflow-hidden p-0">
-      <CardContent className="flex flex-row items-stretch gap-2 p-0 h-full">
-        <div className="relative w-28 sm:w-36 h-full shrink-0 self-stretch overflow-hidden">
+    <Card className="mx-auto flex max-w-md w-full min-h-42 md:min-h-47 overflow-hidden p-0">
+      <CardContent className="flex flex-1 min-w-0 flex-row items-stretch gap-2 p-0">
+        <div className="relative w-28 sm:w-36 shrink-0 overflow-hidden">
           <MuImage
             src={image ? cdnUrl(image) : fallbackImage}
+            fallbackSrc={fallbackImage}
             alt={name}
             fill
             sizes="(min-width: 640px) 144px, 112px"
@@ -47,39 +48,33 @@ export function TeamCard({
           />
         </div>
 
-        <div className="flex flex-col justify-center gap-1.5 w-full min-w-0 h-full py-3 pr-4 text-left overflow-hidden">
-          {name && <h3 className="text-2xl font-semibold">{name}</h3>}
+        <div className="flex flex-col justify-center gap-1.5 w-full min-w-0 py-3 pr-4 text-left">
+          {name && <h3 className="text-2xl font-semibold wrap-break-word">{name}</h3>}
           {(lead || designation) && (
-            <p className="text-sm text-mulearn-gray-600">{lead ? `${lead} Lead` : designation}</p>
+            <p className="text-sm text-muted-foreground">{lead ? `${lead} Lead` : designation}</p>
           )}
-          {muid && <p className="text-[10px] text-mulearn-gray-600">{muid}</p>}
+          {muid && <p className="text-xs text-muted-foreground wrap-break-word">{muid}</p>}
           {teamRoles.length > 0 && (
-            <ul
-              className={cn(
-                "flex flex-wrap justify-start gap-1.5 mt-2 p-0 list-none overflow-hidden transition-all duration-300",
-                showAllRoles ? "max-h-none" : "max-h-[58px]",
-              )}
-            >
+            <ul className="flex flex-wrap justify-start gap-1.5 mt-2 p-0 list-none">
               {displayedRoles.map((role) => (
-                <li
-                  key={role}
-                  className="bg-mulearn-greyish/20 text-mulearn-gray-600 text-xs px-2.5 py-1 rounded-xl whitespace-normal"
-                >
-                  {role}
+                <li key={role}>
+                  <Badge variant="secondary" className="font-medium whitespace-normal">
+                    {role}
+                  </Badge>
                 </li>
               ))}
-              {!showAllRoles && hiddenCount > 0 && (
+              {hiddenCount > 0 && (
                 <li>
-                  <button
+                  <Button
                     type="button"
-                    className="bg-mulearn-greyish/20 text-mulearn-gray-600 px-2.5 py-1 rounded-xl text-xs font-medium cursor-pointer hover:bg-mulearn-greyish/40  transition-colors"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setShowAllRoles(true);
-                    }}
+                    variant="plain"
+                    size="sm"
+                    className="h-6 bg-muted px-2.5 text-xs"
+                    aria-expanded={showAllRoles}
+                    onClick={() => setShowAllRoles((shown) => !shown)}
                   >
-                    +{hiddenCount} more
-                  </button>
+                    {showAllRoles ? "Show less" : `+${hiddenCount} more`}
+                  </Button>
                 </li>
               )}
             </ul>
@@ -88,34 +83,31 @@ export function TeamCard({
           {(linkedin || github || x) && (
             <div className="flex flex-wrap justify-start gap-2.5 mt-2">
               {linkedin && (
-                <Link
+                <MuLink
                   href={linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-mulearn-blackish hover:text-mulearn-trusty-blue transition-colors"
+                  aria-label={`${name} on LinkedIn`}
+                  className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaLinkedin size={24} />
-                </Link>
+                </MuLink>
               )}
               {github && (
-                <Link
+                <MuLink
                   href={github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-mulearn-blackish hover:text-mulearn-trusty-blue transition-colors"
+                  aria-label={`${name} on GitHub`}
+                  className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaGithub size={24} />
-                </Link>
+                </MuLink>
               )}
               {x && (
-                <Link
+                <MuLink
                   href={x}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-mulearn-blackish hover:text-mulearn-trusty-blue transition-colors"
+                  aria-label={`${name} on X`}
+                  className="text-foreground hover:text-brand-blue transition-colors"
                 >
                   <FaTwitter size={24} />
-                </Link>
+                </MuLink>
               )}
             </div>
           )}

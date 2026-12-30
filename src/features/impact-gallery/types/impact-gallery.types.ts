@@ -5,15 +5,10 @@ export interface GalleryItem {
   image: string;
   category: "events" | "students" | "companies" | "mentors" | "impact-stories";
   type: "image" | "video";
+  members?: string[];
   stats?: {
     participants?: number;
     campuses?: number;
     companies?: number;
   };
-}
-
-export interface ImpactStat {
-  number: string;
-  label: string;
-  icon: string;
 }

@@ -3,47 +3,46 @@
 @plugin "tailwindcss-animate";
 
 :root {
-    /* MuLearn Brand Colors */
-    --mulearn: #0961F5;
-    --mulearn-trusty: linear-gradient(135deg, #2e85fe 0%, #af2ee6 100%);
-    --mulearn-trusty-blue: #2e85fe;
-    --mulearn-duke-purple: #af2ee6;
-    --mulearn-greyish: #c4c4c4;
-    --mulearn-blackish: #1a1a1a;
-    --mulearn-whitish: #fefefe;
-    --mulearn-gray-600: #666771;
     --radius: 0.625rem;
-    --background: oklch(1 0 0);
+    --background: #fefefe;
     --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
+    --card: #fefefe;
     --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
+    --popover: #fefefe;
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
+    --primary: #000000;
     --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
+    --secondary: #00000099;
     --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
+    --tertiary: #000000b2;
+    --brand-purple: #8f44ed;
+    --brand-blue: #0961f5;
+    --success: #4caf50;
+    --warning: #ff8d0c;
+    --muted: #f1f5f9;
     --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
+    --accent: #f1f5f9;
     --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
+    --destructive: #f44336;
+    --destructive-foreground: oklch(0.985 0 0);
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #0961f5;
+    --chart-1: #8f44ed;
+    --chart-2: #2e85fe;
+    --chart-3: #14b8a6;
+    --chart-4: #f59e0b;
+    --chart-5: #ec4899;
+    --chart-grid: #eef0f4;
+    --chart-axis: var(--muted-foreground);
+    --sidebar: var(--background);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
 }
 
 h1,
@@ -56,7 +55,6 @@ h5 {
 
 * {
     box-sizing: border-box;
-    outline: none;
     -ms-overflow-style: none;
     scroll-behavior: smooth;
     scrollbar-width: none;
@@ -68,6 +66,31 @@ h5 {
     display: none;
 }
 
+/* Keep anchor targets clear of the sticky navbar (5rem tall). */
+html {
+    scroll-padding-top: 5.5rem;
+}
+
+/* In the base layer so components with their own focus style can opt out with outline-none. */
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--ring);
+        outline-offset: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 @layer utilities {
     /* Event type chips — tinted bg + solid text, mirrors mulearn-dashboard's ig-cat-* */
     .ig-cat-workshop {
@@ -76,7 +99,7 @@ h5 {
     }
     .ig-cat-webinar {
         background-color: color-mix(in srgb, var(--chart-2) 16%, var(--background));
-        color: var(--chart-2);
+        color: var(--brand-blue);
     }
     .ig-cat-hackathon {
         background-color: color-mix(in srgb, var(--chart-3) 16%, var(--background));
@@ -91,16 +114,16 @@ h5 {
         color: var(--chart-5);
     }
     .ig-cat-seminar {
-        background-color: color-mix(in srgb, var(--mulearn) 16%, var(--background));
-        color: var(--mulearn);
+        background-color: color-mix(in srgb, var(--brand-blue) 16%, var(--background));
+        color: var(--brand-blue);
     }
     .ig-cat-bootcamp {
-        background-color: color-mix(in srgb, var(--mulearn-trusty-blue) 16%, var(--background));
-        color: var(--mulearn-trusty-blue);
+        background-color: color-mix(in srgb, var(--brand-blue) 16%, var(--background));
+        color: var(--brand-blue);
     }
     .ig-cat-conference {
-        background-color: color-mix(in srgb, var(--mulearn-duke-purple) 16%, var(--background));
-        color: var(--mulearn-duke-purple);
+        background-color: color-mix(in srgb, var(--brand-purple) 16%, var(--background));
+        color: var(--brand-purple);
     }
     .ig-cat-ideathon {
         background-color: color-mix(in srgb, var(--chart-1) 16%, var(--background));
@@ -108,7 +131,7 @@ h5 {
     }
     .ig-cat-cultural_event {
         background-color: color-mix(in srgb, var(--chart-2) 16%, var(--background));
-        color: var(--chart-2);
+        color: var(--brand-blue);
     }
     .ig-cat-sports_event {
         background-color: color-mix(in srgb, var(--chart-3) 16%, var(--background));
@@ -123,16 +146,16 @@ h5 {
         color: var(--chart-5);
     }
     .ig-cat-networking_event {
-        background-color: color-mix(in srgb, var(--mulearn) 16%, var(--background));
-        color: var(--mulearn);
+        background-color: color-mix(in srgb, var(--brand-blue) 16%, var(--background));
+        color: var(--brand-blue);
     }
     .ig-cat-tech_talk {
-        background-color: color-mix(in srgb, var(--mulearn-trusty-blue) 16%, var(--background));
-        color: var(--mulearn-trusty-blue);
+        background-color: color-mix(in srgb, var(--brand-blue) 16%, var(--background));
+        color: var(--brand-blue);
     }
     .ig-cat-others {
-        background-color: color-mix(in srgb, var(--mulearn-gray-600) 12%, var(--background));
-        color: var(--mulearn-gray-600);
+        background-color: color-mix(in srgb, var(--muted-foreground) 12%, var(--background));
+        color: var(--muted-foreground);
     }
 
     @keyframes floatY {
@@ -240,15 +263,13 @@ h5 {
     --color-chart-3: var(--chart-3);
     --color-chart-4: var(--chart-4);
     --color-chart-5: var(--chart-5);
-    /* MuLearn brand color tokens */
-    --color-mulearn: var(--mulearn);
-    --color-mulearn-trusty: var(--mulearn-trusty);
-    --color-mulearn-trusty-blue: var(--mulearn-trusty-blue);
-    --color-mulearn-duke-purple: var(--mulearn-duke-purple);
-    --color-mulearn-greyish: var(--mulearn-greyish);
-    --color-mulearn-blackish: var(--mulearn-blackish);
-    --color-mulearn-whitish: var(--mulearn-whitish);
-    --color-mulearn-gray-600: var(--mulearn-gray-600);
+    --color-chart-grid: var(--chart-grid);
+    --color-chart-axis: var(--chart-axis);
+    --color-tertiary: var(--tertiary);
+    --color-brand-purple: var(--brand-purple);
+    --color-brand-blue: var(--brand-blue);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
     --color-sidebar: var(--sidebar);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
@@ -269,24 +290,24 @@ h5 {
     }
 
     h1 {
-        @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-mulearn-blackish leading-tight;
+        @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-foreground leading-tight;
     }
 
     h2 {
-        @apply text-2xl sm:text-3xl md:text-4xl font-bold text-mulearn-blackish leading-snug;
+        @apply text-2xl sm:text-3xl md:text-4xl font-bold text-foreground leading-snug;
     }
 
     h3 {
-        @apply text-xl md:text-2xl font-semibold text-mulearn-blackish;
+        @apply text-xl md:text-2xl font-semibold text-foreground;
     }
 
     h4 {
-        @apply text-lg font-semibold text-mulearn-blackish;
+        @apply text-lg font-semibold text-foreground;
     }
 
     h5,
     h6 {
-        @apply text-base font-medium text-mulearn-blackish;
+        @apply text-base font-medium text-foreground;
     }
 
     p {

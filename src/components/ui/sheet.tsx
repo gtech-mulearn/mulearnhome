@@ -21,7 +21,7 @@ const SheetOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SheetPrimitive.Overlay
     className={cn(
-      "fixed inset-0 z-1001 bg-mulearn-blackish/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+      "fixed inset-0 z-1001 bg-foreground/50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
       className,
     )}
     {...props}
@@ -40,7 +40,7 @@ const sheetVariants = cva(
           "inset-x-0 bottom-0 border-t data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
         left: "inset-y-0 left-0 h-full w-3/4 border-r data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:max-w-sm",
         right:
-          "inset-y-0 right-0 h-full w-full max-w-[400px] bg-linear-to-br from-mulearn-whitish to-slate-50 shadow-[-5px_0_25px_rgba(0,0,0,0.15)] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
+          "inset-y-0 right-0 h-full w-full max-w-[400px] bg-linear-to-br from-background to-muted shadow-[-5px_0_25px_rgba(0,0,0,0.15)] data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right",
       },
     },
     defaultVariants: {
@@ -61,7 +61,7 @@ const SheetContent = React.forwardRef<
     <SheetOverlay />
     <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
       <SheetPrimitive.Close
-        className="absolute right-4 top-6 flex h-10 w-10 cursor-pointer items-center justify-center text-mulearn-gray-600 transition-transform duration-300 hover:rotate-90 hover:scale-110 focus:outline-none"
+        className="absolute right-4 top-6 flex h-10 w-10 cursor-pointer items-center justify-center text-muted-foreground transition-transform duration-300 hover:rotate-90 hover:scale-110 focus:outline-none"
         aria-label="Close menu"
       >
         <X size={30} />

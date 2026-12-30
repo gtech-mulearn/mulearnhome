@@ -4,6 +4,8 @@
  * e.g. `endpoints.donation.order`.
  */
 export const endpoints = {
+  landingStats: "wss://mulearn.org/ws/v1/public/landing-stats/",
+
   // ============================================
   // Donation Endpoints
   // ============================================
@@ -48,6 +50,14 @@ export const endpoints = {
   interestGroups: {
     /** GET - List interest groups with about, members, category, prerequisites, careers, leads and mentors (public, no auth) */
     list: "/dashboard/ig/list/",
+  },
+
+  enablers: {
+    list: "/public/enablers/",
+  },
+
+  organisations: {
+    colleges: "/dashboard/organisation/institutes/College/",
   },
 
   // ============================================

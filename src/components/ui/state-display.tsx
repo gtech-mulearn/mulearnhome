@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { MuImage } from "../layouts";
 
 /**
- * StateDisplay — shared μLearn visual state component.
+ * StateDisplay — shared µLearn visual state component.
  *
  * 📍 src/components/ui/state-display.tsx
  *
@@ -27,9 +27,9 @@ interface StateConfigEntry {
   width: number;
   /** Intrinsic height of the SVG. */
   height: number;
-  /** μLearn-aligned default heading; features may override per-context. */
+  /** µLearn-aligned default heading; features may override per-context. */
   defaultTitle: string;
-  /** μLearn-aligned default supporting copy; features may override per-context. */
+  /** µLearn-aligned default supporting copy; features may override per-context. */
   defaultDescription: string;
 }
 
@@ -111,7 +111,7 @@ export function StateDisplay({
         width={config.width}
         height={config.height}
         className={cn("h-auto w-full", ILLUSTRATION_MAX_WIDTH[size])}
-        priority={false}
+        sizes="360px"
       />
       <div className="flex max-w-md flex-col gap-1">
         <h2 className="text-lg font-semibold text-foreground sm:text-xl">

@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MuImage } from "@/components/layouts/mu-image";
 
 export type LogoItem =
   | {
@@ -15,7 +16,6 @@ export type LogoItem =
       alt?: string;
       href?: string;
       title?: string;
-      srcSet?: string;
       sizes?: string;
       width?: number;
       height?: number;
@@ -252,7 +252,6 @@ export const LogoLoop = React.memo<LogoLoopProps>(
           "[--logoloop-gap:32px]",
           "[--logoloop-logoHeight:28px]",
           "[--logoloop-fadeColorAuto:#ffffff]",
-          "dark:[--logoloop-fadeColorAuto:#0b0b0b]",
           scaleOnHover && "py-[calc(var(--logoloop-logoHeight)*0.1)]",
           className,
         ),
@@ -270,6 +269,10 @@ export const LogoLoop = React.memo<LogoLoopProps>(
     const renderLogoItem = useCallback(
       (item: LogoItem, key: React.Key) => {
         const isNodeItem = "node" in item;
+        const { width: itemWidth, height: itemHeight } = item as any;
+        const imageHeight = scaleOnHover ? logoHeight * 1.2 : logoHeight;
+        const imageWidth =
+          itemWidth && itemHeight ? (imageHeight * itemWidth) / itemHeight : logoHeight * 3;
 
         const content = isNodeItem ? (
           <span
@@ -284,7 +287,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
             {(item as any).node}
           </span>
         ) : (
-          <img
+          <MuImage
             className={cx(
               "h-[var(--logoloop-logoHeight)] w-auto block object-contain",
               "[-webkit-user-drag:none] pointer-events-none",
@@ -294,14 +297,11 @@ export const LogoLoop = React.memo<LogoLoopProps>(
                 "transition-transform duration-300 ease-[cubic-bezier(0.4,0,0.2,1)] group-hover/item:scale-120",
             )}
             src={(item as any).src}
-            srcSet={(item as any).srcSet}
             sizes={(item as any).sizes}
-            width={(item as any).width}
-            height={(item as any).height}
+            width={Math.ceil(imageWidth)}
+            height={Math.ceil(imageHeight)}
             alt={(item as any).alt ?? ""}
             title={(item as any).title}
-            loading="lazy"
-            decoding="async"
             draggable={false}
           />
         );
@@ -341,7 +341,7 @@ export const LogoLoop = React.memo<LogoLoopProps>(
           </li>
         );
       },
-      [scaleOnHover],
+      [scaleOnHover, logoHeight],
     );
 
     const logoLists = useMemo(

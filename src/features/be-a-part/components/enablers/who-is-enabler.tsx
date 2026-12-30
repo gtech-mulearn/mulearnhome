@@ -9,7 +9,7 @@ export function WhoIsEnabler() {
           align="left"
           title={
             <>
-              Who is an <span className="text-mulearn">Enabler</span>?
+              Who is an <span className="text-brand-blue">Enabler</span>?
             </>
           }
           description="Enablers help students learn the right way: through action, proof-of-work and community engagement."

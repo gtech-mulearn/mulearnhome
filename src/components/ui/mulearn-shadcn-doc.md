@@ -2,19 +2,7 @@
 
 ## Brand Colors & Gradients
 
-All components use the following CSS variables (defined in `globals.css`):
-
-```css
-:root {
-  --mulearn: #0961F5;
-  --mulearn-trusty: linear-gradient(135deg, #2e85fe 0%, #af2ee6 100%);
-  --mulearn-trusty-blue: #2e85fe;
-  --mulearn-duke-purple: #af2ee6;
-  --mulearn-greyish: #c4c4c4;
-  --mulearn-blackish: #1a1a1a;
-  --mulearn-whitish: #fefefe;
-}
-```
+Use the variables in `:root` in `globals.css`. `README.md` lists the main ones and what each is for.
 
 ## Fonts
 
@@ -27,22 +15,22 @@ All components use the following CSS variables (defined in `globals.css`):
 ### Button
 
 ```tsx
-<Button variant="mulearn">MuLearn Button</Button>
+<Button>Default Button</Button>
 <Button variant="outline">Outline Button</Button>
-<Button variant="purple">Purple Button</Button>
-<Button variant="ghost">Ghost Button</Button>
+<Button variant="inverted">White button on a blue banner</Button>
+<Button variant="plain" size="icon" aria-label="Close"><X /></Button>
 ```
 
 ### Card
 
 ```tsx
-<Card className="bg-mulearn-trusty text-mulearn-whitish">...</Card>
+<Card className="bg-brand-blue text-primary-foreground">...</Card>
 ```
 
 ### Input
 
 ```tsx
-<Input className="border-mulearn-trusty" />
+<Input className="border-brand-blue" />
 ```
 
 ## How to Add New Components

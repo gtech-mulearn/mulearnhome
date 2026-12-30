@@ -1,5 +1,6 @@
 import { BadgeCheck, ExternalLink, GraduationCap, Users, X } from "lucide-react";
 import type { ReactNode } from "react";
+import { MuLink } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -21,7 +22,7 @@ const plural = (count: number, word: string) =>
 function MetaItem({ icon: Icon, children }: { icon: typeof Users; children: ReactNode }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <Icon className="size-4 text-mulearn" aria-hidden="true" />
+      <Icon className="size-4 text-brand-blue" aria-hidden="true" />
       {children}
     </span>
   );
@@ -39,7 +40,7 @@ function TeamGroup({
   if (members.length === 0) return null;
   return (
     <div>
-      <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-mulearn-gray-600">
+      <h4 className="mb-3 text-xs font-bold uppercase tracking-wider text-muted-foreground">
         {title}
       </h4>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -66,9 +67,9 @@ export function InterestGroupDetailDialog({
     <Dialog open={!!group} onOpenChange={onOpenChange}>
       <DialogContent
         showCloseButton={false}
-        className="block max-h-[90vh] gap-0 overflow-y-auto rounded-3xl border-mulearn/10 bg-mulearn-whitish p-0 text-mulearn-blackish shadow-2xl sm:max-w-5xl"
+        className="block max-h-[90vh] gap-0 overflow-y-auto rounded-3xl border-brand-blue/10 bg-background p-0 text-foreground shadow-2xl sm:max-w-5xl"
       >
-        <DialogClose className="absolute top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-card text-mulearn-blackish shadow-sm ring-1 ring-mulearn/10 transition-colors hover:bg-mulearn hover:text-mulearn-whitish">
+        <DialogClose className="absolute top-4 right-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full bg-card text-foreground shadow-sm ring-1 ring-brand-blue/10 transition-colors hover:bg-brand-blue hover:text-primary-foreground">
           <X className="size-5" aria-hidden="true" />
           <span className="sr-only">Close</span>
         </DialogClose>
@@ -78,15 +79,15 @@ export function InterestGroupDetailDialog({
             {/* Extra right padding at md+ keeps the cover clear of the close button. */}
             <div className="grid items-center gap-8 p-6 pt-14 md:grid-cols-[minmax(0,1fr)_17rem] md:p-10 md:pr-16 lg:grid-cols-[minmax(0,1fr)_20rem]">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-mulearn">
+                <p className="text-xs font-bold uppercase tracking-wider text-brand-blue">
                   {category ? `${category.label} interest group` : "Interest group"}
                 </p>
-                <DialogTitle className="mt-2 text-4xl md:text-5xl font-black leading-tight text-balance text-mulearn-blackish">
+                <DialogTitle className="mt-2 text-4xl md:text-5xl font-black leading-tight text-balance text-foreground">
                   {group.name}
                 </DialogTitle>
                 <DialogDescription
                   className={
-                    group.hasCuratedTagline ? "mt-3 text-lg text-mulearn-gray-600" : "sr-only"
+                    group.hasCuratedTagline ? "mt-3 text-lg text-muted-foreground" : "sr-only"
                   }
                 >
                   {group.hasCuratedTagline
@@ -94,7 +95,7 @@ export function InterestGroupDetailDialog({
                     : `Details about the ${group.name} interest group.`}
                 </DialogDescription>
 
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-mulearn-blackish">
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-foreground">
                   {group.members !== undefined && (
                     <MetaItem icon={Users}>{plural(group.members, "member")}</MetaItem>
                   )}
@@ -110,9 +111,9 @@ export function InterestGroupDetailDialog({
 
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button asChild className="font-semibold">
-                    <a href={group.link} target="_blank" rel="noopener noreferrer">
+                    <MuLink href={group.link} newTab>
                       Join &amp; explore group <ExternalLink className="size-4" />
-                    </a>
+                    </MuLink>
                   </Button>
                 </div>
               </div>
@@ -127,10 +128,10 @@ export function InterestGroupDetailDialog({
             {teamCount > 0 && (
               <div
                 id={TEAM_SECTION_ID}
-                className="scroll-mt-4 space-y-6 border-t border-mulearn/10 p-6 md:p-10"
+                className="scroll-mt-4 space-y-6 border-t border-brand-blue/10 p-6 md:p-10"
               >
                 <h3 className="text-2xl md:text-3xl font-black">
-                  Meet the <span className="text-mulearn">team</span>
+                  Meet the <span className="text-brand-blue">team</span>
                 </h3>
                 <TeamGroup title="Leads" members={group.leads} isLead />
                 <TeamGroup title="Mentors" members={group.mentors} />
@@ -139,9 +140,9 @@ export function InterestGroupDetailDialog({
             )}
 
             {group.impactProjects.length > 0 && (
-              <div className="space-y-6 border-t border-mulearn/10 p-6 md:p-10">
+              <div className="space-y-6 border-t border-brand-blue/10 p-6 md:p-10">
                 <h3 className="inline-flex items-center gap-2 text-2xl md:text-3xl font-black">
-                  Impact <span className="text-mulearn">projects</span>
+                  Impact <span className="text-brand-blue">projects</span>
                 </h3>
                 <div className="space-y-3">
                   {group.impactProjects.map((project, index) => (

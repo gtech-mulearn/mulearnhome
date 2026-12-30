@@ -7,7 +7,7 @@ export const WhatYouGet = () => {
       <SectionHeading
         title={
           <>
-            What you get as a <span className="text-mulearn">Learner</span>
+            What you get as a <span className="text-brand-blue">Learner</span>
           </>
         }
         description="Everything you need to go from curious to capable, with proof to show for it."

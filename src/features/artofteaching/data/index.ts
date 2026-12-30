@@ -1,1 +1,5 @@
-export { artOfTeachingMentors, artOfTeachingUrls } from "./artofteaching.data";
+export {
+  artOfTeachingLevels,
+  artOfTeachingMentors,
+  artOfTeachingVideos,
+} from "./artofteaching.data";

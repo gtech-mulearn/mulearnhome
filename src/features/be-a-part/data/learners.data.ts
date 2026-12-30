@@ -1,6 +1,4 @@
 import {
-  Award,
-  BookOpen,
   Box,
   Briefcase,
   Globe,
@@ -18,32 +16,18 @@ export const onboardingSteps: OnboardingStep[] = [
   {
     step: 1,
     title: "Create your µLearn account",
-    description: "Sign up in minutes and get access to the community.",
-    iconUrl: "/assets/learners/icons/mu-icon.svg",
+    description:
+      "Sign up in minutes and get access to the community. Joining and learning are free.",
   },
   {
     step: 2,
-    title: "Choose an interested group",
-    description: "Join a guild that matches your skills and goals.",
-    iconUrl: "/assets/learners/icons/discord-icon.svg",
+    title: "Choose an interest group",
+    description: "Join one that matches your skills and goals.",
   },
   {
     step: 3,
     title: "Start engaging & earn karma",
     description: "Complete tasks, collaborate, and grow your karma points.",
-    iconUrl: "/assets/learners/icons/bulb-icon.svg",
-  },
-];
-
-export const benefits = [
-  { icon: BookOpen, title: "A space to access curated resources" },
-  { icon: Target, title: "Guidance to practice skills through tasks" },
-  { icon: Users, title: "A community that supports consistent learning" },
-  { icon: Award, title: "Mentorship from professionals at top companies" },
-  { icon: Briefcase, title: "Real-world practice opportunities" },
-  {
-    icon: TrendingUp,
-    title: "A proof-of-work-based learning system that makes your growth visible",
   },
 ];
 
@@ -61,7 +45,7 @@ export const whyKarma = [
   {
     icon: Globe,
     title: "Improves visibility",
-    description: "Active learners stand out in guilds and the wider community.",
+    description: "Active learners stand out in interest groups and the wider community.",
   },
   {
     icon: Zap,
@@ -80,7 +64,7 @@ export const obtainables = [
   {
     icon: GraduationCap,
     title: "Structured Learning Paths",
-    description: "Guided tracks that take you from beginner to confident explorer.",
+    description: "Guided tracks and curated resources that take you from beginner to confident.",
   },
   {
     icon: Target,
@@ -107,6 +91,6 @@ export const obtainables = [
     icon: Briefcase,
     title: "Career Exposure",
     description:
-      "Connect with companies, take part in hiring challenges, and mentorship from top MNCs.",
+      "Connect with companies, join hiring challenges, and get mentored by professionals at top companies.",
   },
 ];

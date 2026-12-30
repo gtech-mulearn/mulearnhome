@@ -1,0 +1,82 @@
+# µLearn
+
+> µLearn is a nonprofit peer-learning community from Kerala, India. Learners join interest groups, build real projects and earn karma points as proof of work.
+
+µLearn is run by MuLearn Foundation, a Section 8 not-for-profit company registered in India. Joining and learning are free.
+
+## About
+
+- [Home](https://mulearn.org): What µLearn is and its impact so far
+- [Manifesto](https://mulearn.org/manifesto): The philosophy of peer-to-peer, proof-of-work learning
+- [Founder's Message](https://mulearn.org/founders-message): Why µLearn was started
+- [Self-Determination Theory](https://mulearn.org/self-determination-theory): The science behind how µLearn approaches learning
+- [Team](https://mulearn.org/team): The people behind µLearn
+- [Reports and Accounts](https://mulearn.org/reports): Audited financial statements and legal details
+- [Impact Gallery](https://mulearn.org/impact-gallery): Impact through numbers, stories and moments
+- [Testimonials](https://mulearn.org/testimonials): Learners, partners and supporters on µLearn
+- [FAQ](https://mulearn.org/faq): Cost, joining, levels, legal status and donations
+- [Contact](https://mulearn.org/contact): How to reach the team
+- [Socials](https://mulearn.org/socials): Official social media accounts
+
+## Learning
+
+- [Interest Groups](https://mulearn.org/interest-groups): Topics learners can join, with their leads and mentors
+- [Learning Circle](https://mulearn.org/learning-circle): Informal peer groups that learn together
+- [Level Structure](https://mulearn.org/level-structure): The seven levels and how learners grow through them
+- [Career Labs](https://mulearn.org/careers): Jobs and internships from industry partners
+
+## Be a part of µLearn
+
+- [Learners](https://mulearn.org/be-a-part/learners): How to join and start earning karma points
+- [Campus](https://mulearn.org/be-a-part/campus): Start a µLearn chapter at a college
+  - [Campus Logo Generator](https://mulearn.org/campus-logo-generator): Make a campus chapter logo with the official brand kit
+- [Enablers](https://mulearn.org/be-a-part/enablers): Guide chapters and mentor learners on campus
+- [Company](https://mulearn.org/be-a-part/company): Partner with µLearn and hire learners
+- [Company Partners](https://mulearn.org/partners/company-partners): Featured companies that work with µLearn
+- [Community Partners](https://mulearn.org/partners/community-partners): Featured communities that work with µLearn
+- [Donate](https://mulearn.org/donate): Support µLearn with a one-time or recurring donation
+
+## Events
+
+- [Events](https://mulearn.org/events): Weekly shows and community events
+  - [Office Hour](https://mulearn.org/events/office-hour): Weekly sessions where members connect and learn
+  - [Salt Mango Tree](https://mulearn.org/events/salt-mango-tree): Sessions where campuses practise speaking English
+  - [Inspiration Station Radio](https://mulearn.org/events/inspiration-station): Speakers share their stories and experiences
+  - [Grab Your Superpowers](https://mulearn.org/events/grab-your-superpowers): Weekly sessions on new skills and tools
+
+## Initiatives
+
+- [Art of Teaching](https://mulearn.org/artofteaching): A program for educators on student-centred, peer-driven teaching
+- [In50Hours](https://mulearn.org/in50hours): A hackathon to build an idea in 50 hours
+- [Trivial Ideas](https://mulearn.org/trivial-ideas): Exploring small, playful ideas worth building
+- [Kerala Knowledge Economy Mission (KKEM)](https://mulearn.org/kkem): Hackathons and learning events run with KKEM
+  - [Beyond Us](https://mulearn.org/kkem/events/beyondus): A hackathon with KKEM
+- [Young Innovators Programme (YIP)](https://mulearn.org/yip): A yearly Government of Kerala initiative by K-DISC
+
+## Gallery
+
+- [Gallery](https://mulearn.org/gallery): Photos from past events
+  - [Quantum Tech Matrix](https://mulearn.org/gallery/quantum-tech-matrix): Launch of the Quantum Technologies interest group, July 2026
+  - [Mutate 2026](https://mulearn.org/gallery/mutate2026): Sessions on innovation and learning, March 2026
+  - [OLYMPUS: The HR Icon](https://mulearn.org/gallery/olympus-hr-icon): Program for students and HR professionals, March 2026
+  - [Permute 2025](https://mulearn.org/gallery/permute2025): Skill festival, March 2025
+  - [Global Game Jam 2025](https://mulearn.org/gallery/global-game-jam): 48-hour gaming hackathon, January 2025
+  - [Mucomics](https://mulearn.org/gallery/mucomics): Meetup of comic creators and artists, August 2024
+  - [Launchpad Kerala 2024](https://mulearn.org/gallery/launchpad2024): Skill-based recruitment drive for graduates, July 2024
+  - [µplay](https://mulearn.org/gallery/muplay): Gaming platform introduction for developers and gamers, July 2024
+  - [In50Hours](https://mulearn.org/gallery/in50hr): 50-hour build sprint, July 2024
+  - [The Dawn of DPI](https://mulearn.org/gallery/dod): Event on India's digital public infrastructure, March 2024
+  - [Huddle Global Summit](https://mulearn.org/gallery/huddleglobal): Startup summit, November 2023
+  - [The Grand Tech Adventure: SandShore](https://mulearn.org/gallery/sandshore): 24-hour hackathon, November 2023
+  - [Grand Tech Adventure: CodeStorm](https://mulearn.org/gallery/codestorm): 24-hour hackathon, August 2023
+
+## Policies
+
+- [Terms and Conditions](https://mulearn.org/terms-and-conditions): Rules for using the platform
+- [Privacy Policy](https://mulearn.org/privacy-policy): How personal data is collected, used and protected
+- [Refund Policy](https://mulearn.org/refund-policy): Refunds and donation guidelines
+
+## Docs
+
+- [µLearn Docs](https://docs.mulearn.org/llms.txt): Index of the full documentation
+- [µLearn Docs, full text](https://docs.mulearn.org/llms-full.txt): All documentation in one file

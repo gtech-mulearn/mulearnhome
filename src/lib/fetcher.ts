@@ -56,9 +56,13 @@ interface RequestOptions<T> {
   isFormData?: boolean;
   /** When true, a Zod parse failure throws instead of returning the raw body. */
   strictSchema?: boolean;
+  timeout?: number;
+  revalidate?: number;
 }
 
 type ClientOptions = {
+  timeout?: number;
+  revalidate?: number;
   headers?: HeadersInit;
   responseType?: "json" | "blob";
   isFormData?: boolean;
@@ -72,7 +76,7 @@ async function request<T>(endpoint: string, options: RequestOptions<T>): Promise
     : { "Content-Type": "application/json" };
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), apiConfig.timeout);
+  const timeoutId = setTimeout(() => controller.abort(), options.timeout ?? apiConfig.timeout);
 
   let res: Response;
   try {
@@ -84,7 +88,9 @@ async function request<T>(endpoint: string, options: RequestOptions<T>): Promise
         : options.body !== undefined
           ? JSON.stringify(options.body)
           : undefined,
-      cache: "no-store",
+      ...(options.revalidate === undefined
+        ? { cache: "no-store" as const }
+        : { next: { revalidate: options.revalidate } }),
       signal: controller.signal,
     });
   } catch (error) {

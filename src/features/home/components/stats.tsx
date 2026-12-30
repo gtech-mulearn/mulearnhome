@@ -2,8 +2,21 @@
 
 import { useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
-import { MotionDiv, MotionSection } from "@/components/layouts";
-import { AnimatedCounter, StatsLoader, useLandingStats } from "@/shared";
+import { MotionDiv } from "@/components/layouts";
+import { Section, SectionHeading, StatsNote } from "@/components/sections";
+import {
+  AnimatedCounter,
+  getEnablerCount,
+  getKarmaCount,
+  getLearningCircleCount,
+  getMemberCount,
+  getMentorCount,
+  getOrgStats,
+  getProofOfWorkCount,
+  manualStats,
+  StatsLoader,
+  useLandingStats,
+} from "@/shared";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
@@ -14,7 +27,7 @@ const fadeInUp: Variants = {
   },
 };
 
-export function Stats() {
+export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
   const { counts, hasError } = useLandingStats();
   // One trigger for the whole section (wrapper is rendered while loading too) so all counters start together.
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -26,82 +39,86 @@ export function Stats() {
 
   if (!counts) {
     return (
-      <div ref={sectionRef} className="px-4 sm:px-8 md:px-16 lg:px-32 xl:px-48 w-full py-24">
-        <StatsLoader
-          count={10}
-          className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 px-4 sm:px-8"
-        />
+      <div ref={sectionRef}>
+        <Section>
+          <StatsLoader
+            count={10}
+            className="grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4"
+          />
+        </Section>
       </div>
     );
   }
 
   return (
-    <div ref={sectionRef} className="px-4 sm:px-8 md:px-16 lg:px-32 xl:px-48 w-full">
-      <MotionSection
-        className="flex flex-col justify-center py-24 items-center"
-        variants={fadeInUp}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        <MotionDiv className="flex flex-col items-center text-center w-full" variants={fadeInUp}>
-          <h2>
-            The Impact of <span className="text-mulearn">μLearn</span>
-          </h2>
-          <p className="font-normal mb-16 max-w-[800px] mx-auto text-center text-lg sm:text-xl text-mulearn-gray-600 mt-2.5">
-            Over the last year, we as a community have made an impact on a significant number of
-            students, mentors, and facilitators, enabling them to gain more knowledge about the
-            ecosystem of learning and upskill themselves.
-          </p>
-        </MotionDiv>
+    <div ref={sectionRef}>
+      <Section>
+        <SectionHeading
+          title={
+            <>
+              The Impact of <span className="text-brand-blue">µLearn</span>
+            </>
+          }
+          description="So far, our community has made an impact on a significant number of students, mentors, and facilitators, enabling them to gain more knowledge about the ecosystem of learning and upskill themselves."
+        />
+        <StatsNote
+          metrics={[
+            "members",
+            "learningCircles",
+            "colleges",
+            "communities",
+            "companies",
+            "interestGroups",
+            "karma",
+            "proofsOfWork",
+            "enablers",
+            "mentors",
+          ]}
+          dated={[
+            { label: "Events", updatedOn: manualStats.events.updatedOn },
+            { label: "Internships", updatedOn: manualStats.internships.updatedOn },
+            { label: "Jobs", updatedOn: manualStats.jobs.updatedOn },
+            { label: "Products", updatedOn: manualStats.products.updatedOn },
+            { label: "Worth of Gig Works", updatedOn: manualStats.gigWorkValue.updatedOn },
+          ]}
+          className="mt-4"
+        />
 
-        <MotionDiv variants={fadeInUp} className="w-full">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mt-6 px-4 sm:px-8">
-            <StatCard start={inView} value={counts.members} label="Members" />
+        <MotionDiv
+          variants={fadeInUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="mt-12"
+        >
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 max-md:[&>*:last-child:nth-child(odd)]:col-span-2">
+            <StatCard start={inView} value={getMemberCount(counts)} label="Members" />
             <StatCard
               start={inView}
-              value={counts.learning_circle_count}
+              value={getLearningCircleCount(counts)}
               label="Learning Circles"
             />
-            {counts.org_type_counts.map((org) => (
-              <StatCard
-                start={inView}
-                key={org.org_type}
-                value={org.org_count}
-                label={
-                  org.org_type.endsWith("y")
-                    ? `${org.org_type.slice(0, -1)}ies`
-                    : `${org.org_type}s`
-                }
-              />
+            {getOrgStats(counts).map(({ value, label }) => (
+              <StatCard key={label} start={inView} value={value} label={label} />
             ))}
-            <StatCard start={inView} value={378} label="Events" />
-            <StatCard start={inView} value={counts.ig_count} label="Interest Groups" />
+            <StatCard start={inView} value={manualStats.events.value} label="Events" />
+            <StatCard start={inView} value={interestGroupCount} label="Interest Groups" />
+            <StatCard start={inView} value={getKarmaCount(counts)} label="Total Karma Mined" />
+            <StatCard start={inView} value={getProofOfWorkCount(counts)} label="Proofs of Work" />
+            <StatCard start={inView} value={manualStats.internships.value} label="Internships" />
+            <StatCard start={inView} value={manualStats.jobs.value} label="Jobs" />
+            <StatCard start={inView} value={manualStats.products.value} label="Products" />
             <StatCard
               start={inView}
-              value={counts.karma_pow_count.karma_count}
-              label="Total Karma Mined"
+              value={manualStats.gigWorkValue.value}
+              label="Worth of Gig Works"
+              isString
             />
-            <StatCard
-              start={inView}
-              value={counts.karma_pow_count.pow_count}
-              label="Number of Proof of Works"
-            />
-            <StatCard start={inView} value={2270} label="Number of Internships" />
-            <StatCard start={inView} value={1320} label="Jobs" />
-            <StatCard start={inView} value={120} label="Products" />
-            <StatCard start={inView} value="1.3Cr" label="Worth of Gig Works" isString />
-            {counts.enablers_mentors_count.map((role) => (
-              <StatCard
-                start={inView}
-                key={role.role__title}
-                value={role.role_count}
-                label={`${role.role__title}s`}
-              />
-            ))}
+            <StatCard start={inView} value={getEnablerCount(counts)} label="Enablers" />
+            <StatCard start={inView} value={getMentorCount(counts)} label="Mentors" />
           </div>
         </MotionDiv>
-      </MotionSection>
+      </Section>
     </div>
   );
 }
@@ -118,15 +135,17 @@ function StatCard({
   start: boolean;
 }) {
   return (
-    <div className="flex flex-col justify-center items-center p-4">
-      <p className="font-semibold text-mulearn text-2xl sm:text-3xl lg:text-[2rem]">
+    <div className="flex flex-col items-center p-4">
+      <p className="font-semibold text-brand-blue text-2xl sm:text-3xl lg:text-[2rem]">
         {isString ? (
           value
         ) : (
           <AnimatedCounter end={value as number} duration={1.5} separator="," start={start} />
         )}
       </p>
-      <p className="text-sm sm:text-base font-medium mt-1 text-mulearn-blackish">{label}</p>
+      <p className="text-center text-sm sm:text-base font-medium mt-1 text-foreground">
+        {label}
+      </p>{" "}
     </div>
   );
 }

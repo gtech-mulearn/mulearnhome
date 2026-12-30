@@ -17,7 +17,6 @@ export {
   IG_LABELS,
   InspirationStationView,
   OfficeHoursView,
-  Pagination,
   SaltMangoTreeView,
   SearchAndFilter,
   TabButton,

@@ -1,8 +1,15 @@
 export { CtaBanner } from "./cta-banner";
 export { FeatureCard } from "./feature-card";
+export { type FilterOption, FilterPills } from "./filter-pills";
 export { IconList, type IconListItem } from "./icon-list";
+export { type ImageCard, ImageCardGrid } from "./image-card-grid";
+export { LegalPage } from "./legal-page";
 export { PageHero } from "./page-hero";
 export { Section, SectionHeading } from "./section";
 export { Sparkles } from "./sparkles";
+export { SplitSection } from "./split-section";
 export { StatPanel, StatTile } from "./stat-panel";
+export { StatsNote } from "./stats-note";
+export { type Stat, StatsSection } from "./stats-section";
 export { type Step, StepsSection } from "./steps-section";
+export { VideoCard } from "./video-card";

@@ -6,7 +6,7 @@ export function Apply() {
     <CtaBanner
       title="Start a chapter on your campus"
       description="Join the movement. Build your community. Create impact."
-      action={{ label: "Apply to Start a Chapter", href: CAMPUS_APPLY_URL, external: true }}
+      action={{ label: "Apply to Start a Chapter", href: CAMPUS_APPLY_URL, newTab: true }}
       image={{
         src: "/assets/campus/cta.webp",
         alt: "Two µLearn learners celebrating",

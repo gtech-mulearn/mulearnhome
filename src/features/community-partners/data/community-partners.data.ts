@@ -14,16 +14,16 @@ export const communityPartners = [
   },
 
   {
-    name: "Blockchain",
+    name: "Kerala Blockchain Academy",
     image: "src/modules/Public/CommPartners/assets/partners/blockchain.webp",
     link: "https://kba.ai/",
     customlink: "",
   },
 
   {
-    name: "Foxlabs",
-    image: "src/modules/Public/CommPartners/assets/partners/foxlab.webp",
-    link: "https://mulearn.org/community-partners/foxlab",
+    name: "Foxlab Makerspace",
+    image: "/assets/company/foxlab.webp",
+    link: "",
   },
   {
     name: "Institute of Electrical and Electronics Engineers",
@@ -40,13 +40,13 @@ export const communityPartners = [
   {
     name: "Pygrammers",
     image: "src/modules/Public/CommPartners/assets/partners/pygrammers.webp",
-    link: "https://pygrammers.org/",
+    link: "",
     customlink: "",
   },
   {
     name: "XtrudAR",
     image: "src/modules/Public/CommPartners/assets/partners/xtrudar.webp",
-    link: "https://xtrudar.riglabs.co/",
+    link: "",
     customlink: "",
   },
   {
@@ -62,17 +62,17 @@ export const communityPartners = [
   {
     name: "Kuttycoders",
     image: "src/modules/Public/CommPartners/assets/partners/kuttycoders.webp",
-    link: "https://kuttycoders.in/",
+    link: "",
   },
   {
     name: "Google Educators",
-    image: "src/modules/Public/CommPartners/assets/partners/google-android.webp",
+    image: "/assets/company/google-android.webp",
     link: "https://developer.android.com/teach",
   },
   {
-    name: "Google Developer Students Club",
+    name: "Google Developer Student Clubs",
     image: "src/modules/Public/CommPartners/assets/partners/gdsc.webp",
-    link: "https://gdg.community-partners.dev/",
+    link: "https://gdg.community.dev/",
   },
   {
     name: "ICFOSS",

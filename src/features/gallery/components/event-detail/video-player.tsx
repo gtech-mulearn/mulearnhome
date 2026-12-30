@@ -1,12 +1,11 @@
 "use client";
 
+import { VideoCard } from "@/components/sections";
 import type { GalleryMediaItem } from "../../types/gallery.types";
 
 interface VideoPlayerProps {
   item: GalleryMediaItem;
 }
-
-const EMPTY_CAPTION_TRACK = "data:text/vtt;charset=utf-8,WEBVTT%0A%0A";
 
 function extractYouTubeId(src: string): string | null {
   try {
@@ -54,32 +53,32 @@ export function VideoPlayer({ item }: VideoPlayerProps) {
 
   return (
     <div>
-      <div className="rounded-2xl overflow-hidden aspect-video bg-mulearn-blackish">
-        {youtubeId ? (
-          <iframe
-            title={item.caption || "YouTube video"}
-            src={`https://www.youtube.com/embed/${youtubeId}`}
-            className="w-full h-full"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        ) : vimeoId ? (
-          <iframe
-            title={item.caption || "Vimeo video"}
-            src={`https://player.vimeo.com/video/${vimeoId}`}
-            className="w-full h-full"
-            allow="autoplay; fullscreen; picture-in-picture"
-            allowFullScreen
-          />
-        ) : (
-          <video controls poster={item.thumbnail} className="w-full h-full object-cover">
-            <source src={item.src} />
-            <track kind="captions" src={EMPTY_CAPTION_TRACK} srcLang="en" label="English" />
-          </video>
-        )}
-      </div>
+      {youtubeId ? (
+        <VideoCard id={youtubeId} title={item.caption || "YouTube video"} params="" />
+      ) : (
+        <div className="rounded-2xl overflow-hidden aspect-video bg-foreground">
+          {vimeoId ? (
+            <iframe
+              loading="lazy"
+              title={item.caption || "Vimeo video"}
+              src={`https://player.vimeo.com/video/${vimeoId}`}
+              className="w-full h-full"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+            />
+          ) : (
+            // biome-ignore lint/a11y/useMediaCaption: track is added when the item has captions
+            <video controls poster={item.thumbnail} className="w-full h-full object-cover">
+              <source src={item.src} />
+              {item.captions && (
+                <track kind="captions" src={item.captions} srcLang="en" label="English" />
+              )}
+            </video>
+          )}
+        </div>
+      )}
 
-      {item.caption && <p className="text-sm text-mulearn-gray-600 mt-2">{item.caption}</p>}
+      {item.caption && <p className="text-sm text-muted-foreground mt-2">{item.caption}</p>}
     </div>
   );
 }

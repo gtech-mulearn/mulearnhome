@@ -295,24 +295,22 @@ Use **only** the CSS variables defined in `src/app/globals.css`:
 
 **Primary Colors:**
 
-- `--mulearn` - #0961F5;
-- `--mulearn-trusty` - Gradient (blue to purple)
-- `--mulearn-trusty-blue` - #2E85FE
-- `--mulearn-duke-purple` - #AF2EE6
+- `--brand-blue` - brand text, solid fills, borders and tints
+- `--brand-purple` - second brand colour, gradients
 
 **Neutral Colors:**
 
-- `--mulearn-greyish` - #c4c4c4
-- `--mulearn-blackish` - #1a1a1a
-- `--mulearn-whitish` - #fefefe
-- `--mulearn-gray-600` - #666771 (navigation/muted text)
+- `--foreground` / `--muted-foreground` - main text / secondary text
+- `--background` / `--card` / `--muted` - page / cards / quiet panels
+- `--primary-foreground` - text on a brand colour
+- `--border` / `--input` - lines / field outlines
 
 **Usage in Tailwind:**
 
 ```tsx
-<div className="bg-mulearn text-mulearn-whitish">
-<h1 className="text-mulearn-trusty-blue">
-<Button variant="mulearn">Click Me</Button>
+<div className="bg-brand-blue text-primary-foreground">
+<h1 className="text-brand-blue">
+<Button>Click Me</Button>
 ```
 
 **❌ Never:**
@@ -348,7 +346,7 @@ Use **only** these font families:
 ```tsx
 import { Button } from "@/components/ui/button";
 
-<Button variant="mulearn">MuLearn Gradient</Button>
+<Button>Default</Button>
 <Button variant="outline">Outline</Button>
 ```
 

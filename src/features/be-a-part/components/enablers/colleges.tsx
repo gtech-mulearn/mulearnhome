@@ -1,53 +1,104 @@
-import { GraduationCap } from "lucide-react";
+"use client";
+
+import { useMemo } from "react";
 import { Section, SectionHeading } from "@/components/sections";
 import LogoLoop from "@/components/ui/logo-loop";
-import { enablerColleges as colleges } from "../../data/enablers.data";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
+import { getCollegeCount, useLandingStats } from "@/shared";
+import { useColleges } from "../../hooks/colleges.hooks";
+import type { College } from "../../types/colleges.types";
+import { formatCollegeName } from "../../utils/colleges.utils";
 
-const toChip = (college: (typeof colleges)[number]) => ({
-  title: college.title,
-  node: (
-    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-mulearn/15 bg-card px-5 py-2.5 text-sm font-semibold text-mulearn-blackish shadow-xs">
-      <GraduationCap className="size-4 text-mulearn" aria-hidden="true" />
-      {college.title}
-    </span>
-  ),
-});
+const PER_ROW = 15;
+const ROWS = [
+  { id: "row-1", direction: "left", speed: 30 },
+  { id: "row-2", direction: "right", speed: 24 },
+  { id: "row-3", direction: "left", speed: 36 },
+] as const;
+
+const PILL_COLORS = [
+  "border-chart-1/30 bg-chart-1/10",
+  "border-chart-2/30 bg-chart-2/10",
+  "border-chart-3/30 bg-chart-3/10",
+  "border-chart-4/30 bg-chart-4/10",
+  "border-chart-5/30 bg-chart-5/10",
+];
+
+const toPill = (college: College, colorIndex: number) => {
+  const title = formatCollegeName(college.title);
+  return {
+    title,
+    node: (
+      <span
+        className={cn(
+          "whitespace-nowrap rounded-full border px-5 py-2.5 text-sm font-semibold text-foreground",
+          PILL_COLORS[colorIndex % PILL_COLORS.length],
+        )}
+      >
+        {title}
+      </span>
+    ),
+  };
+};
 
 export function FiftyPlusColleges() {
-  const half = Math.ceil(colleges.length / 2);
+  const { counts } = useLandingStats();
+  const { colleges, isLoading } = useColleges(PER_ROW * ROWS.length);
+  const collegeCount = getCollegeCount(counts);
+
+  const rows = useMemo(
+    () =>
+      ROWS.map((row, index) => ({
+        ...row,
+        pills: colleges
+          .slice(index * PER_ROW, (index + 1) * PER_ROW)
+          .map((college, position) => toPill(college, position + index * 2)),
+      })).filter(({ pills }) => pills.length > 0),
+    [colleges],
+  );
 
   return (
     <Section className="overflow-hidden">
       <SectionHeading
         title={
-          <>
-            80+ colleges are <span className="text-mulearn">µLearn</span>ified
-          </>
+          collegeCount > 0 ? (
+            <>
+              <span className="text-brand-blue">{collegeCount.toLocaleString("en-US")}</span>{" "}
+              colleges listed on µLearn
+            </>
+          ) : (
+            <>
+              Colleges listed on <span className="text-brand-blue">µLearn</span>
+            </>
+          )
         }
-        description="Institutions where enablers and campus chapters are already at work."
+        description="Colleges across the µLearn network."
       />
-      <div className="mt-12 space-y-4">
-        <LogoLoop
-          logos={colleges.slice(0, half).map(toChip)}
-          speed={30}
-          direction="left"
-          gap={16}
-          pauseOnHover
-          fadeOut
-          fadeOutColor="#fefefe"
-          ariaLabel="µLearnified colleges, row 1"
-        />
-        <LogoLoop
-          logos={colleges.slice(half).map(toChip)}
-          speed={30}
-          direction="right"
-          gap={16}
-          pauseOnHover
-          fadeOut
-          fadeOutColor="#fefefe"
-          ariaLabel="µLearnified colleges, row 2"
-        />
-      </div>
+      {isLoading && (
+        <div className="mt-12 space-y-4" aria-hidden="true">
+          {ROWS.map(({ id }) => (
+            <Skeleton key={id} className="h-10 w-full rounded-full" />
+          ))}
+        </div>
+      )}
+      {rows.length > 0 && (
+        <div className="mt-12 space-y-4">
+          {rows.map(({ id, pills, direction, speed }, index) => (
+            <LogoLoop
+              key={id}
+              logos={pills}
+              speed={speed}
+              direction={direction}
+              gap={16}
+              pauseOnHover
+              fadeOut
+              fadeOutColor="var(--background)"
+              ariaLabel={`Colleges listed on µLearn, row ${index + 1}`}
+            />
+          ))}
+        </div>
+      )}
     </Section>
   );
 }

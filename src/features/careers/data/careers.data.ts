@@ -28,15 +28,15 @@ export const companies = [
     src: "/public/assets/careers/companies/nucore.webp",
   },
   {
-    alt: "Softnotion",
-    src: "/public/assets/careers/companies/softnotions.webp",
+    alt: "Softnotions",
+    src: "/assets/company/softnotions.webp",
   },
   {
     alt: "SunTec",
     src: "/public/assets/careers/companies/suntec.webp",
   },
   {
-    alt: "Tata Elexis",
+    alt: "Tata Elxsi",
     src: "/public/assets/careers/companies/tata.webp",
   },
   {
@@ -49,7 +49,7 @@ export const companies = [
   },
   {
     alt: "Undaku",
-    src: "/public/assets/careers/companies/undaku .webp",
+    src: "/assets/company/undaku.webp",
   },
   {
     alt: "YIP",

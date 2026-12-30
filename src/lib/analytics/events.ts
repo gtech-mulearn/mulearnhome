@@ -5,7 +5,7 @@
  */
 
 import { CONSENT_CONFIG, EVENT_NAMES, INTERNAL_DOMAINS, TRACKED_FILE_EXTENSIONS } from "./config";
-import { getStoredConsent, getVisitorId, isBrowser } from "./consent";
+import { getStoredConsent, getVisitorId, isBrowser, isDNTEnabled } from "./consent";
 import type {
   AddToCartEvent,
   BeginCheckoutEvent,
@@ -45,6 +45,7 @@ declare global {
  * Check if analytics consent is granted
  */
 export function hasAnalyticsConsent(): boolean {
+  if (isDNTEnabled()) return false;
   const consent = getStoredConsent();
   return consent?.hasInteracted === true && consent?.categories?.analytics === true;
 }

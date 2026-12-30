@@ -7,7 +7,7 @@ export function Structure() {
       <SectionHeading
         title={
           <>
-            Chapter <span className="text-mulearn">Structure</span>
+            Chapter <span className="text-brand-blue">Structure</span>
           </>
         }
         description="A simple, effective framework for peer-led learning."

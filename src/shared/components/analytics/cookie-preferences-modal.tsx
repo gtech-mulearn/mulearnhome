@@ -13,6 +13,7 @@ import { useEffect, useRef } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { isDNTEnabled } from "@/lib/analytics/consent";
 import type { ConsentCategories } from "@/lib/analytics/types";
 
 interface CookiePreferencesModalProps {
@@ -144,21 +145,15 @@ export function CookiePreferencesModal({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.96, opacity: 0 }}
             transition={{ duration: 0.15 }}
-            className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl bg-mulearn-whitish shadow-2xl dark:bg-gray-950"
+            className="relative z-10 w-full max-w-md overflow-hidden rounded-2xl bg-background shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-mulearn-greyish/30 px-5 py-4 dark:border-gray-800">
+            <div className="flex items-center justify-between border-b border-border px-5 py-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-mulearn-greyish/20 dark:bg-gray-800">
-                  <Cookie
-                    className="h-4 w-4 text-mulearn-gray-600 dark:text-gray-400"
-                    aria-hidden="true"
-                  />
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-muted">
+                  <Cookie className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                 </div>
-                <h2
-                  id="preferences-title"
-                  className="text-lg font-semibold text-mulearn-blackish dark:text-white"
-                >
+                <h2 id="preferences-title" className="text-lg font-semibold text-foreground">
                   Cookie Settings
                 </h2>
               </div>
@@ -167,9 +162,8 @@ export function CookiePreferencesModal({
                 type="button"
                 ref={closeButtonRef}
                 onClick={onClose}
-                variant="ghost"
+                variant="plain"
                 size="icon-sm"
-                className="bg-transparent text-mulearn-gray-600 hover:text-mulearn-whitish"
                 aria-label="Close"
               >
                 <X className="h-5 w-5" />
@@ -178,6 +172,12 @@ export function CookiePreferencesModal({
 
             {/* Categories */}
             <div className="max-h-[50vh] overflow-y-auto p-5">
+              {isDNTEnabled() && (
+                <p className="mb-4 rounded-xl bg-muted p-4 text-sm text-foreground">
+                  Your browser&apos;s Do Not Track setting is on, so only essential cookies are used
+                  whatever you choose here.
+                </p>
+              )}
               <div className="space-y-3">
                 {categories.map((category) => {
                   const Icon = category.icon;
@@ -191,17 +191,15 @@ export function CookiePreferencesModal({
                   return (
                     <div
                       key={category.key}
-                      className="flex items-start justify-between gap-4 rounded-xl border border-mulearn-greyish/30 p-4 dark:border-gray-800"
+                      className="flex items-start justify-between gap-4 rounded-xl border border-border p-4"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="mt-0.5 text-mulearn-gray-600 dark:text-gray-500">
+                        <div className="mt-0.5 text-muted-foreground">
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </div>
                         <div>
-                          <h3 className="text-sm font-medium text-mulearn-blackish dark:text-white">
-                            {category.title}
-                          </h3>
-                          <p className="mt-0.5 text-xs text-mulearn-gray-600 dark:text-gray-400">
+                          <h3 className="text-sm font-medium text-foreground">{category.title}</h3>
+                          <p className="mt-0.5 text-xs text-muted-foreground">
                             {category.description}
                           </p>
                         </div>
@@ -231,22 +229,22 @@ export function CookiePreferencesModal({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between border-t border-mulearn-greyish/30 px-5 py-4 dark:border-gray-800">
+            <div className="flex items-center justify-between border-t border-border px-5 py-4">
               <div className="flex items-center gap-2">
                 <Button
                   type="button"
                   variant="link"
                   onClick={onRejectAll}
-                  className="h-auto p-0 text-sm text-mulearn-gray-600 no-underline hover:text-mulearn-blackish hover:underline dark:hover:text-white"
+                  className="h-auto p-0 text-sm text-muted-foreground no-underline hover:text-foreground hover:underline"
                 >
                   Reject all
                 </Button>
-                <span className="text-mulearn-greyish dark:text-gray-700">·</span>
+                <span className="text-muted-foreground">·</span>
                 <Button
                   type="button"
                   variant="link"
                   onClick={onAcceptAll}
-                  className="h-auto p-0 text-sm text-mulearn-gray-600 no-underline hover:text-mulearn-blackish hover:underline dark:hover:text-white"
+                  className="h-auto p-0 text-sm text-muted-foreground no-underline hover:text-foreground hover:underline"
                 >
                   Accept all
                 </Button>

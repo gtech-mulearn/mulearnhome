@@ -1,8 +1,10 @@
 "use client";
 
-import { AnimatedCounter, StatsLoader, useLandingStats } from "@/shared";
+import { StatsNote, StatTile } from "@/components/sections";
+import { getCompanyCount, manualStats, StatsLoader, useLandingStats } from "@/shared";
 
-export function CareersStats() {
+/** `hiringCalls`: open + closed Career Lab postings; null while loading, "error" if either request failed. */
+export function CareersStats({ hiringCalls }: { hiringCalls: number | "error" | null }) {
   const { counts, hasError } = useLandingStats();
 
   if (hasError) {
@@ -10,33 +12,29 @@ export function CareersStats() {
   }
 
   if (!counts) {
-    return <StatsLoader count={3} className="grid-cols-3 justify-start" />;
+    return <StatsLoader count={3} className="grid-cols-3 md:grid-cols-3" />;
   }
 
-  const companyCount =
-    counts.org_type_counts?.find((o) => o.org_type === "Company")?.org_count ?? 0;
-  const hiredCandidates = 1222; // Hardcoded count of hired candidates
-  const hiringCalls = 233; // Hardcoded count of hiring calls
-
   return (
-    <div className="mt-4 sm:mt-6 flex flex-wrap justify-center lg:justify-start gap-6">
-      <div className="flex flex-col items-center lg:items-start">
-        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-mulearn">
-          <AnimatedCounter end={hiredCandidates} duration={2.5} separator="," />+
-        </span>
-        <span className="text-base">Hired Candidates</span>
-      </div>
-      <div className="flex flex-col items-center lg:items-start">
-        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-mulearn">
-          <AnimatedCounter end={companyCount} duration={2.5} separator="," />+
-        </span>
-        <span className="text-base">Companies</span>
-      </div>
-      <div className="flex flex-col items-center lg:items-start">
-        <span className="text-[1.6rem] md:text-[2rem] font-semibold text-mulearn">
-          <AnimatedCounter end={hiringCalls} duration={2.5} separator="," />+
-        </span>
-        <span className="text-base">Hiring Calls</span>
+    <div>
+      <StatsNote
+        metrics={["companies", "hiringCalls"]}
+        dated={[{ label: "Hired Candidates", updatedOn: manualStats.hiredCandidates.updatedOn }]}
+        className="mb-4 lg:text-left"
+      />
+      <div className="grid grid-cols-3 gap-4 sm:gap-6">
+        <StatTile
+          variant="plain"
+          value={manualStats.hiredCandidates.value}
+          suffix="+"
+          label="Hired Candidates"
+        />
+        <StatTile variant="plain" value={getCompanyCount(counts)} label="Companies" />
+        <StatTile
+          variant="plain"
+          value={typeof hiringCalls === "number" ? hiringCalls : "—"}
+          label="Hiring Calls"
+        />
       </div>
     </div>
   );

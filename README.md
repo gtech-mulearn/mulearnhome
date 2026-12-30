@@ -299,25 +299,21 @@ All UI in this project uses the MuLearn brand color palette and font system:
 
 ### Colors
 
-Defined as CSS variables in `src/app/globals.css`:
+Defined as CSS variables in `:root` in `src/app/globals.css`, shared with mulearn-dashboard:
 
-- `--mulearn`: #0961F5;
-- `--mulearn-trusty`: linear-gradient(135deg, #2E85FE 0%, #AF2EE6 100%)
-- `--mulearn-trusty-blue`: #2E85FE
-- `--mulearn-duke-purple`: #AF2EE6
-- `--mulearn-greyish`: #c4c4c4
-- `--mulearn-blackish`: #1a1a1a
-- `--mulearn-whitish`: #fefefe
+- `--brand-blue`: brand text, solid fills, borders and tints
+- `--brand-purple`: second brand colour, gradients
+- `--foreground` / `--muted-foreground`: main text / secondary text
+- `--background` / `--card` / `--muted`: page / cards / quiet panels
+- `--primary-foreground`: text on a brand colour
+- `--border` / `--input` / `--ring`: lines / field outlines / keyboard focus
 
-### Extended Colors
-
-Defined as CSS variables in `src/app/globals.css`:
-
-- `--mulearn-gray-600`: #666771 (used for navigation and muted text)
+The site has a light theme only.
 
 **Note:**
 
-- Do not use hardcoded color values (e.g., #2E85FE, #AF2EE6, #666771) in components. Always use the root CSS variables for colors.
+- Do not use hardcoded color values (hex, `bg-white`, `text-gray-500`) in components. Always use the
+  variables above.
 
 ### Fonts
 
@@ -337,8 +333,8 @@ All three are loaded via `next/font/google` in `src/app/layout.tsx`.
 
 ```tsx
 <Button variant={"default"}>MuLearn Button</Button>
-<Card className="bg-mulearn text-mulearn-whitish">...</Card>
-<h1 className="font-display text-mulearn">Heading</h1>
+<Card className="bg-brand-blue text-primary-foreground">...</Card>
+<h1 className="font-display text-brand-blue">Heading</h1>
 ```
 
 ---

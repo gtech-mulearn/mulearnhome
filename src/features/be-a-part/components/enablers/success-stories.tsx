@@ -32,6 +32,11 @@ const getEmbedUrl = (url: string) => {
   }
 };
 
+const getStartTime = (url: string) => {
+  const seconds = Number.parseInt(new URL(url).searchParams.get("t") ?? "0", 10) || 0;
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+};
+
 function VideoCard({ story }: { story: (typeof stories)[0] }) {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -40,7 +45,7 @@ function VideoCard({ story }: { story: (typeof stories)[0] }) {
       <button
         type="button"
         onClick={() => setIsDialogOpen(true)}
-        className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-mulearn/10 bg-card text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+        className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-brand-blue/10 bg-card text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
       >
         <div className="relative aspect-video w-full overflow-hidden">
           <MuImage
@@ -50,15 +55,18 @@ function VideoCard({ story }: { story: (typeof stories)[0] }) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <span className="absolute inset-0 flex items-center justify-center bg-mulearn-blackish/10 transition-colors group-hover:bg-mulearn-blackish/20">
-            <span className="flex size-14 items-center justify-center rounded-full bg-mulearn-whitish/95 text-mulearn shadow-lg">
+          <span className="absolute inset-0 flex items-center justify-center bg-foreground/10 transition-colors group-hover:bg-foreground/20">
+            <span className="flex size-14 items-center justify-center rounded-full bg-background/95 text-brand-blue shadow-lg">
               <Play className="ml-0.5 size-6" fill="currentColor" aria-hidden="true" />
             </span>
           </span>
         </div>
         <span className="flex flex-col gap-1 p-5">
-          <span className="text-lg font-bold leading-snug text-mulearn-blackish">{story.name}</span>
-          <span className="text-sm text-mulearn-gray-600">{story.role}</span>
+          <span className="text-lg font-bold leading-snug text-foreground">{story.name}</span>
+          <span className="text-sm text-muted-foreground">{story.role}</span>
+          <span className="mt-2 text-sm font-semibold text-brand-blue">
+            Watch from {getStartTime(story.url)}
+          </span>
         </span>
         <span className="sr-only">Play {story.name}&apos;s success story</span>
       </button>
@@ -70,7 +78,7 @@ function VideoCard({ story }: { story: (typeof stories)[0] }) {
             Youtube video of {story.name} sharing their success story.
           </DialogDescription>
           <div className="mt-2 flex flex-col gap-4">
-            <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-mulearn-blackish">
+            <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-foreground">
               <iframe
                 src={getEmbedUrl(story.url)}
                 title={`${story.name} success story`}
@@ -81,7 +89,7 @@ function VideoCard({ story }: { story: (typeof stories)[0] }) {
             </div>
             <div>
               <p className="text-lg font-bold">{story.name}</p>
-              <p className="text-sm text-mulearn-gray-600 mt-0.5">{story.role}</p>
+              <p className="text-sm text-muted-foreground mt-0.5">{story.role}</p>
             </div>
           </div>
         </DialogContent>
@@ -96,7 +104,7 @@ export function EnablersSuccessStories() {
       <SectionHeading
         title={
           <>
-            Success stories from the <span className="text-mulearn">µLearn</span> community
+            Success stories from the <span className="text-brand-blue">µLearn</span> community
           </>
         }
         description="Principals and lead enablers on what changed once µLearn came to their campus."

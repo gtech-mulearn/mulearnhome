@@ -27,12 +27,12 @@ export const ClosedCareersCard = ({
   const formattedLastDate = formatDate(lastdate);
 
   return (
-    <Card className="relative w-[350px] rounded-2xl bg-mulearn-whitish shadow-lg border border-mulearn-greyish overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col items-start">
-      <div className="bg-mulearn p-4 pr-20 text-left w-full">
-        <h2 className="text-lg font-semibold text-mulearn-whitish">{organization}</h2>
+    <Card className="relative w-full max-w-[350px] rounded-2xl bg-background shadow-lg border border-border overflow-hidden hover:shadow-xl transition-all duration-300 flex flex-col items-start">
+      <div className="bg-brand-blue p-4 pr-20 text-left w-full">
+        <h2 className="text-lg font-semibold text-primary-foreground">{organization}</h2>
       </div>
 
-      <CardContent className="p-5 flex flex-col items-start gap-2 text-mulearn-blackish text-sm">
+      <CardContent className="p-5 flex flex-col items-start gap-2 text-foreground text-sm">
         {role && (
           <p className="text-left">
             <strong>Role:</strong> {role}

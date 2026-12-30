@@ -1,1 +1,1 @@
-export type { SocialLinks } from "./socials.types";
+export type { InterestChannel, SocialChannel } from "./socials.types";

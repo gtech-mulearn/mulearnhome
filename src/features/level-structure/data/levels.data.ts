@@ -55,9 +55,10 @@ export const levels: Level[] = [
     title: "Breaking your invisible cages",
     summary: "Beat self-doubt",
     lead: "Most students walk into this level with invisible cages.",
-    body: [
-      "A web development student may think they are not good enough to compete globally, while a comic artist may doubt there is a future for their passion.",
-    ],
+    callout: {
+      label: "Beat self-doubt",
+      text: "A web development student may think they are not good enough to compete globally, while a comic artist may doubt there is a future for their passion.",
+    },
   },
   {
     number: 3,

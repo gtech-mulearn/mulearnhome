@@ -1,10 +1,14 @@
 import type { IconType } from "react-icons";
 
-export type SocialLinks = {
+export interface SocialChannel {
   icon: IconType;
-  title: string;
-  subtitle?: string;
+  name: string;
+  handle: string;
   href: string;
-  action?: "follow" | "subscribe";
   color: string;
-};
+}
+
+export interface InterestChannel {
+  topic: string;
+  handle: string;
+}

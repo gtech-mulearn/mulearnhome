@@ -7,4 +7,3 @@ export { RankingSection } from "./ranking";
 export { LearnersStatus } from "./status";
 export { WhatYouGet } from "./what-you-get";
 export { WhyKarmaPoints } from "./why-karma-points";
-export { WhyMuLearn } from "./why-mulearn";

@@ -2,9 +2,9 @@ import { ArtOfTeachingView } from "@/features/artofteaching";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Art of Teaching 4.0",
+  title: "Art of Teaching",
   description:
-    "µLearn Art of Teaching 4.0 — a program for educators exploring student-centered, peer-driven teaching methods.",
+    "µLearn Art of Teaching — a program for educators exploring student-centered, peer-driven teaching methods.",
   keywords: [
     "art of teaching",
     "educator training",

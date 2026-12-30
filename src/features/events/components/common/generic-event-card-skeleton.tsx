@@ -2,7 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 function GenericEventCardSkeleton() {
   return (
-    <div className="relative bg-mulearn-whitish rounded-tl-[32px] rounded-br-[32px] rounded-tr-xl rounded-bl-xl overflow-hidden border border-mulearn-greyish/30 w-full h-full flex flex-col">
+    <div className="relative bg-background rounded-tl-[32px] rounded-br-[32px] rounded-tr-xl rounded-bl-xl overflow-hidden border border-border w-full h-full flex flex-col">
       <Skeleton className="h-48 w-full rounded-none" />
       <div className="p-5 flex flex-col gap-2.5">
         <Skeleton className="h-5 w-1/3" />

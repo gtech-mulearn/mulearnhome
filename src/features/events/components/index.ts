@@ -6,7 +6,6 @@ export {
   GenericEventCard,
   Grid,
   IG_LABELS,
-  Pagination,
   SearchAndFilter,
   TabButton,
 } from "./common";

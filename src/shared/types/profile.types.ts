@@ -15,7 +15,7 @@ export interface TopLearner {
 }
 
 export interface ExtendedTopLearner extends TopLearner {
-  email?: string;
+  muid?: string;
   avatar?: string;
 }
 

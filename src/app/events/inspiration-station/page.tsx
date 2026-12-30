@@ -1,3 +1,4 @@
+import { BreadcrumbJsonLd } from "@/components/layouts";
 import { InspirationStationView } from "@/features/events/components/inspiration-station";
 import { constructMetadata } from "@/lib/metadata";
 
@@ -10,5 +11,15 @@ export const metadata = constructMetadata({
 });
 
 export default async function InspirationStationPage() {
-  return <InspirationStationView />;
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Events", path: "/events" },
+          { name: "Inspiration Station Radio", path: "/events/inspiration-station" },
+        ]}
+      />
+      <InspirationStationView />
+    </>
+  );
 }

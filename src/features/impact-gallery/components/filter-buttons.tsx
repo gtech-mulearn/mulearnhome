@@ -7,8 +7,7 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
-import { MotionDiv } from "@/components/layouts";
-import { Button } from "@/components/ui/button";
+import { FilterPills } from "@/components/sections";
 import { galleryCategories } from "../data/impact-gallery.data";
 
 interface FilterButtonsProps {
@@ -25,26 +24,17 @@ const categoryIcons: Record<string, LucideIcon> = {
   "impact-stories": Trophy,
 };
 
+const options = galleryCategories
+  .filter((category) => category.count > 0)
+  .map(({ id, label }) => ({ value: id, label, icon: categoryIcons[id] }));
+
 export function FilterButtons({ activeFilter, onFilterChange }: FilterButtonsProps) {
   return (
-    <div className="flex flex-wrap justify-center gap-3 mb-16">
-      {galleryCategories.map((category) => {
-        const Icon = categoryIcons[category.id] || LayoutGrid;
-        const isActive = activeFilter === category.id;
-
-        return (
-          <MotionDiv key={category.id} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-            <Button
-              onClick={() => onFilterChange(category.id)}
-              variant={isActive ? "default" : "outline"}
-              className="flex items-center gap-2 rounded-full"
-            >
-              <Icon size={18} />
-              <span>{category.label}</span>
-            </Button>
-          </MotionDiv>
-        );
-      })}
-    </div>
+    <FilterPills
+      label="Filter stories"
+      options={options}
+      value={activeFilter}
+      onChange={onFilterChange}
+    />
   );
 }

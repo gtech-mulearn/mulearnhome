@@ -7,7 +7,7 @@ export function Activities() {
       <SectionHeading
         title={
           <>
-            What chapters <span className="text-mulearn">do</span>
+            What chapters <span className="text-brand-blue">do</span>
           </>
         }
         description="A steady rhythm of activities that builds skills and community."

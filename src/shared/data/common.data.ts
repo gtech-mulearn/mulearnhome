@@ -1,5 +1,6 @@
 import { FaFacebook, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 import { clientEnv } from "@/config/env.client";
+import { organization } from "@/config/organization";
 
 export const navItems = [
   {
@@ -9,6 +10,7 @@ export const navItems = [
         { label: "Manifesto", href: "/manifesto" },
         { label: "Founder's Message", href: "/founders-message" },
         { label: "Team", href: "/team" },
+        { label: "Reports and Accounts", href: "/reports" },
         {
           label: "Impact Gallery",
           href: "/impact-gallery",
@@ -24,6 +26,7 @@ export const navItems = [
         { label: "In50Hours", href: "/in50hours" },
         { label: "Trivial Ideas", href: "/trivial-ideas" },
         { label: "KKEM", href: "/kkem" },
+        { label: "YIP", href: "/yip" },
       ],
       Others: [
         {
@@ -50,14 +53,11 @@ export const navItems = [
           label: "Gallery",
           href: "/gallery",
         },
-        // { label: "ANNUAL REPORTS",
-        //   href: "/reports"
-        // },
       ],
     },
   },
   {
-    label: "Why μLearn?",
+    label: "Why µLearn?",
     href: "https://youtu.be/ehdSEL_s050",
     submenu: null,
   },
@@ -67,7 +67,7 @@ export const navItems = [
       "Join Us": [
         { label: "Company", href: "/be-a-part/company" },
         { label: "Campus", href: "/be-a-part/campus" },
-        { label: "Enabler", href: "/be-a-part/enablers" },
+        { label: "Enablers", href: "/be-a-part/enablers" },
         { label: "Learners", href: "/be-a-part/learners" },
         { label: "Campus Logo Generator", href: "/campus-logo-generator" },
         {
@@ -130,6 +130,7 @@ export const footer = [
       { title: "Team", url: "/team" },
       { title: "Career Labs", url: "/careers" },
       { title: "Interest Groups", url: "/interest-groups" },
+      { title: "FAQ", url: "/faq" },
       { title: "Contact Us", url: "/contact" },
       { title: "Donate", url: "/donate" },
       { title: "Docs", url: "https://docs.mulearn.org" },
@@ -138,14 +139,14 @@ export const footer = [
   {
     title: "Be Part of Us",
     links: [
-      { title: "Campus", url: "be-a-part/campus" },
-      { title: "Companies", url: "be-a-part/company" },
+      { title: "Campus", url: "/be-a-part/campus" },
+      { title: "Company", url: "/be-a-part/company" },
       {
-        title: "Students",
+        title: "Learners",
         url: "/be-a-part/learners",
       },
       {
-        title: "Mentors",
+        title: "Mentorship",
         url: `${clientEnv.NEXT_PUBLIC_APP_URL}dashboard/search/mentors`,
       },
     ],
@@ -153,6 +154,7 @@ export const footer = [
   {
     title: "Legal",
     links: [
+      { title: "Reports and Accounts", url: "/reports" },
       { title: "Terms and Conditions", url: "/terms-and-conditions" },
       { title: "Privacy Policy", url: "/privacy-policy" },
       { title: "Refund Policy", url: "/refund-policy" },
@@ -164,7 +166,7 @@ export const footer = [
 export const socials = [
   {
     icon: FaLinkedin,
-    url: "https://linkedin.com/company/gtechmulearn/",
+    url: "https://linkedin.com/company/mulearn",
     label: "LinkedIn",
   },
   {
@@ -179,14 +181,28 @@ export const socials = [
   },
   {
     icon: FaFacebook,
-    url: "http://facebook.com/gtechmulearn",
+    url: "https://facebook.com/gtechmulearn",
     label: "Facebook",
   },
 ];
 
+/** Official store listings for the µLearn mobile app, shown as store badges. */
+export const appStores = [
+  {
+    name: "Google Play",
+    url: "https://play.google.com/store/apps/details?id=org.mulearn.app&hl=en_IN",
+    badge: "/assets/stores/google-play-badge.svg",
+  },
+  {
+    name: "the App Store",
+    url: "https://apps.apple.com/us/app/mulearn/id6835360867",
+    badge: "/assets/stores/app-store-badge.svg",
+  },
+];
+
 export const contactInfo = {
-  copyright: `μLearn Foundation | Copyright © ${new Date().getFullYear()} All rights reserved.`,
-  address: "Technopark Phase 1, Thiruvananthapuram, Kerala - 695581",
-  email: "info@mulearn.org",
-  website: "www.mulearn.org",
+  copyright: `${organization.legalName} | Copyright © ${new Date().getFullYear()} All rights reserved.`,
+  address: organization.address,
+  email: organization.email,
+  website: "mulearn.org",
 };

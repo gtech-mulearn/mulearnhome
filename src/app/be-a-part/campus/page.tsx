@@ -2,7 +2,7 @@ import { CampusView } from "@/features/be-a-part";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({
-  title: "Campus Chapter",
+  title: "Start a Campus Chapter",
   description:
     "Start a µLearn Campus Chapter — bring peer-led, proof-of-work learning to your college.",
   keywords: [

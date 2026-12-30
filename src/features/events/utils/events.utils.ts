@@ -1,4 +1,3 @@
-import { format, parse } from "date-fns";
 import { clientEnv } from "@/config/env.client";
 import {
   fetchGrabYourSuperpowers,
@@ -6,7 +5,12 @@ import {
   fetchOfficeHours,
   fetchSaltMangoTree,
 } from "../api/events.api";
-import type { Event, PublicEvent } from "../types/events.types";
+import type {
+  Event,
+  PublicEvent,
+  WeeklyTwitchParams,
+  WeeklyTwitchZone,
+} from "../types/events.types";
 
 export function formatDate(dateStr: string): string {
   const d = new Date(`${dateStr}T00:00:00`);
@@ -14,7 +18,24 @@ export function formatDate(dateStr: string): string {
 }
 
 export function formatTime(timeStr?: string | null): string | undefined {
-  return timeStr ? format(parse(timeStr.slice(0, 5), "HH:mm", new Date()), "h:mm a") : undefined;
+  if (!timeStr) return undefined;
+  const [hours, minutes] = timeStr.split(":");
+  const hour = Number(hours);
+  return `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"} IST`;
+}
+
+export const ZONE_LABELS: Record<WeeklyTwitchZone, string> = {
+  CENTRAL: "Central",
+  NORTH: "North",
+  SOUTH: "South",
+};
+
+export const ZONE_OPTIONS = Object.values(ZONE_LABELS);
+
+export function zoneFromLabel(label?: string): WeeklyTwitchZone | undefined {
+  return (Object.keys(ZONE_LABELS) as WeeklyTwitchZone[]).find(
+    (zone) => ZONE_LABELS[zone] === label,
+  );
 }
 
 export function mapPublicEventToEvent(item: PublicEvent): Event {
@@ -38,7 +59,7 @@ export function mapPublicEventToEvent(item: PublicEvent): Event {
 
   const category = item.category_name || item.event_type || "General";
   const organizedBy =
-    item.organizer?.organiser_ig?.name || item.organizer?.organiser_campus?.title || "MuLearn";
+    item.organizer?.organiser_ig?.name || item.organizer?.organiser_campus?.title || "µLearn";
 
   const venueType = item.venue?.venue_type;
   const venueLabel =
@@ -73,7 +94,7 @@ export function safeMapEvents(items: PublicEvent[], label: string): Event[] | nu
 
 const WEEKLY_TWITCH_FETCHERS: Record<
   string,
-  (params: { status: "upcoming"; pageIndex: number; perPage: number }) => Promise<{
+  (params: WeeklyTwitchParams) => Promise<{
     data: { date: string; time?: string | null }[];
   }>
 > = {
@@ -90,7 +111,12 @@ export async function withNextSessionDate(weekly: Event[]): Promise<Event[]> {
       if (!fetcher) return item;
 
       try {
-        const { data } = await fetcher({ status: "upcoming", pageIndex: 1, perPage: 1 });
+        const { data } = await fetcher({
+          status: ["ongoing", "upcoming"],
+          sortBy: "date",
+          pageIndex: 1,
+          perPage: 1,
+        });
         const next = data[0];
         if (!next) return item;
         return {

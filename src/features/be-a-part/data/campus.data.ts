@@ -27,13 +27,13 @@ export const campusChapter = {
       icon: Zap,
       cadence: "Quarterly",
       title: "Innovation Sprints",
-      description: "Mini In50Hours build events on campus.",
+      description: "Mini versions of In50Hours, our 50-hour hackathon.",
     },
     {
       icon: Trophy,
       cadence: "Annual",
       title: "Flagship Events",
-      description: "Permute, Mutate and Amuse across the network.",
+      description: "Permute, our annual celebration, plus Mutate and Amuse.",
     },
   ],
   bestpractices: [
@@ -48,7 +48,11 @@ export const campusChapter = {
     },
   ],
   structure: [
-    { value: "5–10", label: "Core Team", description: "Students trained through Mutate" },
+    {
+      value: "5–10",
+      label: "Core Team",
+      description: "Students trained through Mutate, our leadership programme",
+    },
     { value: "1", label: "Faculty Mentor", description: "An anchor who ensures continuity" },
     { value: "1", label: "Campus Lead", description: "Coordinator linked to the Foundation" },
     { value: "Any", label: "Learning Circles", description: "Domain-focused: AI, Web, Design…" },

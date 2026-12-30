@@ -10,15 +10,17 @@ import { endpoints } from "./endpoints";
 
 export const fetchTopLearners = async (limit: number = 10): Promise<ExtendedTopLearner[]> => {
   try {
-    const envelope = await publicGateway.get<ApiResponse<Learner[]>>(endpoints.profile.topLearners);
+    const envelope = await publicGateway.get<ApiResponse<Learner[]>>(
+      endpoints.profile.topLearners,
+      undefined,
+      { timeout: 8000, revalidate: 300 },
+    );
     const learners = envelope.response;
 
     return learners.slice(0, limit).map((item) => ({
       name: item.full_name,
       kp: item.total_karma,
-      email:
-        (item as LearnerResponse).muid ||
-        `${item.full_name.toLowerCase().replace(/\s+/g, "")}@mulearn`,
+      muid: (item as LearnerResponse).muid || undefined,
       avatar: (item as LearnerResponse).profile_pic || undefined,
     }));
   } catch (error) {

@@ -4,3 +4,16 @@ export {
   localDisplayItems,
   toDisplayItem,
 } from "./interest-groups.utils";
+export {
+  formatStatsMonth,
+  getCollegeCount,
+  getCommunityCount,
+  getCompanyCount,
+  getEnablerCount,
+  getKarmaCount,
+  getLearningCircleCount,
+  getMemberCount,
+  getMentorCount,
+  getOrgStats,
+  getProofOfWorkCount,
+} from "./stats.utils";

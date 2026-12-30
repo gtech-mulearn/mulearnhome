@@ -20,10 +20,22 @@ export {
   InterestGroupDetailDialog,
   InterestGroupDirectory,
   MemberCard,
+  PaginationControls,
   StatsLoader,
+  StoreBadges,
   useAnalyticsContext,
 } from "./components";
-export { contactInfo, footer, interestGroups, navItems, socials } from "./data";
+export {
+  appStores,
+  contactInfo,
+  footer,
+  interestGroups,
+  type MetricKey,
+  manualStats,
+  metricDefinitions,
+  navItems,
+  socials,
+} from "./data";
 export { getApiResponseError } from "./hooks";
 export { useLandingStats } from "./hooks/stats.hooks";
 export type { Address, Email, Name, PAN, Phone } from "./schemas";
@@ -60,7 +72,18 @@ export type {
 export { ApiResponseSchema, PaginationSchema } from "./types";
 export {
   aboutExcerpt,
+  formatStatsMonth,
+  getCollegeCount,
+  getCommunityCount,
+  getCompanyCount,
+  getEnablerCount,
+  getKarmaCount,
+  getLearningCircleCount,
+  getMemberCount,
+  getMentorCount,
+  getOrgStats,
   getPresentationMetadata,
+  getProofOfWorkCount,
   localDisplayItems,
   toDisplayItem,
 } from "./utils";

@@ -1,1 +1,1 @@
-export { learningCircleData } from "./learning-circle.data";
+export { circleBenefits, circleDomains, circleFeatures, circleSteps } from "./learning-circle.data";

@@ -5,8 +5,9 @@ export const videoTestimonials: VideoTestimonial[] = [
     id: "1",
     name: "Dr Saji Gopinath",
     role: "Vice Chancellor",
-    company: "Digital University of Kerala",
+    company: "Digital University Kerala",
     videoUrl: "LgDKzzz8xp4",
+    thumbnail: "/assets/testimonials/videos/saji-gopinath.webp",
   },
   {
     id: "2",
@@ -14,13 +15,15 @@ export const videoTestimonials: VideoTestimonial[] = [
     role: "Member Secretary",
     company: "KDISC",
     videoUrl: "Rn2v9mkar4Q",
+    thumbnail: "/assets/testimonials/videos/pv-unnikrishnan.webp",
   },
   {
     id: "3",
     name: "K. N. Balagopal",
-    role: "Ex-Minister for Finance",
+    role: "Former Minister for Finance",
     company: "Government of Kerala",
     videoUrl: "XoybSPRL3pw",
+    thumbnail: "/assets/testimonials/videos/kn-balagopal.webp",
   },
   {
     id: "4",
@@ -28,6 +31,7 @@ export const videoTestimonials: VideoTestimonial[] = [
     role: "Chief Executive Officer",
     company: "Kerala Startup Mission",
     videoUrl: "UcAM0_Kgbn0",
+    thumbnail: "/assets/testimonials/videos/anoop-ambika.webp",
   },
   {
     id: "5",
@@ -35,6 +39,7 @@ export const videoTestimonials: VideoTestimonial[] = [
     role: "Syndicate Member",
     company: "APJ Abdul Kalam Technological University",
     videoUrl: "tvmqUINECCI",
+    thumbnail: "/assets/testimonials/videos/pk-biju.webp",
   },
   {
     id: "6",
@@ -42,13 +47,15 @@ export const videoTestimonials: VideoTestimonial[] = [
     role: "Vice Chancellor",
     company: "APJ Abdul Kalam Technological University",
     videoUrl: "Kx2lRDjzMMk",
+    thumbnail: "/assets/testimonials/videos/rajasree-ms.webp",
   },
   {
     id: "7",
-    name: "Google",
-    role: "Program Manager",
+    name: "Garima Mehra & Farish C V",
+    role: "Program Managers",
     company: "Google",
     videoUrl: "b7u86JWH6ww",
+    thumbnail: "/assets/testimonials/videos/garima-mehra-farish-cv.webp",
   },
   {
     id: "8",
@@ -56,13 +63,15 @@ export const videoTestimonials: VideoTestimonial[] = [
     role: "Chief Executive Officer",
     company: "Alokin Software Pvt. Ltd",
     videoUrl: "duM15-tOwFo",
+    thumbnail: "/assets/testimonials/videos/rajeev.webp",
   },
   {
     id: "9",
-    name: "Sangeetha",
-    role: "",
-    company: "",
+    name: "Sangeetha Sreekumar",
+    role: "Assistant General Manager – Human Resources",
+    company: "ThinkPalm Technologies Pvt. Ltd",
     videoUrl: "SyxOSPx4b5o",
+    thumbnail: "/assets/testimonials/videos/sangeetha-sreekumar.webp",
   },
   {
     id: "10",
@@ -70,8 +79,11 @@ export const videoTestimonials: VideoTestimonial[] = [
     role: "Chief Executive Officer",
     company: "Techgentisia",
     videoUrl: "X79zbLQufl0",
+    thumbnail: "/assets/testimonials/videos/joy-sebastian.webp",
   },
 ];
+
+const FAYA_NOTE = "FAYA is led by µLearn's founder, Deepu S Nath.";
 
 export const textTestimonials: TextTestimonial[] = [
   {
@@ -83,7 +95,8 @@ export const textTestimonials: TextTestimonial[] = [
     profileImage: "",
     quote:
       "I was first drawn to µLearn seeing my seniors succeed during the pandemic, and my initial goal was simple: earn karma points. But it quickly became about so much more than points. The learning circles provided a collaborative space where I could consistently build real skills and develop a professional mindset. When I joined the Launchpad program, everything came together. The interview wasn't about what I knew, but what I had done. My 'proof of work, built entirely within the µLearn community, was the key that helped me land my current role. µLearn provided the ecosystem to turn learning into a career.",
-    type: "academia",
+    note: FAYA_NOTE,
+    type: "learner",
     rating: 5,
     date: "2025-07-17",
     socialProof: "Posted on Instagram",
@@ -97,7 +110,8 @@ export const textTestimonials: TextTestimonial[] = [
     profileImage: "",
     quote:
       "My µLearn journey began at the GTA Codestorm hackathon, where I first discovered the community and the concept of karma points. I quickly got immersed in the Discord server, not just for the tasks, but for the late-night tech discussions and the connections I made. It became a space where someone was always ready to help whenever I got stuck. After college, Launchpad provided the perfect next step, and I began focusing my efforts on its tasks. That focus paid off, leading directly to interviews where my skills and even my karma points were valued, guiding me to my current role as a Junior Software Engineer.",
-    type: "academia",
+    note: FAYA_NOTE,
+    type: "learner",
     rating: 5,
     date: "2025-07-18",
     socialProof: "Posted on Instagram",
@@ -105,7 +119,7 @@ export const textTestimonials: TextTestimonial[] = [
   {
     id: "t3",
     name: "Shri K N Balagopal",
-    role: "Minister for Finance",
+    role: "Former Minister for Finance",
     company: "Government of Kerala",
     muid: "",
     profileImage: "/assets/testimonials/balagopal.webp",
@@ -148,10 +162,10 @@ export const textTestimonials: TextTestimonial[] = [
     id: "t6",
     name: "Dr. Saji Gopinath",
     role: "Vice Chancellor",
-    company: "Kerala Digital University",
+    company: "Digital University Kerala",
     muid: "",
     profileImage: "/assets/testimonials/kdu.webp",
-    quote: "µLearn provides a revolutionalised way of learning in a very experienced manner.",
+    quote: "µLearn provides a revolutionised way of learning in a very experienced manner.",
     type: "academia",
     rating: 5,
     date: "2024-01-01",

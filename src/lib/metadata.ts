@@ -19,9 +19,9 @@ export function constructMetadata({
   keywords,
 }: MetadataParams = {}): Metadata {
   const isBrandInTitle = title === siteConfig.name || title.includes(siteConfig.shortName);
-  const titleObj = isBrandInTitle
-    ? { absolute: title }
-    : { default: title, template: `%s | ${siteConfig.shortName}` };
+  const titleObj = {
+    absolute: isBrandInTitle ? title : `${title} | ${siteConfig.shortName}`,
+  };
 
   return {
     title: titleObj,
@@ -34,7 +34,7 @@ export function constructMetadata({
     icons: { icon: "/favicon.ico" },
     openGraph: {
       type: "website",
-      url: canonical || siteConfig.url,
+      ...(canonical && { url: canonical }),
       title,
       description,
       siteName: siteConfig.name,
@@ -47,7 +47,7 @@ export function constructMetadata({
       images: [image],
     },
     metadataBase: new URL(siteConfig.url),
-    alternates: { canonical: canonical || siteConfig.url },
+    ...(canonical && { alternates: { canonical } }),
     ...(noIndex && { robots: { index: false, follow: false } }),
   };
 }

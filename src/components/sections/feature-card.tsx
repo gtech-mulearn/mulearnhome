@@ -9,9 +9,17 @@ interface FeatureCardProps {
   meta?: string;
   /** Position in its grid, used to stagger the entrance animation. */
   index?: number;
+  as?: "h2" | "h3";
 }
 
-export function FeatureCard({ icon: Icon, title, description, meta, index = 0 }: FeatureCardProps) {
+export function FeatureCard({
+  icon: Icon,
+  title,
+  description,
+  meta,
+  index = 0,
+  as: Heading = "h3",
+}: FeatureCardProps) {
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 32 }}
@@ -20,19 +28,19 @@ export function FeatureCard({ icon: Icon, title, description, meta, index = 0 }:
       transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
       className="h-full"
     >
-      <article className="flex h-full flex-col gap-5 rounded-2xl border border-mulearn/10 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-        <Icon className="size-10 text-mulearn" strokeWidth={1.5} aria-hidden="true" />
+      <article className="flex h-full flex-col gap-5 rounded-2xl border border-brand-blue/10 bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+        <Icon className="size-10 text-brand-blue" strokeWidth={1.5} aria-hidden="true" />
         <div>
           {meta && (
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-mulearn-gray-600">
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               {meta}
             </p>
           )}
-          <h3 className="text-xl md:text-2xl font-bold leading-tight text-mulearn-trusty-blue">
+          <Heading className="text-xl md:text-2xl font-bold leading-tight text-brand-blue">
             {title}
-          </h3>
+          </Heading>
         </div>
-        {description && <p className="text-mulearn-gray-600">{description}</p>}
+        {description && <p className="text-muted-foreground">{description}</p>}
       </article>
     </MotionDiv>
   );

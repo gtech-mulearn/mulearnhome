@@ -17,6 +17,7 @@ const staticRoutes = [
   "events/inspiration-station",
   "events/office-hour",
   "events/salt-mango-tree",
+  "faq",
   "founders-message",
   "gallery",
   "impact-gallery",
@@ -31,23 +32,23 @@ const staticRoutes = [
   "partners/company-partners",
   "privacy-policy",
   "refund-policy",
+  "reports",
   "self-determination-theory",
   "socials",
   "team",
   "terms-and-conditions",
   "testimonials",
   "trivial-ideas",
+  "yip",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://mulearn.org";
   const staticEntries = staticRoutes.map((path) => ({
     url: path ? `${base}/${path}` : base,
-    lastModified: new Date(),
   }));
   const galleryEntries = galleryEvents.map((event) => ({
     url: `${base}/gallery/${event.slug}`,
-    lastModified: new Date(),
   }));
   return [...staticEntries, ...galleryEntries];
 }

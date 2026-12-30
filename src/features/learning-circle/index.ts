@@ -1,2 +1,2 @@
 export { LearningCircleView } from "./components";
-export { learningCircleData } from "./data";
+export { circleBenefits, circleDomains, circleFeatures, circleSteps } from "./data";
