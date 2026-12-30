@@ -5,7 +5,7 @@
   "private": true,
   "packageManager": "bun@1.2.17",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=26.0.0"
   },
   "browserslist": [
     "last 2 versions",
@@ -65,7 +65,7 @@
     "@commitlint/config-conventional": "^20.5.3",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/canvas-confetti": "^1.9.0",
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
     "@types/ws": "^8.18.2",
