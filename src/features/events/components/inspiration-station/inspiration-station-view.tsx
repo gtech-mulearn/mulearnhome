@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useOpenPreviousWhenEmpty } from "@/hooks/use-open-previous-when-empty";
 import { cn } from "@/lib/utils";
-import { PaginationControls } from "@/shared";
+import { PaginationControls } from "@/shared/components/pagination-controls";
 import { useInspirationStation } from "../../hooks/events.hooks";
 import type { WeeklyTwitchEpisode, WeeklyTwitchPagination } from "../../types/events.types";
 import {

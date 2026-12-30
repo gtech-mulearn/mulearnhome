@@ -3,7 +3,12 @@
  * Used by contact form, mail service, and API routes
  */
 import { z } from "zod";
-import { emailSchema, internationalPhoneSchema, messageSchema, nameSchema } from "@/shared";
+import {
+  emailSchema,
+  internationalPhoneSchema,
+  messageSchema,
+  nameSchema,
+} from "@/shared/schemas/common.schema";
 
 // ============================================================================
 // Contact Intent Schema

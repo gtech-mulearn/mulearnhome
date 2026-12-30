@@ -2,7 +2,7 @@ import { MuImage } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselSlide } from "@/components/ui/carousel";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 import { SuccessStories } from "../../data/company.data";
 
 export const Success = () => {

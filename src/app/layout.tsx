@@ -1,14 +1,24 @@
 import type { Viewport } from "next";
 import { Black_Ops_One, Bricolage_Grotesque, Plus_Jakarta_Sans } from "next/font/google";
 import type React from "react";
-import { BackToTop, Footer, JsonLd, MotionProvider, Navbar } from "@/components/layouts";
+import {
+  BackToTop,
+  Footer,
+  JsonLd,
+  MotionProvider,
+  Navbar,
+  NavigationProgress,
+} from "@/components/layouts";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { organization } from "@/config/organization";
 import { siteConfig } from "@/config/site";
 import { constructMetadata } from "@/lib/metadata";
-import { AnalyticsProvider, CookieConsent, DebugPanel, socials } from "@/shared";
+import { AnalyticsProvider } from "@/shared/components/analytics/analytics-provider";
+import { CookieConsent } from "@/shared/components/analytics/cookie-consent";
+import { DebugPanel } from "@/shared/components/analytics/debug-panel";
 import { LandingStats } from "@/shared/components/landing-stats";
+import { socials } from "@/shared/data/common.data";
 
 export const metadata = constructMetadata();
 
@@ -75,6 +85,7 @@ export default function RootLayout({
         <JsonLd data={organizationJsonLd} />
         <AnalyticsProvider>
           <MotionProvider>
+            <NavigationProgress />
             <a
               href="#main"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-9999 focus:rounded-full focus:bg-brand-blue focus:px-6 focus:py-3 focus:font-semibold focus:text-primary-foreground"

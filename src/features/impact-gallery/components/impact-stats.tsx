@@ -1,13 +1,13 @@
 "use client";
 
 import { StatsSection } from "@/components/sections";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
 import {
   getCollegeCount,
   getCompanyCount,
   getMemberCount,
   getMentorCount,
-  useLandingStats,
-} from "@/shared";
+} from "@/shared/utils/stats.utils";
 
 export function ImpactStats() {
   const { counts, hasError } = useLandingStats();

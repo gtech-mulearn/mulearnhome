@@ -6,7 +6,7 @@ import { MuImage, MuLink } from "@/components/layouts";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 import type { TeamCardProps } from "../types";
 
 const fallbackImage = cdnUrl("public/assets/team/default.webp");

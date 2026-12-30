@@ -7,7 +7,7 @@ import { MuImage } from "@/components/layouts";
 import { IconList, Section, SectionHeading } from "@/components/sections";
 import { clientEnv } from "@/config/env.client";
 import { organization } from "@/config/organization";
-import { contactInfo } from "@/shared";
+import { contactInfo } from "@/shared/data/common.data";
 import { contactPage } from "../data/contact.data";
 import { ContactForm } from "./contact-form";
 

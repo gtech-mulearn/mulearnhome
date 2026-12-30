@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Section } from "@/components/sections";
 import { StateDisplay } from "@/components/ui/state-display";
-import { PaginationControls } from "@/shared";
+import { PaginationControls } from "@/shared/components/pagination-controls";
 import type { GalleryEvent } from "../types/gallery.types";
 import { GalleryGrid } from "./gallery-grid";
 import { GallerySearch } from "./gallery-search";

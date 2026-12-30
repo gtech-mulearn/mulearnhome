@@ -23,8 +23,8 @@ import {
 } from "@/components/ui/sheet";
 import { clientEnv } from "@/config/env.client";
 import { cn, isExternalUrl } from "@/lib/utils";
-import type { SubItem } from "@/shared";
-import { navItems } from "@/shared";
+import { navItems } from "@/shared/data/common.data";
+import type { SubItem } from "@/shared/types/nav.types";
 import { Logo } from "./logo";
 import { MuLink } from "./mu-link";
 

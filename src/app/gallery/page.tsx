@@ -1,5 +1,6 @@
 import { PageHero } from "@/components/sections";
-import { GalleryClient, galleryEvents } from "@/features/gallery";
+import { GalleryClient } from "@/features/gallery/components/gallery-client";
+import { galleryEvents } from "@/features/gallery/data/gallery.data";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

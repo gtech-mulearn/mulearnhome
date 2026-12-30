@@ -1,7 +1,7 @@
 import { MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { galleryEvents } from "@/features/gallery";
+import { galleryEvents } from "@/features/gallery/data/gallery.data";
 
 const sneakPeekImages = galleryEvents.slice(0, 6).map((event) => ({
   src: event.coverImage,

@@ -1,4 +1,4 @@
-import { CompanyView } from "@/features/be-a-part";
+import { CompanyView } from "@/features/be-a-part/components/company/company-view";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

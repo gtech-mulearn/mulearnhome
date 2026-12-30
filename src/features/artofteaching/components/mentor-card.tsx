@@ -3,7 +3,7 @@ import { MuImage, MuLink } from "@/components/layouts";
 import { Avatar } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription } from "@/components/ui/card";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 import type { ArtOfTeachingMentor } from "../data/artofteaching.data";
 
 const fallbackImage = cdnUrl("public/assets/team/default.webp");

@@ -1,7 +1,7 @@
 import { MuImage } from "@/components/layouts/mu-image";
 import { MuLink } from "@/components/layouts/mu-link";
 import { cn } from "@/lib/utils";
-import { appStores } from "../data";
+import { appStores } from "../data/common.data";
 
 export function StoreBadges({
   className,

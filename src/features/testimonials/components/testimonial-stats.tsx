@@ -1,7 +1,8 @@
 "use client";
 
 import { StatsSection } from "@/components/sections";
-import { getCompanyCount, getMemberCount, getMentorCount, useLandingStats } from "@/shared";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
+import { getCompanyCount, getMemberCount, getMentorCount } from "@/shared/utils/stats.utils";
 
 export function TestimonialStats() {
   const { counts, hasError } = useLandingStats();

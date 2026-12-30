@@ -15,7 +15,10 @@ export const navItems = [
           label: "Impact Gallery",
           href: "/impact-gallery",
         },
-        { label: "Contribution Leaderboard", href: "https://contributors.mulearn.org/" },
+        {
+          label: "FAQ",
+          href: "/faq",
+        },
         { label: "Events", href: "/events" },
       ],
       "Flagship Initiatives": [
@@ -52,6 +55,10 @@ export const navItems = [
         {
           label: "Gallery",
           href: "/gallery",
+        },
+        {
+          label: "Contribution Leaderboard",
+          href: "https://contributors.mulearn.org/",
         },
       ],
     },

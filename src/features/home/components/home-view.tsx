@@ -1,5 +1,5 @@
 import dynamic from "next/dynamic";
-import { getInterestGroupDisplayItems } from "@/shared";
+import { getInterestGroupDisplayItems } from "@/shared/api/interest-groups.api";
 import { Features } from "./features";
 import { Hero } from "./hero";
 

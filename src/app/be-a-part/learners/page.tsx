@@ -1,4 +1,4 @@
-import { LearnersView } from "@/features/be-a-part";
+import { LearnersView } from "@/features/be-a-part/components/learners/learners-view";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

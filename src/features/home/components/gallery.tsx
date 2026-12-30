@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { galleryEvents } from "@/features/gallery";
+import { galleryEvents } from "@/features/gallery/data/gallery.data";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },

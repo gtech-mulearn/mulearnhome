@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { getApiResponseError } from "@/shared";
+import { getApiResponseError } from "@/shared/hooks/use-get-error";
 import {
   fetchFeaturedEvents,
   fetchGrabYourSuperpowers,

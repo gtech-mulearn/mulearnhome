@@ -1,4 +1,4 @@
-import { getInterestGroupDisplayItems } from "@/shared";
+import { getInterestGroupDisplayItems } from "@/shared/api/interest-groups.api";
 import { CTA } from "./cta";
 import { LearnersHero } from "./hero";
 import { LearnerIntro } from "./intro";

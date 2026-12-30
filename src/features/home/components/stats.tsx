@@ -4,8 +4,11 @@ import { useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { Section, SectionHeading, StatsNote } from "@/components/sections";
+import { AnimatedCounter } from "@/shared/components/animated-counter";
+import { StatsLoader } from "@/shared/components/stats-loader";
+import { manualStats } from "@/shared/data/manual-stats.data";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
 import {
-  AnimatedCounter,
   getEnablerCount,
   getKarmaCount,
   getLearningCircleCount,
@@ -13,10 +16,7 @@ import {
   getMentorCount,
   getOrgStats,
   getProofOfWorkCount,
-  manualStats,
-  StatsLoader,
-  useLandingStats,
-} from "@/shared";
+} from "@/shared/utils/stats.utils";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },

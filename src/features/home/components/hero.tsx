@@ -6,7 +6,7 @@ import { MotionDiv, MotionH1, MotionHeader, MotionP, MuImage, MuLink } from "@/c
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
 import { useRedirectToApp } from "@/lib/utils";
-import { StoreBadges } from "@/shared";
+import { StoreBadges } from "@/shared/components/store-badges";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },

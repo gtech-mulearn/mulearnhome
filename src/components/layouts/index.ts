@@ -22,4 +22,5 @@ export {
 export { MuImage } from "./mu-image";
 export { MuLink } from "./mu-link";
 export { Navbar } from "./navbar";
+export { NavigationProgress } from "./navigation-progress";
 export { NotFoundPage } from "./not-found";

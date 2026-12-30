@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import { BreadcrumbJsonLd, JsonLd } from "@/components/layouts";
 import { siteConfig } from "@/config/site";
-import { EventMediaClient, galleryEvents, getGalleryEventBySlug } from "@/features/gallery";
+import { EventMediaClient } from "@/features/gallery/components/event-detail/event-media-client";
+import { galleryEvents, getGalleryEventBySlug } from "@/features/gallery/data/gallery.data";
 import { constructMetadata } from "@/lib/metadata";
 
 const GALLERY_EVENT_KEYWORDS = [

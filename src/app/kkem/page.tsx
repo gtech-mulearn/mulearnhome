@@ -1,4 +1,4 @@
-import { KkemView } from "@/features/kkem";
+import { KkemView } from "@/features/kkem/components/kkem-view";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

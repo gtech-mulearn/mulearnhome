@@ -1,5 +1,5 @@
 import { PageHero } from "@/components/sections";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 import { team } from "../data/team.data";
 import type { YearData } from "../types";
 import { TeamYearSwitcher } from "./team-year-switcher";

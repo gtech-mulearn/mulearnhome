@@ -1,8 +1,9 @@
 import { toast } from "sonner";
 import { clientEnv } from "@/config/env.client";
 import { publicGateway } from "@/lib/fetcher";
-import type { ApiResponse } from "@/shared";
-import { endpoints, getApiResponseError } from "@/shared";
+import { endpoints } from "@/shared/api/endpoints";
+import { getApiResponseError } from "@/shared/hooks/use-get-error";
+import type { ApiResponse } from "@/shared/types/api.types";
 import type {
   DonateOrderApiResponse,
   DonateSubscriptionCreateApiResponse,

@@ -1,5 +1,11 @@
 import { z } from "zod";
-import { addressSchema, emailSchema, nameSchema, panSchema, phoneSchema } from "@/shared";
+import {
+  addressSchema,
+  emailSchema,
+  nameSchema,
+  panSchema,
+  phoneSchema,
+} from "@/shared/schemas/common.schema";
 
 export const donationTypeSchema = z.enum(["one-time", "monthly", "yearly"]);
 export type DonationType = z.infer<typeof donationTypeSchema>;

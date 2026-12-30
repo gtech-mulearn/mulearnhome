@@ -1,4 +1,4 @@
-import { CampusView } from "@/features/be-a-part";
+import { CampusView } from "@/features/be-a-part/components/campus/campus-view";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

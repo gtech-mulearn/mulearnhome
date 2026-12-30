@@ -1,13 +1,10 @@
 "use client";
 
 import { Section, SectionHeading, StatPanel, StatsNote, StatTile } from "@/components/sections";
-import {
-  getMemberCount,
-  getProofOfWorkCount,
-  manualStats,
-  StatsLoader,
-  useLandingStats,
-} from "@/shared";
+import { StatsLoader } from "@/shared/components/stats-loader";
+import { manualStats } from "@/shared/data/manual-stats.data";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
+import { getMemberCount, getProofOfWorkCount } from "@/shared/utils/stats.utils";
 
 export const LearnersStatus = ({ interestGroupCount }: { interestGroupCount: number }) => {
   const { counts, hasError } = useLandingStats();

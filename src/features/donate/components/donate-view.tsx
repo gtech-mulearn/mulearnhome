@@ -2,7 +2,7 @@ import { Building2, Handshake, MapPin, ReceiptIndianRupee } from "lucide-react";
 import { Suspense } from "react";
 import { IconList, Section, SectionHeading } from "@/components/sections";
 import { organization } from "@/config/organization";
-import { getInterestGroupDisplayItems } from "@/shared";
+import { getInterestGroupDisplayItems } from "@/shared/api/interest-groups.api";
 import { DonateHero } from "./donate-hero";
 import { DonationForm } from "./donation-form";
 import { DonationFormSkeleton } from "./donation-form-skeleton";

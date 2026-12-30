@@ -1,7 +1,10 @@
 "use client";
 
 import { StatsNote, StatTile } from "@/components/sections";
-import { getCompanyCount, manualStats, StatsLoader, useLandingStats } from "@/shared";
+import { StatsLoader } from "@/shared/components/stats-loader";
+import { manualStats } from "@/shared/data/manual-stats.data";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
+import { getCompanyCount } from "@/shared/utils/stats.utils";
 
 /** `hiringCalls`: open + closed Career Lab postings; null while loading, "error" if either request failed. */
 export function CareersStats({ hiringCalls }: { hiringCalls: number | "error" | null }) {

@@ -9,7 +9,8 @@ import {
 } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { clientEnv } from "@/config/env.client";
-import { getInterestGroupDisplayItems, InterestGroupDirectory } from "@/shared";
+import { getInterestGroupDisplayItems } from "@/shared/api/interest-groups.api";
+import { InterestGroupDirectory } from "@/shared/components/interest-groups/interest-group-directory";
 import { igCoreValues, igJourneySteps } from "../data/interest-groups.data";
 
 const APP_BASE_URL = clientEnv.NEXT_PUBLIC_APP_URL.replace(/\/+$/, "");

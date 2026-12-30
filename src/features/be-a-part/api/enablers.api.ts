@@ -1,6 +1,6 @@
 import { publicGateway } from "@/lib/fetcher";
-import type { ApiResponse } from "@/shared";
-import { endpoints } from "@/shared";
+import { endpoints } from "@/shared/api/endpoints";
+import type { ApiResponse } from "@/shared/types/api.types";
 import type { EnablersApiResponse } from "../types/enablers.types";
 
 export async function fetchEnablersPage(
