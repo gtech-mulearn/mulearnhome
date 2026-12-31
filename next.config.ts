@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import "./src/config/env.validate";
 
 const nextConfig: NextConfig = {
   compress: true,
