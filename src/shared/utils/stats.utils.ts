@@ -32,6 +32,10 @@ export function getProofOfWorkCount(counts: MaybeCounts): number {
   return counts?.karma_pow_count?.pow_count ?? 0;
 }
 
+export function getHiringCallCount(counts: MaybeCounts): number {
+  return counts?.hiring_count?.total ?? 0;
+}
+
 export function getOrgStats(counts: MaybeCounts): { value: number; label: string }[] {
   return (counts?.org_type_counts ?? []).map(({ org_type, org_count }) => ({
     value: org_count,

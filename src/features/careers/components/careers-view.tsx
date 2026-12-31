@@ -66,13 +66,6 @@ export function CareersView() {
     openPrevious: () => setActiveTab("previous"),
   });
 
-  const hiringCalls =
-    ongoingTotal !== null && previousTotal !== null
-      ? ongoingTotal + previousTotal
-      : ongoingError || previousError
-        ? "error"
-        : null;
-
   return (
     <div className="min-h-screen">
       <PageHero
@@ -95,7 +88,7 @@ export function CareersView() {
         }}
         imageClassName="max-w-sm lg:max-w-lg"
       >
-        <CareersStats hiringCalls={hiringCalls} />
+        <CareersStats />
       </PageHero>
 
       <div className="mb-4 mt-12 flex flex-nowrap overflow-x-auto">

@@ -13,6 +13,11 @@ interface RoleCount {
   role_count: number;
 }
 
+interface HiringCount {
+  ongoing: number;
+  total: number;
+}
+
 export interface Counts {
   members: number;
   learning_circle_count: number;
@@ -20,4 +25,5 @@ export interface Counts {
   ig_count: number;
   karma_pow_count: KarmaPowCount;
   enablers_mentors_count: RoleCount[];
+  hiring_count: HiringCount;
 }

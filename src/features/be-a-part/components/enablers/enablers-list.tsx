@@ -30,6 +30,10 @@ export function EnablersList() {
   return (
     <div className="mt-10 first:mt-0">
       <h3 className="text-center text-xl md:text-2xl font-bold">Meet our enablers</h3>
+      <p className="mt-2 text-center text-sm text-muted-foreground">
+        Only enablers with public profiles are listed here. Many more support learners across our
+        campuses.
+      </p>
       <ul
         aria-busy={isLoading}
         className="mt-8 grid grid-cols-3 gap-x-3 gap-y-6 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8"
@@ -86,7 +90,7 @@ export function EnablersList() {
               Show more enablers
             </Button>
           )}
-          {isExpanded && (
+          {isExpanded && !hasMore && (
             <Button variant="outline" className="bg-card" onClick={showLess}>
               Show less
             </Button>

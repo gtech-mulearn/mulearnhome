@@ -4,10 +4,9 @@ import { StatsNote, StatTile } from "@/components/sections";
 import { StatsLoader } from "@/shared/components/stats-loader";
 import { manualStats } from "@/shared/data/manual-stats.data";
 import { useLandingStats } from "@/shared/hooks/stats.hooks";
-import { getCompanyCount } from "@/shared/utils/stats.utils";
+import { getCompanyCount, getHiringCallCount } from "@/shared/utils/stats.utils";
 
-/** `hiringCalls`: open + closed Career Lab postings; null while loading, "error" if either request failed. */
-export function CareersStats({ hiringCalls }: { hiringCalls: number | "error" | null }) {
+export function CareersStats() {
   const { counts, hasError } = useLandingStats();
 
   if (hasError) {
@@ -33,11 +32,7 @@ export function CareersStats({ hiringCalls }: { hiringCalls: number | "error" | 
           label="Hired Candidates"
         />
         <StatTile variant="plain" value={getCompanyCount(counts)} label="Companies" />
-        <StatTile
-          variant="plain"
-          value={typeof hiringCalls === "number" ? hiringCalls : "—"}
-          label="Hiring Calls"
-        />
+        <StatTile variant="plain" value={getHiringCallCount(counts)} label="Hiring Calls" />
       </div>
     </div>
   );
