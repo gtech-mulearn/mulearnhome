@@ -4,19 +4,20 @@ import { useInView, type Variants } from "framer-motion";
 import { useRef } from "react";
 import { MotionDiv } from "@/components/layouts";
 import { Section, SectionHeading, StatsNote } from "@/components/sections";
+import { AnimatedCounter } from "@/shared/components/animated-counter";
+import { StatsLoader } from "@/shared/components/stats-loader";
+import { manualStats } from "@/shared/data/manual-stats.data";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
 import {
-  AnimatedCounter,
   getEnablerCount,
+  getInterestGroupCount,
   getKarmaCount,
   getLearningCircleCount,
   getMemberCount,
   getMentorCount,
   getOrgStats,
   getProofOfWorkCount,
-  manualStats,
-  StatsLoader,
-  useLandingStats,
-} from "@/shared";
+} from "@/shared/utils/stats.utils";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },
@@ -27,7 +28,7 @@ const fadeInUp: Variants = {
   },
 };
 
-export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
+export function Stats() {
   const { counts, hasError } = useLandingStats();
   // One trigger for the whole section (wrapper is rendered while loading too) so all counters start together.
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -102,7 +103,11 @@ export function Stats({ interestGroupCount }: { interestGroupCount: number }) {
               <StatCard key={label} start={inView} value={value} label={label} />
             ))}
             <StatCard start={inView} value={manualStats.events.value} label="Events" />
-            <StatCard start={inView} value={interestGroupCount} label="Interest Groups" />
+            <StatCard
+              start={inView}
+              value={getInterestGroupCount(counts)}
+              label="Interest Groups"
+            />
             <StatCard start={inView} value={getKarmaCount(counts)} label="Total Karma Mined" />
             <StatCard start={inView} value={getProofOfWorkCount(counts)} label="Proofs of Work" />
             <StatCard start={inView} value={manualStats.internships.value} label="Internships" />

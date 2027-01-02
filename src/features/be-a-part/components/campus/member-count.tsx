@@ -1,6 +1,7 @@
 "use client";
 
-import { getCommunityCount, getMemberCount, useLandingStats } from "@/shared";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
+import { getCommunityCount, getMemberCount } from "@/shared/utils/stats.utils";
 
 /** Positive count formatted with commas, or null while loading, on error, or if missing. */
 function format(value: number, hasError: boolean) {

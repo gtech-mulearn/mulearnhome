@@ -2,7 +2,7 @@ import type { Variants } from "framer-motion";
 import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 
 const fadeInUp: Variants = {
   hidden: { opacity: 0, y: 50 },

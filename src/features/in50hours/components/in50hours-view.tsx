@@ -2,7 +2,7 @@ import { Banknote, Hammer, Lightbulb } from "lucide-react";
 import { MuImage, MuLink } from "@/components/layouts";
 import { FeatureCard, PageHero, Section, StepsSection } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 import { in50hrs } from "../data/in50hours.data";
 
 const featureIcons = [Lightbulb, Hammer, Banknote];

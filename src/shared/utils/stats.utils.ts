@@ -24,12 +24,20 @@ export function getLearningCircleCount(counts: MaybeCounts): number {
   return counts?.learning_circle_count ?? 0;
 }
 
+export function getInterestGroupCount(counts: MaybeCounts): number {
+  return counts?.ig_count ?? 0;
+}
+
 export function getKarmaCount(counts: MaybeCounts): number {
   return counts?.karma_pow_count?.karma_count ?? 0;
 }
 
 export function getProofOfWorkCount(counts: MaybeCounts): number {
   return counts?.karma_pow_count?.pow_count ?? 0;
+}
+
+export function getHiringCallCount(counts: MaybeCounts): number {
+  return counts?.hiring_count?.total ?? 0;
 }
 
 export function getOrgStats(counts: MaybeCounts): { value: number; label: string }[] {

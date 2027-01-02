@@ -1,7 +1,7 @@
 "use client";
 
 import type { HTMLMotionProps } from "framer-motion";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import React from "react";
 
 const MotionDiv = React.forwardRef<HTMLDivElement, HTMLMotionProps<"div">>(function MotionDiv(
@@ -9,18 +9,18 @@ const MotionDiv = React.forwardRef<HTMLDivElement, HTMLMotionProps<"div">>(funct
   ref,
 ) {
   return (
-    <motion.div ref={ref} {...props}>
+    <m.div ref={ref} {...props}>
       {children}
-    </motion.div>
+    </m.div>
   );
 });
 
 const MotionSection = React.forwardRef<HTMLElement, HTMLMotionProps<"section">>(
   function MotionSection({ children, ...props }, ref) {
     return (
-      <motion.section ref={ref} {...props}>
+      <m.section ref={ref} {...props}>
         {children}
-      </motion.section>
+      </m.section>
     );
   },
 );
@@ -28,9 +28,9 @@ const MotionSection = React.forwardRef<HTMLElement, HTMLMotionProps<"section">>(
 const MotionButton = React.forwardRef<HTMLButtonElement, HTMLMotionProps<"button">>(
   function MotionButton({ children, ...props }, ref) {
     return (
-      <motion.button ref={ref} {...props}>
+      <m.button ref={ref} {...props}>
         {children}
-      </motion.button>
+      </m.button>
     );
   },
 );
@@ -40,9 +40,9 @@ const MotionHeader = React.forwardRef<HTMLElement, HTMLMotionProps<"header">>(fu
   ref,
 ) {
   return (
-    <motion.header ref={ref} {...props}>
+    <m.header ref={ref} {...props}>
       {children}
-    </motion.header>
+    </m.header>
   );
 });
 
@@ -51,9 +51,9 @@ const MotionH1 = React.forwardRef<HTMLHeadingElement, HTMLMotionProps<"h1">>(fun
   ref,
 ) {
   return (
-    <motion.h1 ref={ref} {...props}>
+    <m.h1 ref={ref} {...props}>
       {children}
-    </motion.h1>
+    </m.h1>
   );
 });
 
@@ -62,9 +62,9 @@ const MotionH2 = React.forwardRef<HTMLHeadingElement, HTMLMotionProps<"h2">>(fun
   ref,
 ) {
   return (
-    <motion.h2 ref={ref} {...props}>
+    <m.h2 ref={ref} {...props}>
       {children}
-    </motion.h2>
+    </m.h2>
   );
 });
 
@@ -73,9 +73,9 @@ const MotionP = React.forwardRef<HTMLParagraphElement, HTMLMotionProps<"p">>(fun
   ref,
 ) {
   return (
-    <motion.p ref={ref} {...props}>
+    <m.p ref={ref} {...props}>
       {children}
-    </motion.p>
+    </m.p>
   );
 });
 
@@ -84,18 +84,18 @@ const MotionNav = React.forwardRef<HTMLElement, HTMLMotionProps<"nav">>(function
   ref,
 ) {
   return (
-    <motion.nav ref={ref} {...props}>
+    <m.nav ref={ref} {...props}>
       {children}
-    </motion.nav>
+    </m.nav>
   );
 });
 
 const MotionBQ = React.forwardRef<HTMLQuoteElement, HTMLMotionProps<"blockquote">>(
   function MotionBlockquote({ children, ...props }, ref) {
     return (
-      <motion.blockquote ref={ref} {...props}>
+      <m.blockquote ref={ref} {...props}>
         {children}
-      </motion.blockquote>
+      </m.blockquote>
     );
   },
 );
@@ -105,9 +105,9 @@ const MotionFooter = React.forwardRef<HTMLElement, HTMLMotionProps<"footer">>(fu
   ref,
 ) {
   return (
-    <motion.footer ref={ref} {...props}>
+    <m.footer ref={ref} {...props}>
       {children}
-    </motion.footer>
+    </m.footer>
   );
 });
 
@@ -116,9 +116,9 @@ const MotionA = React.forwardRef<HTMLAnchorElement, HTMLMotionProps<"a">>(functi
   ref,
 ) {
   return (
-    <motion.a ref={ref} {...props}>
+    <m.a ref={ref} {...props}>
       {children}
-    </motion.a>
+    </m.a>
   );
 });
 
@@ -127,18 +127,18 @@ const MotionLi = React.forwardRef<HTMLLIElement, HTMLMotionProps<"li">>(function
   ref,
 ) {
   return (
-    <motion.li ref={ref} {...props}>
+    <m.li ref={ref} {...props}>
       {children}
-    </motion.li>
+    </m.li>
   );
 });
 
 const MotionTBody = React.forwardRef<HTMLTableSectionElement, HTMLMotionProps<"tbody">>(
   function MotionTBody({ children, ...props }, ref) {
     return (
-      <motion.tbody ref={ref} {...props}>
+      <m.tbody ref={ref} {...props}>
         {children}
-      </motion.tbody>
+      </m.tbody>
     );
   },
 );
@@ -148,9 +148,9 @@ const MotionTR = React.forwardRef<HTMLTableRowElement, HTMLMotionProps<"tr">>(fu
   ref,
 ) {
   return (
-    <motion.tr ref={ref} {...props}>
+    <m.tr ref={ref} {...props}>
       {children}
-    </motion.tr>
+    </m.tr>
   );
 });
 

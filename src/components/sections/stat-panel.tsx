@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { AnimatedCounter } from "@/shared";
+import { AnimatedCounter } from "@/shared/components/animated-counter";
 
 /** Light brand-blue panel that holds white tiles (stats, structure, people). */
 export function StatPanel({ className, children }: { className?: string; children: ReactNode }) {

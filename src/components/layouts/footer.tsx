@@ -1,7 +1,9 @@
 import { Globe, Mail } from "lucide-react";
 import { Logo, MotionFooter, MuLink } from "@/components/layouts";
 import { organization } from "@/config/organization";
-import { CookieSettingsLink, contactInfo, footer, StoreBadges, socials } from "@/shared";
+import { CookieSettingsLink } from "@/shared/components/analytics/cookie-settings-link";
+import { StoreBadges } from "@/shared/components/store-badges";
+import { contactInfo, footer, socials } from "@/shared/data/common.data";
 
 export function Footer() {
   return (

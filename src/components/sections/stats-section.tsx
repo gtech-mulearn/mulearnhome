@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
-import { type MetricKey, StatsLoader } from "@/shared";
+import { StatsLoader } from "@/shared/components/stats-loader";
+import type { MetricKey } from "@/shared/data/metric-definitions.data";
 import { Section } from "./section";
 import { StatPanel, StatTile } from "./stat-panel";
 import { StatsNote } from "./stats-note";

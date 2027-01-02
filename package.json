@@ -5,7 +5,7 @@
   "private": true,
   "packageManager": "bun@1.2.17",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=26.0.0"
   },
   "browserslist": [
     "last 2 versions",
@@ -15,7 +15,7 @@
   "scripts": {
     "preinstall": "node -e \"if(process.env.npm_execpath.indexOf('bun')===-1){console.error('\\x1b[31m❌ This project requires bun. Please use bun install instead.\\x1b[0m');process.exit(1)}\"",
     "dev": "next dev",
-    "build": "next build",
+    "build": "bun run src/config/env.validate.ts && next build",
     "start": "next start",
     "prepare": "husky",
     "lint": "biome check .",
@@ -65,7 +65,7 @@
     "@commitlint/config-conventional": "^20.5.3",
     "@tailwindcss/postcss": "^4.3.3",
     "@types/canvas-confetti": "^1.9.0",
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.5",
     "@types/ws": "^8.18.2",

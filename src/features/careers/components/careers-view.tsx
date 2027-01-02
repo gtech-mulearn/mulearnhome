@@ -18,7 +18,8 @@ import { StateDisplay } from "@/components/ui/state-display";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useDebounce } from "@/hooks/use-debounce";
 import { useOpenPreviousWhenEmpty } from "@/hooks/use-open-previous-when-empty";
-import { cdnUrl, PaginationControls } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
+import { PaginationControls } from "@/shared/components/pagination-controls";
 import { companies } from "../data/careers.data";
 import { useOngoingHiring, usePreviousHiring } from "../hooks/careers.hooks";
 import type { Company } from "../types/careers.types";
@@ -65,13 +66,6 @@ export function CareersView() {
     openPrevious: () => setActiveTab("previous"),
   });
 
-  const hiringCalls =
-    ongoingTotal !== null && previousTotal !== null
-      ? ongoingTotal + previousTotal
-      : ongoingError || previousError
-        ? "error"
-        : null;
-
   return (
     <div className="min-h-screen">
       <PageHero
@@ -94,7 +88,7 @@ export function CareersView() {
         }}
         imageClassName="max-w-sm lg:max-w-lg"
       >
-        <CareersStats hiringCalls={hiringCalls} />
+        <CareersStats />
       </PageHero>
 
       <div className="mb-4 mt-12 flex flex-nowrap overflow-x-auto">

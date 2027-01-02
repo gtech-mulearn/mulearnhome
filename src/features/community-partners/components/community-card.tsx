@@ -1,5 +1,5 @@
 import { MuImage, MuLink } from "@/components/layouts";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 import type { CommunityCardProps } from "../types";
 
 export const CommunityCard: React.FC<CommunityCardProps> = ({ name, image, link, customlink }) => {

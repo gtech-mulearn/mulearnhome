@@ -2,22 +2,23 @@
 
 import { MuLink } from "@/components/layouts";
 import { Section, SectionHeading, StatsNote, StatsSection } from "@/components/sections";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
 import {
   getCollegeCount,
   getCompanyCount,
+  getInterestGroupCount,
   getLearningCircleCount,
   getMemberCount,
-  useLandingStats,
-} from "@/shared";
+} from "@/shared/utils/stats.utils";
 
-export function TrustBar({ interestGroupCount }: { interestGroupCount: number }) {
+export function TrustBar() {
   const { counts, hasError } = useLandingStats();
 
   const stats = [
     { value: getMemberCount(counts), label: "Members" },
     { value: getCollegeCount(counts), label: "Colleges" },
     { value: getLearningCircleCount(counts), label: "Learning circles" },
-    { value: interestGroupCount, label: "Interest groups" },
+    { value: getInterestGroupCount(counts), label: "Interest groups" },
     { value: getCompanyCount(counts), label: "Companies" },
   ];
 

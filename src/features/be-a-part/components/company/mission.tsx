@@ -1,15 +1,15 @@
 "use client";
 
 import { Section, SectionHeading, StatPanel, StatsNote, StatTile } from "@/components/sections";
+import { StatsLoader } from "@/shared/components/stats-loader";
+import { manualStats } from "@/shared/data/manual-stats.data";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
 import {
   getKarmaCount,
   getLearningCircleCount,
   getMemberCount,
   getProofOfWorkCount,
-  manualStats,
-  StatsLoader,
-  useLandingStats,
-} from "@/shared";
+} from "@/shared/utils/stats.utils";
 
 export function Mission() {
   const { counts, hasError } = useLandingStats();

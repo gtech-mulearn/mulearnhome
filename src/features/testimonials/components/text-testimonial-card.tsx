@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { fetchPublicProfileImage } from "@/shared";
+import { fetchPublicProfileImage } from "@/shared/api/profile.api";
 import type { TextTestimonial } from "../types";
 
 interface TextTestimonialCardProps {

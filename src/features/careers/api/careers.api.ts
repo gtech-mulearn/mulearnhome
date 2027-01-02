@@ -1,6 +1,6 @@
 import { publicGateway } from "@/lib/fetcher";
-import type { ApiResponse, Pagination } from "@/shared";
-import { endpoints } from "@/shared";
+import { endpoints } from "@/shared/api/endpoints";
+import type { ApiResponse, Pagination } from "@/shared/types/api.types";
 import type {
   OngoingHiring,
   OngoingHiringApiResponse,

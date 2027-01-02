@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { footer, navItems } from "@/shared/data";
+import { footer, navItems } from "@/shared/data/common.data";
 import type { SubItem } from "@/shared/types";
 
 const MAX_SUGGESTIONS = 3;

@@ -1,4 +1,4 @@
-import { EventsView } from "@/features/events";
+import { EventsView } from "@/features/events/components/common/events-view";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

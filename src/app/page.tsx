@@ -1,5 +1,5 @@
 import { siteConfig } from "@/config/site";
-import { HomeView } from "@/features/home";
+import { HomeView } from "@/features/home/components/home-view";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

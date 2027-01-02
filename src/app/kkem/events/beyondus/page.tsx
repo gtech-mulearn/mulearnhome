@@ -1,5 +1,5 @@
 import { BreadcrumbJsonLd } from "@/components/layouts";
-import { BeyondusView } from "@/features/kkem";
+import { BeyondusView } from "@/features/kkem/components/events-beyondus/beyondus-view";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

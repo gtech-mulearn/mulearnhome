@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, domMax, LazyMotion } from "framer-motion";
 import { useState } from "react";
 
 import { MotionDiv } from "@/components/layouts";
@@ -83,21 +83,23 @@ export function TextTestimonialsGrid({
         viewport={{ once: true }}
         className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 min-h-[400px]"
       >
-        <AnimatePresence mode="popLayout">
-          {visibleTestimonials.map((testimonial) => (
-            <MotionDiv
-              key={testimonial.id}
-              layout
-              variants={itemVariants}
-              initial="hidden"
-              animate="visible"
-              exit="hidden"
-              transition={{ duration: 0.5, ease: "easeOut" }}
-            >
-              <TextTestimonialCard testimonial={testimonial} />
-            </MotionDiv>
-          ))}
-        </AnimatePresence>
+        <LazyMotion features={domMax}>
+          <AnimatePresence mode="popLayout">
+            {visibleTestimonials.map((testimonial) => (
+              <MotionDiv
+                key={testimonial.id}
+                layout
+                variants={itemVariants}
+                initial="hidden"
+                animate="visible"
+                exit="hidden"
+                transition={{ duration: 0.5, ease: "easeOut" }}
+              >
+                <TextTestimonialCard testimonial={testimonial} />
+              </MotionDiv>
+            ))}
+          </AnimatePresence>
+        </LazyMotion>
 
         {filteredTestimonials.length === 0 && (
           <MotionDiv initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="col-span-full">

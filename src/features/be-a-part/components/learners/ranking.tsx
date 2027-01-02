@@ -3,7 +3,7 @@ import { MuImage } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import { fetchTopLearners } from "@/shared";
+import { fetchTopLearners } from "@/shared/api/profile.api";
 
 export function RankingSection() {
   return (

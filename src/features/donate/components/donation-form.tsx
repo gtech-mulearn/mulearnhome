@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AnimatePresence } from "framer-motion";
+import { AnimatePresence, domMax, LazyMotion } from "framer-motion";
 import { Building2, User } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -311,25 +311,27 @@ export function DonationForm() {
               : "mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4"
           }
         >
-          <AnimatePresence mode="popLayout">
-            {currentTiers.map((tier, i) => (
-              <MotionDiv
-                key={`${donorType}-${mode}-${tier.id}`}
-                layout
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.25, delay: i * 0.04 }}
-              >
-                <TierCard
-                  tier={tier}
-                  isSelected={selectedTierId === tier.id}
-                  cadenceLabel={cadenceLabel}
-                  onSelect={() => handleTierSelect(tier)}
-                />
-              </MotionDiv>
-            ))}
-          </AnimatePresence>
+          <LazyMotion features={domMax}>
+            <AnimatePresence mode="popLayout">
+              {currentTiers.map((tier, i) => (
+                <MotionDiv
+                  key={`${donorType}-${mode}-${tier.id}`}
+                  layout
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -12 }}
+                  transition={{ duration: 0.25, delay: i * 0.04 }}
+                >
+                  <TierCard
+                    tier={tier}
+                    isSelected={selectedTierId === tier.id}
+                    cadenceLabel={cadenceLabel}
+                    onSelect={() => handleTierSelect(tier)}
+                  />
+                </MotionDiv>
+              ))}
+            </AnimatePresence>
+          </LazyMotion>
         </div>
 
         <Card className="mt-6 flex flex-col gap-3 border-muted-foreground/20 p-5 shadow-none sm:flex-row sm:items-center sm:justify-between">

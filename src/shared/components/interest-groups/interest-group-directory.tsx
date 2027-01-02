@@ -5,7 +5,9 @@ import { type ReactNode, useState } from "react";
 import { FilterPills, Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useLandingStats } from "../../hooks/stats.hooks";
 import type { InterestGroupDisplayItem } from "../../types";
+import { getInterestGroupCount } from "../../utils/stats.utils";
 import { CATEGORY_META } from "./group-icon";
 import { InterestGroupCard } from "./interest-group-card";
 import { InterestGroupDetailDialog } from "./interest-group-detail-dialog";
@@ -13,6 +15,7 @@ import { InterestGroupDetailDialog } from "./interest-group-detail-dialog";
 const ALL = "all";
 
 export function InterestGroupDirectory({ groups }: { groups: InterestGroupDisplayItem[] }) {
+  const { counts } = useLandingStats();
   const [searchTerm, setSearchTerm] = useState("");
   const [category, setCategory] = useState(ALL);
   const [selectedGroup, setSelectedGroup] = useState<InterestGroupDisplayItem | null>(null);
@@ -29,6 +32,8 @@ export function InterestGroupDirectory({ groups }: { groups: InterestGroupDispla
   );
 
   const totalMembers = groups.reduce((sum, group) => sum + (group.members ?? 0), 0);
+  // Live total for the headline; the filter counts below describe the cards actually listed.
+  const groupCount = getInterestGroupCount(counts) || groups.length;
   const isFiltered = Boolean(query) || category !== ALL;
 
   return (
@@ -41,7 +46,7 @@ export function InterestGroupDirectory({ groups }: { groups: InterestGroupDispla
         }
         description={
           totalMembers > 0
-            ? `${groups.length} groups and ${totalMembers.toLocaleString("en-US")} learners. Choose a domain that excites you and start today.`
+            ? `${groupCount} groups and ${totalMembers.toLocaleString("en-US")} learners. Choose a domain that excites you and start today.`
             : "Choose a domain that excites you and start your learning journey today."
         }
       />

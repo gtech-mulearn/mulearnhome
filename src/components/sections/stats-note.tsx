@@ -9,7 +9,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { formatStatsMonth, type MetricKey, metricDefinitions, useLandingStats } from "@/shared";
+import { type MetricKey, metricDefinitions } from "@/shared/data/metric-definitions.data";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
+import { formatStatsMonth } from "@/shared/utils/stats.utils";
 
 export interface DatedStat {
   label: string;

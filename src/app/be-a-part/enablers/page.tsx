@@ -1,4 +1,4 @@
-import { EnablersView } from "@/features/be-a-part";
+import { EnablersView } from "@/features/be-a-part/components/enablers/enablers-view";
 import { constructMetadata } from "@/lib/metadata";
 
 export const metadata = constructMetadata({

@@ -8,7 +8,7 @@ import {
   Users,
 } from "lucide-react";
 import type { ImageCard } from "@/components/sections";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 
 const events: ImageCard[] = [
   {

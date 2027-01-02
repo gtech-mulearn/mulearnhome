@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ComponentProps } from "react";
 import { isExternalUrl } from "@/lib/utils";
+import { ProgressLink } from "./navigation-progress";
 
 type MuLinkProps = Omit<ComponentProps<"a">, "href" | "target" | "rel"> & {
   href: string;
@@ -12,7 +12,7 @@ export function MuLink({ href, newTab = isExternalUrl(href), prefetch, ...props 
   const tabProps = newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   if (/^(\/(?!\/)|#)/.test(href)) {
-    return <Link href={href} prefetch={prefetch} {...tabProps} {...props} />;
+    return <ProgressLink href={href} prefetch={prefetch} {...tabProps} {...props} />;
   }
 
   return <a href={href} {...tabProps} {...props} />;

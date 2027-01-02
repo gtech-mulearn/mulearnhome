@@ -1,13 +1,9 @@
 "use client";
 
 import { Section, SectionHeading, StatPanel, StatsNote, StatTile } from "@/components/sections";
-import {
-  getCollegeCount,
-  getEnablerCount,
-  getMentorCount,
-  StatsLoader,
-  useLandingStats,
-} from "@/shared";
+import { StatsLoader } from "@/shared/components/stats-loader";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
+import { getCollegeCount, getEnablerCount, getMentorCount } from "@/shared/utils/stats.utils";
 import { EnablersList } from "./enablers-list";
 
 export function MissionAndGrowth() {

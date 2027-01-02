@@ -77,6 +77,8 @@ export {
   getCommunityCount,
   getCompanyCount,
   getEnablerCount,
+  getHiringCallCount,
+  getInterestGroupCount,
   getKarmaCount,
   getLearningCircleCount,
   getMemberCount,

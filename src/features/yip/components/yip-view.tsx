@@ -1,7 +1,7 @@
 import { MuImage, MuLink } from "@/components/layouts";
 import { CtaBanner, PageHero, SplitSection, StepsSection } from "@/components/sections";
 import { Button } from "@/components/ui/button";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 import { yip } from "../data/yip.data";
 
 const YIP_URL = "https://yip.kerala.gov.in/";

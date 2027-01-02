@@ -1,7 +1,7 @@
 import { MotionH1, MuImage } from "@/components/layouts";
 import { CtaBanner, Section } from "@/components/sections";
 import { clientEnv } from "@/config/env.client";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 
 const bglogo = cdnUrl("/src/modules/Public/Manifesto/assets/µ.png");
 const handimg = "/assets/manifesto/hand.webp";

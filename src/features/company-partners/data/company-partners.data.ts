@@ -1,4 +1,4 @@
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 
 export const CompanyPartner = [
   {

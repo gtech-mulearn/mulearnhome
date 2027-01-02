@@ -1,26 +1,20 @@
 "use client";
 
 import type { Variants } from "framer-motion";
-import { useEffect, useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { MotionDiv, MuImage, MuLink } from "@/components/layouts";
 import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { getMemberCount, useLandingStats } from "@/shared";
+import { cn } from "@/lib/utils";
+import { useLandingStats } from "@/shared/hooks/stats.hooks";
+import { getMemberCount } from "@/shared/utils/stats.utils";
 import { features } from "../data/home.data";
 
 export function Features() {
   const { counts } = useLandingStats();
   const memberCount = getMemberCount(counts);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  const [windowWidth, setWindowWidth] = useState<number>(0);
-
-  useEffect(() => {
-    const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener("resize", handleResize);
-    handleResize();
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   const fadeInUp: Variants = {
     hidden: { opacity: 0, y: 20 },
@@ -31,10 +25,7 @@ export function Features() {
     }),
   };
 
-  const isMobile = windowWidth < 768;
-  const isTablet = windowWidth >= 768 && windowWidth < 1024;
-
-  const isCardActive = (index: number) => !isMobile && !isTablet && hoveredIndex === index;
+  const isCardActive = (index: number) => hoveredIndex === index;
 
   return (
     <Section>
@@ -61,30 +52,24 @@ export function Features() {
               variants={fadeInUp}
               custom={i}
               onHoverStart={() => setHoveredIndex(i)}
-              className={`grow transition-all duration-300
-                min-w-[200px]
-                sm:min-w-[240px]
-                md:min-w-[250px]
-                lg:min-w-[360px]
-                `}
-              style={{ flex: isCardActive(i) ? 2 : 1 }}
+              className={cn(
+                "min-w-[200px] flex-1 transition-all duration-300 sm:min-w-[240px] md:min-w-[250px] lg:min-w-[360px]",
+                isCardActive(i) && "lg:flex-2",
+              )}
             >
               <Card
-                className="h-full border-muted-foreground/20 transition-all duration-300"
-                style={{
-                  backgroundColor: isCardActive(i)
-                    ? `color-mix(in srgb, ${feature.bgColor} 45%, var(--card))`
-                    : "var(--card)",
-                  height: isMobile ? "auto" : "350px",
-                }}
+                className={cn(
+                  "h-auto border-muted-foreground/20 transition-all duration-300 md:h-[350px]",
+                  isCardActive(i) && "lg:bg-(--card-tint)",
+                )}
+                style={
+                  {
+                    "--card-tint": `color-mix(in srgb, ${feature.bgColor} 45%, var(--card))`,
+                  } as CSSProperties
+                }
               >
                 <CardHeader className="flex-none">
-                  <CardTitle
-                    className="font-semibold text-center transition-all duration-300"
-                    style={{
-                      fontSize: isMobile ? "1rem" : "1.1rem",
-                    }}
-                  >
+                  <CardTitle className="text-center text-base leading-none md:text-[1.1rem] md:leading-none">
                     {feature.title}
                   </CardTitle>
                   <p

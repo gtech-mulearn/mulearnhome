@@ -13,7 +13,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { PaginationControls } from "@/shared";
+import { PaginationControls } from "@/shared/components/pagination-controls";
 import { reportYears } from "../data";
 
 const YEARS_PER_PAGE = 6;

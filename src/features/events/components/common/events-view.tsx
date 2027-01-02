@@ -3,7 +3,7 @@
 import { CalendarClock, Radio, Repeat, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PageHero, Section } from "@/components/sections";
-import { PaginationControls } from "@/shared";
+import { PaginationControls } from "@/shared/components/pagination-controls";
 import { events } from "../../data/events.data";
 import { useFeaturedEvents, usePublicEvents } from "../../hooks/events.hooks";
 import type { Event } from "../../types/events.types";

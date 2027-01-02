@@ -2,7 +2,7 @@
 
 import { MuImage, MuLink } from "@/components/layouts";
 import { useSuggestedPages } from "@/hooks/use-suggested-pages";
-import { cdnUrl } from "@/shared";
+import { cdnUrl } from "@/shared/api/cdn";
 import { Button } from "../ui/button";
 
 export function NotFoundPage() {

@@ -8,7 +8,9 @@ import { Section, SectionHeading } from "@/components/sections";
 import { Button } from "@/components/ui/button";
 import { Carousel, type CarouselHandle, CarouselSlide } from "@/components/ui/carousel";
 import { Skeleton } from "@/components/ui/skeleton";
-import { EventCard, safeMapEvents, useFeaturedEvents } from "@/features/events";
+import { EventCard } from "@/features/events/components/common/event-card";
+import { useFeaturedEvents } from "@/features/events/hooks/events.hooks";
+import { safeMapEvents } from "@/features/events/utils/events.utils";
 import { cn } from "@/lib/utils";
 
 const fadeInUp: Variants = {
