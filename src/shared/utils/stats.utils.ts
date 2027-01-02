@@ -24,6 +24,10 @@ export function getLearningCircleCount(counts: MaybeCounts): number {
   return counts?.learning_circle_count ?? 0;
 }
 
+export function getInterestGroupCount(counts: MaybeCounts): number {
+  return counts?.ig_count ?? 0;
+}
+
 export function getKarmaCount(counts: MaybeCounts): number {
   return counts?.karma_pow_count?.karma_count ?? 0;
 }

@@ -2,7 +2,6 @@ import { Building2, Handshake, MapPin, ReceiptIndianRupee } from "lucide-react";
 import { Suspense } from "react";
 import { IconList, Section, SectionHeading } from "@/components/sections";
 import { organization } from "@/config/organization";
-import { getInterestGroupDisplayItems } from "@/shared/api/interest-groups.api";
 import { DonateHero } from "./donate-hero";
 import { DonationForm } from "./donation-form";
 import { DonationFormSkeleton } from "./donation-form-skeleton";
@@ -10,9 +9,7 @@ import { GallerySneakPeek } from "./gallery-sneak-peek";
 import { TrustBar } from "./trust-bar";
 import { WhereItGoes } from "./where-it-goes";
 
-export async function DonateView() {
-  const interestGroups = await getInterestGroupDisplayItems();
-
+export function DonateView() {
   return (
     <div className="min-h-screen">
       <DonateHero />
@@ -21,7 +18,7 @@ export async function DonateView() {
       </Suspense>
       <WhereItGoes />
       <GallerySneakPeek />
-      <TrustBar interestGroupCount={interestGroups.length} />
+      <TrustBar />
       <Section className="pt-0 md:pt-0">
         <SectionHeading
           size="sm"

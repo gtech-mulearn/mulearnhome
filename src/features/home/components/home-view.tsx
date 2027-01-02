@@ -1,5 +1,4 @@
 import dynamic from "next/dynamic";
-import { getInterestGroupDisplayItems } from "@/shared/api/interest-groups.api";
 import { Features } from "./features";
 import { Hero } from "./hero";
 
@@ -13,9 +12,7 @@ const Stats = dynamic(() => import("./stats").then((m) => m.Stats));
 const Community = dynamic(() => import("./community").then((m) => m.Community));
 const Newsletter = dynamic(() => import("./newsletter").then((m) => m.Newsletter));
 
-export async function HomeView() {
-  const interestGroups = await getInterestGroupDisplayItems();
-
+export function HomeView() {
   return (
     <div className="min-h-screen">
       <Hero />
@@ -26,7 +23,7 @@ export async function HomeView() {
       <Comparison />
       <Opportunities />
       <Roles />
-      <Stats interestGroupCount={interestGroups.length} />
+      <Stats />
       <Community />
       <Newsletter />
     </div>
